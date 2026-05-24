@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLD Problems — Interview Design Questions | DevPortal</title>
+<meta name="description" content="Top Amazon & FAANG LLD interview problems — Parking Lot, LRU Cache, Rate Limiter, Elevator, Chat App, and more with Java class diagrams.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/portal.css">
+</head>
+<body data-section="lld-problems">
+
+<!-- ── Navbar ─────────────────────────────────────────────── -->
+<nav class="navbar">
+  <a class="nav-logo" href="index.html">
+    <div class="logo-icon">⚡</div>
+    <span class="logo-name">DevPortal</span>
+    <span class="logo-tag">Krishna</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="lld.html">LLD</a>
+    <a href="lld-problems.html" class="active">LLD Problems</a>
+    <a href="hld.html">HLD</a>
+    <a href="patterns.html">Patterns</a>
+    <a href="oops.html">OOPs</a>
+    <a href="dsa.html">DSA</a>
+    <a href="react.html">React</a>
+    <a href="nodejs.html">Node.js</a>
+  </div>
+  <div class="nav-actions">
+    <button class="search-btn">🔍 Search <span class="search-shortcut">⌘K</span></button>
+    <a href="assets/resume.pdf" class="btn-resume" download>Resume ↓</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ── Search Overlay ─────────────────────────────────────── -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search topics…" autocomplete="off">
+      <button class="search-close" id="searchClose">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- ── Page Wrap ──────────────────────────────────────────── -->
+<div class="page-wrap">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-progress">
+      <div class="progress-label"><span>Progress</span><span class="progress-pct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label" style="color:#f05a5a;">🔥 Very High Frequency</div>
+      <a href="#parking-lot" class="sidebar-item"><span class="sidebar-check" data-topic="parking-lot"></span>Parking Lot</a>
+      <a href="#lru-cache" class="sidebar-item"><span class="sidebar-check" data-topic="lru-cache"></span>LRU Cache</a>
+      <a href="#rate-limiter" class="sidebar-item"><span class="sidebar-check" data-topic="rate-limiter"></span>Rate Limiter</a>
+      <a href="#vending-machine" class="sidebar-item"><span class="sidebar-check" data-topic="vending-machine"></span>Vending Machine</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label" style="color:#f0a638;">⚡ High Frequency</div>
+      <a href="#elevator" class="sidebar-item"><span class="sidebar-check" data-topic="elevator"></span>Elevator System</a>
+      <a href="#chat-app" class="sidebar-item"><span class="sidebar-check" data-topic="chat-app"></span>Chat Application</a>
+      <a href="#amazon-locker" class="sidebar-item"><span class="sidebar-check" data-topic="amazon-locker"></span>Amazon Locker</a>
+      <a href="#splitwise" class="sidebar-item"><span class="sidebar-check" data-topic="splitwise"></span>Splitwise</a>
+      <a href="#shopping-cart" class="sidebar-item"><span class="sidebar-check" data-topic="shopping-cart"></span>Shopping Cart</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label" style="color:#4f8ef7;">📋 Medium Frequency</div>
+      <a href="#library" class="sidebar-item"><span class="sidebar-check" data-topic="library"></span>Library Management</a>
+      <a href="#movie-booking" class="sidebar-item"><span class="sidebar-check" data-topic="movie-booking"></span>Movie Ticket Booking</a>
+      <a href="#chess" class="sidebar-item"><span class="sidebar-check" data-topic="chess"></span>Chess Game</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label" style="color:#38f0c0;">🌱 Also Asked</div>
+      <a href="#atm" class="sidebar-item"><span class="sidebar-check" data-topic="atm"></span>ATM Machine</a>
+      <a href="#snake-ladder" class="sidebar-item"><span class="sidebar-check" data-topic="snake-ladder"></span>Snake & Ladder</a>
+      <a href="#pub-sub" class="sidebar-item"><span class="sidebar-check" data-topic="pub-sub"></span>Pub-Sub System</a>
+    </div>
+  </aside>
+  <div class="sidebar-overlay"></div>
+
+  <!-- Main Content -->
+  <main class="content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> <span>›</span> <span>LLD Problems</span>
+    </div>
+
+    <div class="page-header">
+      <h1 class="page-title">🎯 LLD Interview Problems</h1>
+      <p class="page-subtitle">Top Amazon & FAANG LLD problems ranked by interview frequency — with class diagrams, design patterns, and Java skeletons.</p>
+    </div>
+
+    <!-- Interview Framework Card -->
+    <section class="section-card cv-purple" id="framework" style="margin-bottom:2rem;">
+      <div class="card-header">
+        <span class="card-icon">🧭</span>
+        <div>
+          <div class="card-title">The 5-Step LLD Framework</div>
+          <div class="card-sub">Use this every time — interviewers love structure</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="concept-grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));">
+          <div class="concept-item">
+            <div class="concept-title">① Clarify Requirements</div>
+            <div class="concept-desc">Functional vs non-functional. Ask scale, actors, constraints. 2-3 mins.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">② Identify Entities</div>
+            <div class="concept-desc">Nouns = classes. Verbs = methods. List them first.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">③ Define Relationships</div>
+            <div class="concept-desc">HAS-A vs IS-A. Interfaces for contracts. Abstract for base behaviour.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">④ Apply Design Patterns</div>
+            <div class="concept-desc">State → state machine. Observer → events. Strategy → algorithms.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">⑤ Handle Edge Cases</div>
+            <div class="concept-desc">Concurrency (synchronized). NULL checks. Overflow. Error states.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         VERY HIGH FREQUENCY
+    ══════════════════════════════════════════════════════════ -->
+
+    <!-- Parking Lot -->
+    <section class="section-card cv-red" id="parking-lot">
+      <div class="card-header">
+        <span class="card-icon">🅿️</span>
+        <div>
+          <div class="card-title">Parking Lot System</div>
+          <div class="card-sub">Very High Frequency · Factory + Strategy + Observer</div>
+        </div>
+        <button class="topic-check-btn" data-topic="parking-lot">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="info-box" style="border-color:#f05a5a33;background:#f05a5a0d;">
+          <strong>Requirements:</strong> Multi-level parking lot. Vehicle types: Motorcycle, Car, Truck. Multiple spots per type.
+          Ticketing on entry, payment on exit. Real-time availability display. Concurrent access.
+        </div>
+
+        <h3 class="sub-heading">Core Entities</h3>
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Class Diagram</span></div>
+          <pre class="code-block">ParkingLot (Singleton)
+  ├── levels: List&lt;Level&gt;
+  ├── parkVehicle(vehicle): Ticket
+  └── exitVehicle(ticket): Payment
+
+Level
+  ├── spots: List&lt;ParkingSpot&gt;
+  └── findAvailableSpot(type): ParkingSpot
+
+ParkingSpot (abstract)
+  ├── spotId, vehicleType, isOccupied
+  ├── CompactSpot extends ParkingSpot
+  ├── LargeSpot extends ParkingSpot
+  └── MotorcycleSpot extends ParkingSpot
+
+Vehicle (abstract)
+  ├── licensePlate, vehicleType
+  ├── Car extends Vehicle
+  ├── Truck extends Vehicle
+  └── Motorcycle extends Vehicle
+
+Ticket
+  ├── ticketId, vehicle, spot, entryTime
+  └── exitTime
+
+PricingStrategy (interface)
+  ├── HourlyPricing implements PricingStrategy
+  └── FlatRatePricing implements PricingStrategy</pre>
+        </div>
+
+        <h3 class="sub-heading">Java Skeleton</h3>
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java</span></div>
+          <pre class="code-block"><span class="ck">public enum</span> <span class="cc">VehicleType</span> { MOTORCYCLE, CAR, TRUCK }
+
+<span class="ck">public abstract class</span> <span class="cc">Vehicle</span> {
+    <span class="ck">protected</span> String licensePlate;
+    <span class="ck">protected</span> <span class="cc">VehicleType</span> type;
+}
+
+<span class="ck">public abstract class</span> <span class="cc">ParkingSpot</span> {
+    <span class="ck">private</span> <span class="ck">int</span> spotId;
+    <span class="ck">private</span> <span class="ck">boolean</span> isOccupied;
+    <span class="ck">private</span> <span class="cc">VehicleType</span> spotType;
+
+    <span class="ck">public synchronized boolean</span> park(<span class="cc">Vehicle</span> v) {
+        <span class="ck">if</span> (isOccupied || !canFit(v)) <span class="ck">return false</span>;
+        isOccupied = <span class="ck">true</span>;
+        <span class="ck">return true</span>;
+    }
+    <span class="ck">public abstract boolean</span> canFit(<span class="cc">Vehicle</span> v);
+}
+
+<span class="cm">// Singleton Parking Lot</span>
+<span class="ck">public class</span> <span class="cc">ParkingLot</span> {
+    <span class="ck">private static</span> <span class="cc">ParkingLot</span> instance;
+    <span class="ck">private</span> List&lt;<span class="cc">Level</span>&gt; levels;
+
+    <span class="ck">private</span> <span class="cc">ParkingLot</span>() { levels = <span class="ck">new</span> ArrayList&lt;&gt;(); }
+
+    <span class="ck">public static synchronized</span> <span class="cc">ParkingLot</span> getInstance() {
+        <span class="ck">if</span> (instance == <span class="ck">null</span>) instance = <span class="ck">new</span> <span class="cc">ParkingLot</span>();
+        <span class="ck">return</span> instance;
+    }
+
+    <span class="ck">public</span> <span class="cc">Ticket</span> parkVehicle(<span class="cc">Vehicle</span> vehicle) {
+        <span class="ck">for</span> (<span class="cc">Level</span> level : levels) {
+            <span class="cc">ParkingSpot</span> spot = level.findAvailableSpot(vehicle.type);
+            <span class="ck">if</span> (spot != <span class="ck">null</span> && spot.park(vehicle)) {
+                <span class="ck">return new</span> <span class="cc">Ticket</span>(vehicle, spot, LocalDateTime.now());
+            }
+        }
+        <span class="ck">throw new</span> <span class="cc">RuntimeException</span>(<span class="cs">"No spot available"</span>);
+    }
+}</pre>
+        </div>
+
+        <div class="tag-row">
+          <span class="tag tag-blue">Singleton</span>
+          <span class="tag tag-green">Factory</span>
+          <span class="tag tag-purple">Strategy (Pricing)</span>
+          <span class="tag tag-orange">synchronized</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LRU Cache -->
+    <section class="section-card cv-orange" id="lru-cache">
+      <div class="card-header">
+        <span class="card-icon">⚡</span>
+        <div>
+          <div class="card-title">LRU Cache</div>
+          <div class="card-sub">Very High Frequency · HashMap + Doubly Linked List · O(1) get/put</div>
+        </div>
+        <button class="topic-check-btn" data-topic="lru-cache">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="info-box" style="border-color:#f0a63833;background:#f0a6380d;">
+          <strong>Requirements:</strong> Fixed capacity cache. get(key) → value or -1. put(key, value) → evict LRU if full.
+          O(1) time complexity for both operations. Thread-safe variant optional.
+        </div>
+
+        <h3 class="sub-heading">Key Insight</h3>
+        <div class="concept-grid" style="grid-template-columns:1fr 1fr;">
+          <div class="concept-item">
+            <div class="concept-title">HashMap</div>
+            <div class="concept-desc">key → Node pointer for O(1) lookup</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">Doubly Linked List</div>
+            <div class="concept-desc">Head = most recent, Tail = least recent. O(1) insert/delete.</div>
+          </div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java</span></div>
+          <pre class="code-block"><span class="ck">class</span> <span class="cc">LRUCache</span> {
+    <span class="ck">private</span> <span class="ck">int</span> capacity;
+    <span class="ck">private</span> Map&lt;Integer, <span class="cc">Node</span>&gt; map;
+    <span class="ck">private</span> <span class="cc">Node</span> head, tail; <span class="cm">// dummy sentinels</span>
+
+    <span class="ck">static class</span> <span class="cc">Node</span> {
+        <span class="ck">int</span> key, val;
+        <span class="cc">Node</span> prev, next;
+    }
+
+    <span class="ck">public</span> <span class="cc">LRUCache</span>(<span class="ck">int</span> capacity) {
+        <span class="ck">this</span>.capacity = capacity;
+        map = <span class="ck">new</span> HashMap&lt;&gt;();
+        head = <span class="ck">new</span> <span class="cc">Node</span>(); tail = <span class="ck">new</span> <span class="cc">Node</span>();
+        head.next = tail; tail.prev = head;
+    }
+
+    <span class="ck">public int</span> get(<span class="ck">int</span> key) {
+        <span class="ck">if</span> (!map.containsKey(key)) <span class="ck">return</span> -1;
+        <span class="cc">Node</span> node = map.get(key);
+        moveToFront(node);
+        <span class="ck">return</span> node.val;
+    }
+
+    <span class="ck">public void</span> put(<span class="ck">int</span> key, <span class="ck">int</span> value) {
+        <span class="ck">if</span> (map.containsKey(key)) {
+            <span class="cc">Node</span> node = map.get(key);
+            node.val = value;
+            moveToFront(node);
+        } <span class="ck">else</span> {
+            <span class="ck">if</span> (map.size() == capacity) {
+                map.remove(tail.prev.key);
+                remove(tail.prev);
+            }
+            <span class="cc">Node</span> node = <span class="ck">new</span> <span class="cc">Node</span>();
+            node.key = key; node.val = value;
+            map.put(key, node);
+            addToFront(node);
+        }
+    }
+
+    <span class="ck">private void</span> moveToFront(<span class="cc">Node</span> n) { remove(n); addToFront(n); }
+    <span class="ck">private void</span> remove(<span class="cc">Node</span> n) { n.prev.next = n.next; n.next.prev = n.prev; }
+    <span class="ck">private void</span> addToFront(<span class="cc">Node</span> n) {
+        n.next = head.next; n.prev = head;
+        head.next.prev = n; head.next = n;
+    }
+}</pre>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-blue">O(1) get/put</span>
+          <span class="tag tag-green">HashMap + DLL</span>
+          <span class="tag tag-orange">Sentinel Nodes</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rate Limiter -->
+    <section class="section-card cv-blue" id="rate-limiter">
+      <div class="card-header">
+        <span class="card-icon">🚦</span>
+        <div>
+          <div class="card-title">Rate Limiter</div>
+          <div class="card-sub">Very High Frequency · Token Bucket · Strategy Pattern</div>
+        </div>
+        <button class="topic-check-btn" data-topic="rate-limiter">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="info-box" style="border-color:#4f8ef733;background:#4f8ef70d;">
+          <strong>Requirements:</strong> Limit API calls per user/IP. Multiple algorithms: Token Bucket (smooth), Sliding Window Log (accurate), Fixed Window Counter (simple).
+          Distributed rate limiting across servers.
+        </div>
+
+        <h3 class="sub-heading">Algorithm Comparison</h3>
+        <table class="info-table">
+          <tr><th>Algorithm</th><th>Memory</th><th>Accuracy</th><th>Use Case</th></tr>
+          <tr><td>Token Bucket</td><td>Low</td><td>Good</td><td>API throttling, burst allowed</td></tr>
+          <tr><td>Fixed Window</td><td>Low</td><td>Edge issues</td><td>Simple per-minute limits</td></tr>
+          <tr><td>Sliding Window Log</td><td>High</td><td>Exact</td><td>Strict rate enforcement</td></tr>
+          <tr><td>Sliding Window Counter</td><td>Low</td><td>Good</td><td>Balanced approach</td></tr>
+        </table>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java — Token Bucket</span></div>
+          <pre class="code-block"><span class="ck">public interface</span> <span class="cc">RateLimitStrategy</span> {
+    <span class="ck">boolean</span> allowRequest(String userId);
+}
+
+<span class="ck">public class</span> <span class="cc">TokenBucketLimiter</span> <span class="ck">implements</span> <span class="cc">RateLimitStrategy</span> {
+    <span class="ck">private final int</span> capacity;
+    <span class="ck">private final int</span> refillRate; <span class="cm">// tokens per second</span>
+    <span class="ck">private</span> Map&lt;String, <span class="cc">Bucket</span>&gt; buckets = <span class="ck">new</span> ConcurrentHashMap&lt;&gt;();
+
+    <span class="ck">static class</span> <span class="cc">Bucket</span> {
+        <span class="ck">double</span> tokens;
+        <span class="ck">long</span> lastRefill;
+    }
+
+    <span class="ck">public synchronized boolean</span> allowRequest(String userId) {
+        <span class="cc">Bucket</span> b = buckets.computeIfAbsent(userId, k -> {
+            <span class="cc">Bucket</span> nb = <span class="ck">new</span> <span class="cc">Bucket</span>();
+            nb.tokens = capacity;
+            nb.lastRefill = System.currentTimeMillis();
+            <span class="ck">return</span> nb;
+        });
+        <span class="ck">long</span> now = System.currentTimeMillis();
+        <span class="ck">double</span> elapsed = (now - b.lastRefill) / 1000.0;
+        b.tokens = Math.min(capacity, b.tokens + elapsed * refillRate);
+        b.lastRefill = now;
+
+        <span class="ck">if</span> (b.tokens >= 1) {
+            b.tokens--;
+            <span class="ck">return true</span>;
+        }
+        <span class="ck">return false</span>;
+    }
+}
+
+<span class="cm">// Context class — swap algorithm via Strategy</span>
+<span class="ck">public class</span> <span class="cc">RateLimiter</span> {
+    <span class="ck">private</span> <span class="cc">RateLimitStrategy</span> strategy;
+    <span class="ck">public</span> <span class="cc">RateLimiter</span>(<span class="cc">RateLimitStrategy</span> s) { <span class="ck">this</span>.strategy = s; }
+    <span class="ck">public boolean</span> isAllowed(String userId) { <span class="ck">return</span> strategy.allowRequest(userId); }
+}</pre>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-blue">Strategy Pattern</span>
+          <span class="tag tag-green">Token Bucket</span>
+          <span class="tag tag-purple">ConcurrentHashMap</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vending Machine -->
+    <section class="section-card cv-teal" id="vending-machine">
+      <div class="card-header">
+        <span class="card-icon">🏪</span>
+        <div>
+          <div class="card-title">Vending Machine</div>
+          <div class="card-sub">Very High Frequency · State Pattern · Classic State Machine</div>
+        </div>
+        <button class="topic-check-btn" data-topic="vending-machine">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="info-box" style="border-color:#38f0c033;background:#38f0c00d;">
+          <strong>Requirements:</strong> States: Idle → ItemSelected → PaymentPending → Dispensing → Change.
+          Items with inventory. Multiple payment types. Cancel at any time.
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">State Machine Diagram</span></div>
+          <pre class="code-block">┌─────────┐   selectItem()   ┌────────────────┐
+│  IDLE   │ ──────────────▶ │ ITEM_SELECTED  │
+└─────────┘                  └────────────────┘
+     ▲                              │ insertCoin()
+     │ cancel()                     ▼
+     │                    ┌──────────────────┐
+     │                    │ PAYMENT_PENDING  │
+     │                    └──────────────────┘
+     │ dispense()                   │ pay()
+     │         ┌────────────────────┘
+     │         ▼
+     │  ┌────────────┐   changeDispensed()  ┌──────────┐
+     └──│ DISPENSING │ ──────────────────▶ │  CHANGE  │──┐
+        └────────────┘                      └──────────┘  │
+                                                          │ ──▶ IDLE</pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java — State Pattern</span></div>
+          <pre class="code-block"><span class="ck">public interface</span> <span class="cc">VendingState</span> {
+    <span class="ck">void</span> selectItem(<span class="cc">VendingMachine</span> vm, String item);
+    <span class="ck">void</span> insertMoney(<span class="cc">VendingMachine</span> vm, <span class="ck">double</span> amount);
+    <span class="ck">void</span> dispense(<span class="cc">VendingMachine</span> vm);
+    <span class="ck">void</span> cancel(<span class="cc">VendingMachine</span> vm);
+}
+
+<span class="ck">public class</span> <span class="cc">IdleState</span> <span class="ck">implements</span> <span class="cc">VendingState</span> {
+    <span class="ck">public void</span> selectItem(<span class="cc">VendingMachine</span> vm, String item) {
+        <span class="ck">if</span> (vm.hasItem(item)) {
+            vm.setSelectedItem(item);
+            vm.setState(<span class="ck">new</span> <span class="cc">ItemSelectedState</span>());
+            System.out.println(<span class="cs">"Item selected: "</span> + item);
+        }
+    }
+    <span class="ck">public void</span> insertMoney(<span class="cc">VendingMachine</span> vm, <span class="ck">double</span> amt) { System.out.println(<span class="cs">"Select item first"</span>); }
+    <span class="ck">public void</span> dispense(<span class="cc">VendingMachine</span> vm) { System.out.println(<span class="cs">"Select item first"</span>); }
+    <span class="ck">public void</span> cancel(<span class="cc">VendingMachine</span> vm) { System.out.println(<span class="cs">"Nothing to cancel"</span>); }
+}
+
+<span class="ck">public class</span> <span class="cc">VendingMachine</span> {
+    <span class="ck">private</span> <span class="cc">VendingState</span> currentState;
+    <span class="ck">private</span> Map&lt;String, <span class="cc">Item</span>&gt; inventory;
+    <span class="ck">private</span> String selectedItem;
+    <span class="ck">private double</span> balance;
+
+    <span class="ck">public</span> <span class="cc">VendingMachine</span>() { currentState = <span class="ck">new</span> <span class="cc">IdleState</span>(); }
+    <span class="ck">public void</span> setState(<span class="cc">VendingState</span> s) { currentState = s; }
+    <span class="ck">public void</span> selectItem(String item) { currentState.selectItem(<span class="ck">this</span>, item); }
+    <span class="ck">public void</span> insertMoney(<span class="ck">double</span> amt) { currentState.insertMoney(<span class="ck">this</span>, amt); }
+}</pre>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-blue">State Pattern</span>
+          <span class="tag tag-green">State Machine</span>
+          <span class="tag tag-purple">Interface per State</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         HIGH FREQUENCY
+    ══════════════════════════════════════════════════════════ -->
+
+    <!-- Elevator System -->
+    <section class="section-card cv-orange" id="elevator">
+      <div class="card-header">
+        <span class="card-icon">🛗</span>
+        <div>
+          <div class="card-title">Elevator System</div>
+          <div class="card-sub">High Frequency · State + Strategy + Observer</div>
+        </div>
+        <button class="topic-check-btn" data-topic="elevator">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="info-box">
+          <strong>Requirements:</strong> N elevators, M floors. Internal buttons (destination), external buttons (direction).
+          Scheduling: SCAN/LOOK algorithm. States: IDLE, MOVING_UP, MOVING_DOWN, DOOR_OPEN.
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Class Diagram</span></div>
+          <pre class="code-block">ElevatorSystem
+  ├── elevators: List&lt;Elevator&gt;
+  ├── scheduler: ElevatorScheduler
+  └── requestElevator(floor, direction): void
+
+ElevatorScheduler (interface)
+  ├── NearestCarScheduler implements ElevatorScheduler
+  └── SCANScheduler implements ElevatorScheduler
+
+Elevator
+  ├── id, currentFloor, state: ElevatorState
+  ├── pendingFloors: TreeSet&lt;Integer&gt; (sorted)
+  ├── addRequest(floor): void
+  └── move(): void
+
+ElevatorState (enum)
+  └── IDLE | MOVING_UP | MOVING_DOWN | DOOR_OPEN
+
+Button (interface)
+  ├── ExternalButton(floor, direction)
+  └── InternalButton(floor)</pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java — SCAN Scheduling</span></div>
+          <pre class="code-block"><span class="ck">public class</span> <span class="cc">Elevator</span> {
+    <span class="ck">private int</span> id, currentFloor;
+    <span class="ck">private</span> <span class="cc">ElevatorState</span> state = <span class="cc">ElevatorState</span>.IDLE;
+    <span class="ck">private</span> TreeSet&lt;Integer&gt; upQueue = <span class="ck">new</span> TreeSet&lt;&gt;();
+    <span class="ck">private</span> TreeSet&lt;Integer&gt; downQueue = <span class="ck">new</span> TreeSet&lt;&gt;(Collections.reverseOrder());
+
+    <span class="ck">public synchronized void</span> addRequest(<span class="ck">int</span> floor) {
+        <span class="ck">if</span> (floor > currentFloor) upQueue.add(floor);
+        <span class="ck">else</span> downQueue.add(floor);
+    }
+
+    <span class="ck">public void</span> processRequests() {
+        <span class="ck">while</span> (!upQueue.isEmpty() || !downQueue.isEmpty()) {
+            <span class="cm">// SCAN: serve upQueue first, then downQueue</span>
+            <span class="ck">while</span> (!upQueue.isEmpty()) {
+                state = <span class="cc">ElevatorState</span>.MOVING_UP;
+                currentFloor = upQueue.pollFirst();
+                openDoor();
+            }
+            <span class="ck">while</span> (!downQueue.isEmpty()) {
+                state = <span class="cc">ElevatorState</span>.MOVING_DOWN;
+                currentFloor = downQueue.pollFirst();
+                openDoor();
+            }
+        }
+        state = <span class="cc">ElevatorState</span>.IDLE;
+    }
+
+    <span class="ck">private void</span> openDoor() { <span class="cm">/* open, wait, close */</span> }
+}</pre>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-blue">State Pattern</span>
+          <span class="tag tag-green">SCAN Algorithm</span>
+          <span class="tag tag-purple">Strategy (Scheduler)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chat Application -->
+    <section class="section-card cv-blue" id="chat-app">
+      <div class="card-header">
+        <span class="card-icon">💬</span>
+        <div>
+          <div class="card-title">Chat Application (WhatsApp-style)</div>
+          <div class="card-sub">High Frequency · Observer + Mediator</div>
+        </div>
+        <button class="topic-check-btn" data-topic="chat-app">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="info-box">
+          <strong>Requirements:</strong> 1:1 chat, group chat, message status (sent/delivered/read).
+          User online/offline status. File/media sharing. Message history.
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Class Diagram</span></div>
+          <pre class="code-block">ChatSystem (Mediator)
+  ├── users: Map&lt;String, User&gt;
+  ├── chats: Map&lt;String, Chat&gt;
+  └── sendMessage(from, to, msg): void
+
+User
+  ├── userId, name, status: UserStatus
+  ├── chats: List&lt;Chat&gt;
+  └── receiveMessage(msg): void  ← Observer
+
+Chat (abstract)
+  ├── chatId, messages: List&lt;Message&gt;
+  ├── DirectChat extends Chat  (2 users)
+  └── GroupChat extends Chat   (N users, admin)
+
+Message
+  ├── msgId, sender, content, timestamp
+  ├── status: MessageStatus (SENT|DELIVERED|READ)
+  └── type: MessageType (TEXT|IMAGE|FILE)
+
+MessageStatus: SENT → DELIVERED → READ</pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java</span></div>
+          <pre class="code-block"><span class="ck">public class</span> <span class="cc">GroupChat</span> <span class="ck">extends</span> <span class="cc">Chat</span> {
+    <span class="ck">private</span> String groupName;
+    <span class="ck">private</span> <span class="cc">User</span> admin;
+    <span class="ck">private</span> List&lt;<span class="cc">User</span>&gt; members;
+
+    <span class="ck">public void</span> addMember(<span class="cc">User</span> requester, <span class="cc">User</span> newMember) {
+        <span class="ck">if</span> (!requester.equals(admin)) <span class="ck">throw new</span> <span class="cc">UnauthorizedException</span>();
+        members.add(newMember);
+    }
+
+    <span class="ck">public void</span> broadcast(<span class="cc">Message</span> msg) {
+        messages.add(msg);
+        members.stream()
+            .filter(u -> !u.equals(msg.getSender()))
+            .forEach(u -> u.receiveMessage(msg)); <span class="cm">// Observer notify</span>
+    }
+}
+
+<span class="ck">public class</span> <span class="cc">ChatSystem</span> { <span class="cm">// Mediator</span>
+    <span class="ck">private</span> Map&lt;String, <span class="cc">User</span>&gt; users = <span class="ck">new</span> HashMap&lt;&gt;();
+    <span class="ck">private</span> Map&lt;String, <span class="cc">Chat</span>&gt; chats = <span class="ck">new</span> HashMap&lt;&gt;();
+
+    <span class="ck">public void</span> sendMessage(String fromId, String chatId, String content) {
+        <span class="cc">User</span> sender = users.get(fromId);
+        <span class="cc">Chat</span> chat = chats.get(chatId);
+        <span class="cc">Message</span> msg = <span class="ck">new</span> <span class="cc">Message</span>(sender, content, LocalDateTime.now());
+        chat.broadcast(msg);
+    }
+}</pre>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-blue">Observer</span>
+          <span class="tag tag-green">Mediator</span>
+          <span class="tag tag-purple">Template Method</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Amazon Locker -->
+    <section class="section-card cv-green" id="amazon-locker">
+      <div class="card-header">
+        <span class="card-icon">📦</span>
+        <div>
+          <div class="card-title">Amazon Locker System</div>
+          <div class="card-sub">High Frequency · Strategy + Notification</div>
+        </div>
+        <button class="topic-check-btn" data-topic="amazon-locker">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="info-box">
+          <strong>Requirements:</strong> Package delivery to locker locations. Locker sizes (S/M/L). 3-day pickup window.
+          OTP-based pickup. SMS/Email notification. Auto-return if not picked up.
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Class Diagram</span></div>
+          <pre class="code-block">LockerSystem
+  ├── locations: List&lt;LockerLocation&gt;
+  ├── assignLocker(package): LockerAssignment
+  └── processPickup(lockerId, otp): boolean
+
+LockerLocation
+  ├── locationId, address
+  ├── lockers: List&lt;Locker&gt;
+  └── findAvailableLocker(size): Locker
+
+Locker
+  ├── lockerId, size: LockerSize
+  ├── status: AVAILABLE | OCCUPIED | RESERVED
+  └── assignment: LockerAssignment
+
+LockerAssignment
+  ├── package, locker, otp
+  ├── assignedAt, expiresAt
+  └── status: ASSIGNED | PICKED_UP | RETURNED
+
+NotificationService (interface)
+  ├── EmailNotificationService
+  └── SMSNotificationService</pre>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-blue">Strategy (Notification)</span>
+          <span class="tag tag-green">OTP Generation</span>
+          <span class="tag tag-orange">Expiry Scheduling</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Splitwise -->
+    <section class="section-card cv-purple" id="splitwise">
+      <div class="card-header">
+        <span class="card-icon">💸</span>
+        <div>
+          <div class="card-title">Splitwise — Expense Splitting</div>
+          <div class="card-sub">High Frequency · Strategy Pattern for split types</div>
+        </div>
+        <button class="topic-check-btn" data-topic="splitwise">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="info-box">
+          <strong>Requirements:</strong> Users, groups. Expense with split types: Equal, Exact, Percentage, Shares.
+          Balance sheet per user. Simplify debts (minimize transactions). Notification on expense added.
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java — Strategy for Split Types</span></div>
+          <pre class="code-block"><span class="ck">public interface</span> <span class="cc">SplitStrategy</span> {
+    Map&lt;<span class="cc">User</span>, <span class="cc">Split</span>&gt; split(<span class="ck">double</span> totalAmount, List&lt;<span class="cc">User</span>&gt; users, Map&lt;String, Object&gt; params);
+}
+
+<span class="ck">public class</span> <span class="cc">EqualSplitStrategy</span> <span class="ck">implements</span> <span class="cc">SplitStrategy</span> {
+    <span class="ck">public</span> Map&lt;<span class="cc">User</span>, <span class="cc">Split</span>&gt; split(<span class="ck">double</span> total, List&lt;<span class="cc">User</span>&gt; users, Map&lt;String, Object&gt; params) {
+        <span class="ck">double</span> share = total / users.size();
+        Map&lt;<span class="cc">User</span>, <span class="cc">Split</span>&gt; result = <span class="ck">new</span> HashMap&lt;&gt;();
+        users.forEach(u -> result.put(u, <span class="ck">new</span> <span class="cc">EqualSplit</span>(share)));
+        <span class="ck">return</span> result;
+    }
+}
+
+<span class="ck">public class</span> <span class="cc">Expense</span> {
+    <span class="ck">private</span> <span class="cc">User</span> paidBy;
+    <span class="ck">private double</span> amount;
+    <span class="ck">private</span> Map&lt;<span class="cc">User</span>, <span class="cc">Split</span>&gt; splits;
+
+    <span class="ck">public</span> <span class="cc">Expense</span>(<span class="cc">User</span> payer, <span class="ck">double</span> amt, List&lt;<span class="cc">User</span>&gt; users, <span class="cc">SplitStrategy</span> strategy) {
+        <span class="ck">this</span>.paidBy = payer;
+        <span class="ck">this</span>.amount = amt;
+        <span class="ck">this</span>.splits = strategy.split(amt, users, null);
+    }
+}
+
+<span class="cm">// Balance simplification: min-heap + max-heap greedy approach</span>
+<span class="ck">public</span> List&lt;<span class="cc">Transaction</span>&gt; simplifyDebts(Map&lt;<span class="cc">User</span>, <span class="cc">Double</span>&gt; balances) {
+    PriorityQueue&lt;<span class="cc">UserBalance</span>&gt; debtors = <span class="ck">new</span> PriorityQueue&lt;&gt;(); <span class="cm">// most negative first</span>
+    PriorityQueue&lt;<span class="cc">UserBalance</span>&gt; creditors = <span class="ck">new</span> PriorityQueue&lt;&gt;(Comparator.reverseOrder());
+    <span class="cm">// greedily settle max creditor with max debtor</span>
+}</pre>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-blue">Strategy Pattern</span>
+          <span class="tag tag-green">Greedy Settlement</span>
+          <span class="tag tag-purple">Observer (notifications)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shopping Cart -->
+    <section class="section-card cv-teal" id="shopping-cart">
+      <div class="card-header">
+        <span class="card-icon">🛒</span>
+        <div>
+          <div class="card-title">Shopping Cart / E-Commerce</div>
+          <div class="card-sub">High Frequency · Builder + Strategy + Observer</div>
+        </div>
+        <button class="topic-check-btn" data-topic="shopping-cart">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="info-box">
+          <strong>Requirements:</strong> Product catalog, inventory, cart, orders, payment, discounts, shipping.
+          Concurrent inventory updates. Order lifecycle: PLACED → CONFIRMED → SHIPPED → DELIVERED.
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Class Diagram</span></div>
+          <pre class="code-block">Product
+  ├── productId, name, price, category
+  └── inventory: int (AtomicInteger for thread safety)
+
+Cart
+  ├── cartId, userId
+  ├── items: List&lt;CartItem&gt;
+  ├── addItem(product, qty): void
+  ├── removeItem(productId): void
+  └── checkout(): Order
+
+Order
+  ├── orderId, userId, items, status
+  ├── totalAmount (after discounts)
+  └── payment: Payment
+
+DiscountStrategy (interface)
+  ├── PercentageDiscount
+  ├── FixedDiscount
+  └── BuyXGetYDiscount
+
+PaymentStrategy (interface)
+  ├── CreditCardPayment
+  ├── UPIPayment
+  └── WalletPayment</pre>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-blue">Strategy (Payment)</span>
+          <span class="tag tag-green">Strategy (Discount)</span>
+          <span class="tag tag-orange">AtomicInteger (inventory)</span>
+          <span class="tag tag-purple">Observer (order status)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MEDIUM FREQUENCY
+    ══════════════════════════════════════════════════════════ -->
+
+    <!-- Library Management -->
+    <section class="section-card cv-blue" id="library">
+      <div class="card-header">
+        <span class="card-icon">📚</span>
+        <div>
+          <div class="card-title">Library Management System</div>
+          <div class="card-sub">Medium Frequency · Search Strategy + Observer</div>
+        </div>
+        <button class="topic-check-btn" data-topic="library">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="info-box">
+          <strong>Requirements:</strong> Books (multiple copies), members, borrow/return, reservation queue.
+          Fine calculation for late returns. Search by title/author/ISBN. Roles: Librarian, Member.
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Class Diagram</span></div>
+          <pre class="code-block">Library (Singleton)
+  ├── catalog: Map&lt;String, Book&gt;
+  ├── members: Map&lt;String, Member&gt;
+  └── searchBook(query, SearchStrategy): List&lt;Book&gt;
+
+Book
+  ├── isbn, title, author, category
+  └── copies: List&lt;BookItem&gt;
+
+BookItem
+  ├── barcode, status: AVAILABLE|RESERVED|BORROWED|LOST
+  └── dueDate: LocalDate
+
+BorrowRecord
+  ├── member, bookItem, borrowDate, dueDate
+  └── returnDate, fine: double
+
+SearchStrategy (interface)
+  ├── TitleSearch
+  ├── AuthorSearch
+  └── ISBNSearch
+
+FineCalculator
+  └── calculate(dueDate, returnDate): double</pre>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-blue">Singleton (Library)</span>
+          <span class="tag tag-green">Strategy (Search)</span>
+          <span class="tag tag-orange">Observer (overdue alerts)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Movie Ticket Booking -->
+    <section class="section-card cv-purple" id="movie-booking">
+      <div class="card-header">
+        <span class="card-icon">🎬</span>
+        <div>
+          <div class="card-title">Movie Ticket Booking (BookMyShow)</div>
+          <div class="card-sub">Medium Frequency · Concurrency + Strategy</div>
+        </div>
+        <button class="topic-check-btn" data-topic="movie-booking">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="info-box">
+          <strong>Requirements:</strong> Movies, theaters, shows, seats (AVAILABLE/LOCKED/BOOKED).
+          Concurrent seat selection with locking (10 min timeout). Payment. Cancellation with refund policy.
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Class Diagram + Concurrency</span></div>
+          <pre class="code-block">BookingSystem (Singleton)
+  ├── movies, theaters, shows
+  └── bookSeats(showId, seatIds, userId): Booking
+
+Show
+  ├── showId, movie, theater, startTime
+  ├── seats: Map&lt;String, Seat&gt;
+  └── seatLocks: ConcurrentHashMap&lt;String, Lock&gt;
+
+Seat
+  ├── seatId, row, number, type: NORMAL|PREMIUM|VIP
+  └── status: AVAILABLE | LOCKED | BOOKED
+
+Booking
+  ├── bookingId, user, show, seats, amount
+  └── status: PENDING | CONFIRMED | CANCELLED
+
+<span class="cm">// Concurrent seat locking</span>
+<span class="ck">public boolean</span> lockSeat(String seatId, String userId) {
+    ReentrantLock lock = seatLocks.computeIfAbsent(seatId, k -> <span class="ck">new</span> ReentrantLock());
+    <span class="ck">if</span> (lock.tryLock()) {
+        seat.setStatus(LOCKED);
+        scheduleUnlock(seatId, 10, TimeUnit.MINUTES);
+        <span class="ck">return true</span>;
+    }
+    <span class="ck">return false</span>; <span class="cm">// seat taken</span>
+}</pre>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-blue">ReentrantLock</span>
+          <span class="tag tag-green">Strategy (Pricing)</span>
+          <span class="tag tag-orange">Scheduled Unlock</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chess -->
+    <section class="section-card cv-orange" id="chess">
+      <div class="card-header">
+        <span class="card-icon">♟️</span>
+        <div>
+          <div class="card-title">Chess Game</div>
+          <div class="card-sub">Medium Frequency · Template Method + Strategy</div>
+        </div>
+        <button class="topic-check-btn" data-topic="chess">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="info-box">
+          <strong>Requirements:</strong> 8×8 board, all piece types, move validation per piece type,
+          check/checkmate detection, turn management, game recording (PGN notation optional).
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Class Diagram</span></div>
+          <pre class="code-block">Game
+  ├── board: Board
+  ├── players: Player[2]
+  ├── currentTurn: Player
+  └── move(from, to): boolean
+
+Board
+  ├── cells: Cell[8][8]
+  └── getPiece(position): Piece
+
+Cell
+  ├── position: Position(row, col)
+  └── piece: Piece (nullable)
+
+Piece (abstract)  ← Template Method
+  ├── color: Color
+  ├── position: Position
+  ├── isValidMove(from, to, board): boolean  ← abstract
+  ├── King extends Piece
+  ├── Queen extends Piece
+  ├── Rook extends Piece
+  ├── Bishop extends Piece
+  ├── Knight extends Piece
+  └── Pawn extends Piece
+
+Player
+  ├── name, color
+  └── isInCheck(board): boolean</pre>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-blue">Template Method</span>
+          <span class="tag tag-green">Inheritance (Pieces)</span>
+          <span class="tag tag-purple">Strategy (AI moves)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         ALSO ASKED
+    ══════════════════════════════════════════════════════════ -->
+
+    <!-- ATM -->
+    <section class="section-card cv-red" id="atm">
+      <div class="card-header">
+        <span class="card-icon">🏧</span>
+        <div>
+          <div class="card-title">ATM Machine</div>
+          <div class="card-sub">Also Asked · State Pattern + Chain of Responsibility</div>
+        </div>
+        <button class="topic-check-btn" data-topic="atm">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="info-box">
+          <strong>Requirements:</strong> Card insertion, PIN verification (3 attempts), balance check, withdrawal (denomination dispense),
+          deposit, transfer. States: Idle, Card Inserted, PIN Entered, Transaction, Dispensing.
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">State Machine + Chain of Responsibility</span></div>
+          <pre class="code-block">ATM States:
+IDLE → (insertCard) → CARD_INSERTED
+CARD_INSERTED → (enterPIN) → AUTHENTICATED | IDLE (3 fails)
+AUTHENTICATED → (selectTransaction) → TRANSACTION
+TRANSACTION → (process) → DISPENSING / DEPOSITING
+DISPENSING → (done) → IDLE
+
+<span class="cm">// Chain of Responsibility for denomination dispensing</span>
+<span class="ck">abstract class</span> <span class="cc">CashDispenser</span> {
+    <span class="ck">protected</span> <span class="cc">CashDispenser</span> next;
+    <span class="ck">protected int</span> denomination;
+    <span class="ck">protected int</span> count;
+
+    <span class="ck">public void</span> setNext(<span class="cc">CashDispenser</span> next) { <span class="ck">this</span>.next = next; }
+
+    <span class="ck">public abstract void</span> dispense(<span class="cc">Currency</span> currency);
+}
+
+<span class="ck">class</span> <span class="cc">TwoHundredDispenser</span> <span class="ck">extends</span> <span class="cc">CashDispenser</span> {
+    <span class="ck">public void</span> dispense(<span class="cc">Currency</span> c) {
+        <span class="ck">int</span> notes = c.getAmount() / 200;
+        <span class="ck">int</span> remainder = c.getAmount() % 200;
+        System.out.println(<span class="cs">"Dispensing "</span> + notes + <span class="cs">" x ₹200"</span>);
+        <span class="ck">if</span> (remainder > 0 && next != <span class="ck">null</span>) next.dispense(<span class="ck">new</span> <span class="cc">Currency</span>(remainder));
+    }
+}</pre>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-blue">State Pattern</span>
+          <span class="tag tag-green">Chain of Responsibility</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Snake & Ladder -->
+    <section class="section-card cv-teal" id="snake-ladder">
+      <div class="card-header">
+        <span class="card-icon">🐍</span>
+        <div>
+          <div class="card-title">Snake & Ladder Game</div>
+          <div class="card-sub">Also Asked · Simple OOP Design</div>
+        </div>
+        <button class="topic-check-btn" data-topic="snake-ladder">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="info-box">
+          <strong>Requirements:</strong> N×N board, snakes and ladders (start→end), multiple players,
+          dice rolling, turn-by-turn gameplay, winner detection.
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java — Clean OOP Design</span></div>
+          <pre class="code-block"><span class="ck">class</span> <span class="cc">Board</span> {
+    <span class="ck">private</span> Map&lt;Integer, Integer&gt; snakes;   <span class="cm">// head → tail</span>
+    <span class="ck">private</span> Map&lt;Integer, Integer&gt; ladders;  <span class="cm">// bottom → top</span>
+    <span class="ck">private int</span> size;
+
+    <span class="ck">public int</span> getNewPosition(<span class="ck">int</span> current, <span class="ck">int</span> diceRoll) {
+        <span class="ck">int</span> next = current + diceRoll;
+        <span class="ck">if</span> (next > size * size) <span class="ck">return</span> current; <span class="cm">// overshoot</span>
+        <span class="ck">if</span> (snakes.containsKey(next)) <span class="ck">return</span> snakes.get(next);
+        <span class="ck">if</span> (ladders.containsKey(next)) <span class="ck">return</span> ladders.get(next);
+        <span class="ck">return</span> next;
+    }
+}
+
+<span class="ck">class</span> <span class="cc">Game</span> {
+    <span class="ck">private</span> <span class="cc">Board</span> board;
+    <span class="ck">private</span> Queue&lt;<span class="cc">Player</span>&gt; players;
+    <span class="ck">private</span> <span class="cc">Dice</span> dice;
+
+    <span class="ck">public</span> <span class="cc">Player</span> play() {
+        <span class="ck">while</span> (<span class="ck">true</span>) {
+            <span class="cc">Player</span> p = players.poll();
+            <span class="ck">int</span> roll = dice.roll();
+            <span class="ck">int</span> newPos = board.getNewPosition(p.getPosition(), roll);
+            p.setPosition(newPos);
+            <span class="ck">if</span> (newPos == board.size * board.size) <span class="ck">return</span> p; <span class="cm">// winner</span>
+            players.offer(p); <span class="cm">// rotate</span>
+        }
+    }
+}</pre>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-blue">Clean OOP</span>
+          <span class="tag tag-green">Queue (turn rotation)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pub-Sub -->
+    <section class="section-card cv-purple" id="pub-sub">
+      <div class="card-header">
+        <span class="card-icon">🔔</span>
+        <div>
+          <div class="card-title">Pub-Sub (Event Bus) System</div>
+          <div class="card-sub">Also Asked · Observer Pattern</div>
+        </div>
+        <button class="topic-check-btn" data-topic="pub-sub">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="info-box">
+          <strong>Requirements:</strong> Publishers publish events to topics. Subscribers subscribe to topics.
+          Async delivery, multiple subscribers per topic, filtering by event type.
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java — Generic Event Bus</span></div>
+          <pre class="code-block"><span class="ck">public class</span> <span class="cc">EventBus</span> {
+    <span class="ck">private</span> Map&lt;String, List&lt;<span class="cc">Subscriber</span>&gt;&gt; topics = <span class="ck">new</span> ConcurrentHashMap&lt;&gt;();
+    <span class="ck">private</span> ExecutorService executor = Executors.newCachedThreadPool();
+
+    <span class="ck">public void</span> subscribe(String topic, <span class="cc">Subscriber</span> subscriber) {
+        topics.computeIfAbsent(topic, k -> <span class="ck">new</span> CopyOnWriteArrayList&lt;&gt;()).add(subscriber);
+    }
+
+    <span class="ck">public void</span> unsubscribe(String topic, <span class="cc">Subscriber</span> subscriber) {
+        List&lt;<span class="cc">Subscriber</span>&gt; subs = topics.get(topic);
+        <span class="ck">if</span> (subs != <span class="ck">null</span>) subs.remove(subscriber);
+    }
+
+    <span class="ck">public void</span> publish(String topic, <span class="cc">Event</span> event) {
+        List&lt;<span class="cc">Subscriber</span>&gt; subs = topics.getOrDefault(topic, Collections.emptyList());
+        <span class="ck">for</span> (<span class="cc">Subscriber</span> s : subs) {
+            executor.submit(() -> s.onEvent(event)); <span class="cm">// async delivery</span>
+        }
+    }
+}
+
+<span class="ck">public interface</span> <span class="cc">Subscriber</span> {
+    <span class="ck">void</span> onEvent(<span class="cc">Event</span> event);
+}
+
+<span class="ck">public class</span> <span class="cc">Event</span> {
+    <span class="ck">private</span> String type, topic;
+    <span class="ck">private</span> Object payload;
+    <span class="ck">private</span> LocalDateTime timestamp;
+}</pre>
+        </div>
+        <div class="tag-row">
+          <span class="tag tag-blue">Observer Pattern</span>
+          <span class="tag tag-green">Async (ExecutorService)</span>
+          <span class="tag tag-orange">CopyOnWriteArrayList</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<style>
+/* ── LLD Problems page extras ─────────────────────────────── */
+.info-table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:13px; }
+.info-table th { background:#1a2035; color:#4f8ef7; padding:8px 12px; text-align:left; border:1px solid #252d45; }
+.info-table td { padding:8px 12px; border:1px solid #252d45; color:#dce4f5; }
+.info-table tr:nth-child(even) td { background:#131726; }
+.tag-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:1.2rem; }
+.tag { padding:3px 10px; border-radius:20px; font-size:11px; font-family:'Space Mono',monospace; font-weight:700; }
+.tag-blue { background:rgba(79,142,247,0.15); color:#4f8ef7; border:1px solid rgba(79,142,247,0.3); }
+.tag-green { background:rgba(56,240,192,0.12); color:#38f0c0; border:1px solid rgba(56,240,192,0.3); }
+.tag-purple { background:rgba(224,90,240,0.12); color:#e05af0; border:1px solid rgba(224,90,240,0.3); }
+.tag-orange { background:rgba(240,166,56,0.12); color:#f0a638; border:1px solid rgba(240,166,56,0.3); }
+</style>
+
+<script src="assets/js/portal.js"></script>
+</body>
+</html>

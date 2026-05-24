@@ -65,6 +65,35 @@ const SEARCH_INDEX = [
   { section: 'Node.js', icon: '🟩', title: 'Streams', desc: 'Readable, Writable, Transform streams', url: 'nodejs.html#streams' },
   { section: 'Node.js', icon: '🟩', title: 'Express.js', desc: 'Routing, middleware, REST APIs', url: 'nodejs.html#express' },
   { section: 'Node.js', icon: '🟩', title: 'Authentication', desc: 'JWT, OAuth, sessions', url: 'nodejs.html#auth' },
+  // LLD Problems
+  { section: 'LLD Problems', icon: '🅿️', title: 'Parking Lot System', desc: 'Multi-level parking, ticketing, payment', url: 'lld-problems.html#parking-lot' },
+  { section: 'LLD Problems', icon: '⚡', title: 'LRU Cache', desc: 'Least Recently Used cache with O(1) ops', url: 'lld-problems.html#lru-cache' },
+  { section: 'LLD Problems', icon: '🚦', title: 'Rate Limiter', desc: 'Token bucket, sliding window rate limiting', url: 'lld-problems.html#rate-limiter' },
+  { section: 'LLD Problems', icon: '🏪', title: 'Vending Machine', desc: 'State machine: idle, selection, payment', url: 'lld-problems.html#vending-machine' },
+  { section: 'LLD Problems', icon: '🛗', title: 'Elevator System', desc: 'Multi-elevator dispatch, scheduling', url: 'lld-problems.html#elevator' },
+  { section: 'LLD Problems', icon: '💬', title: 'Chat Application', desc: 'WhatsApp-style 1:1 and group chat', url: 'lld-problems.html#chat-app' },
+  { section: 'LLD Problems', icon: '📦', title: 'Amazon Locker', desc: 'Package delivery and pickup system', url: 'lld-problems.html#amazon-locker' },
+  { section: 'LLD Problems', icon: '💸', title: 'Splitwise', desc: 'Expense splitting and settlement', url: 'lld-problems.html#splitwise' },
+  { section: 'LLD Problems', icon: '🛒', title: 'Shopping Cart', desc: 'E-commerce cart with inventory', url: 'lld-problems.html#shopping-cart' },
+  { section: 'LLD Problems', icon: '📚', title: 'Library Management', desc: 'Books, members, borrow/return system', url: 'lld-problems.html#library' },
+  { section: 'LLD Problems', icon: '🎬', title: 'Movie Ticket Booking', desc: 'Seat selection, booking, payment', url: 'lld-problems.html#movie-booking' },
+  { section: 'LLD Problems', icon: '♟️', title: 'Chess Game', desc: 'Pieces, board, move validation', url: 'lld-problems.html#chess' },
+  { section: 'LLD Problems', icon: '🏧', title: 'ATM Machine', desc: 'Card auth, withdrawal, state machine', url: 'lld-problems.html#atm' },
+  { section: 'LLD Problems', icon: '🐍', title: 'Snake & Ladder', desc: 'Board game design with players/dice', url: 'lld-problems.html#snake-ladder' },
+  { section: 'LLD Problems', icon: '🔔', title: 'Pub-Sub System', desc: 'Event-driven publisher subscriber', url: 'lld-problems.html#pub-sub' },
+  // DSA
+  { section: 'DSA', icon: '📊', title: 'Sorting Algorithms', desc: 'Bubble, Selection, Insertion, Merge, Quick, Heap Sort', url: 'dsa.html#sorting' },
+  { section: 'DSA', icon: '🔢', title: 'Arrays & Two Pointers', desc: 'Sliding window, two sum, trapping rain water', url: 'dsa.html#arrays' },
+  { section: 'DSA', icon: '🔍', title: 'Binary Search', desc: 'Classic binary search and its variants', url: 'dsa.html#binary-search' },
+  { section: 'DSA', icon: '🔗', title: 'Linked Lists', desc: 'Reversal, cycle detection, merge sort', url: 'dsa.html#linked-lists' },
+  { section: 'DSA', icon: '📚', title: 'Stack & Queue', desc: 'Monotonic stack, deque, sliding window max', url: 'dsa.html#stack-queue' },
+  { section: 'DSA', icon: '🌳', title: 'Trees & BST', desc: 'Traversals, LCA, diameter, balanced BST', url: 'dsa.html#trees' },
+  { section: 'DSA', icon: '🕸️', title: 'Graphs', desc: 'BFS, DFS, Dijkstra, Topological Sort', url: 'dsa.html#graphs' },
+  { section: 'DSA', icon: '💎', title: 'Dynamic Programming', desc: 'Knapsack, LCS, LIS, DP patterns', url: 'dsa.html#dp' },
+  { section: 'DSA', icon: '🔙', title: 'Recursion & Backtracking', desc: 'N-Queens, Subsets, Permutations', url: 'dsa.html#backtracking' },
+  { section: 'DSA', icon: '🏔️', title: 'Heaps & Priority Queue', desc: 'Min/Max heap, K-th largest, merge K lists', url: 'dsa.html#heaps' },
+  { section: 'DSA', icon: '#️⃣', title: 'Hash Maps & Sets', desc: 'Anagram, frequency counter, sliding window', url: 'dsa.html#hashmaps' },
+  { section: 'DSA', icon: '🔤', title: 'Strings', desc: 'KMP, palindrome, string manipulation', url: 'dsa.html#strings' },
 ];
 
 /* ── Progress Tracking ────────────────────────────────────── */
@@ -110,7 +139,8 @@ const Progress = {
     const sections = {
       lld: { total: 13 }, patterns: { total: 13 },
       hld: { total: 11 }, oops: { total: 8 },
-      react: { total: 8 }, nodejs: { total: 8 }
+      react: { total: 8 }, nodejs: { total: 8 },
+      'lld-problems': { total: 15 }, dsa: { total: 12 }
     };
     let totalDone = 0, totalTopics = 0;
     for (const [key, val] of Object.entries(sections)) {

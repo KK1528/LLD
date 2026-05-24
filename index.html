@@ -3,94 +3,141 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Krishna · Software Engineering Portal</title>
-<meta name="description" content="Complete Software Engineering learning portal covering LLD, HLD, Design Patterns, OOPs, React, and Node.js — by Krishna.">
+<title>Krishna Karodiwal · Full-Stack Software Engineer</title>
+<meta name="description" content="Krishna Karodiwal — Full-Stack Software Engineer. AWS Certified, 5× Anthropic Certified. Expert in serverless architectures, AI/RAG pipelines, and cloud-native systems.">
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/portal.css">
 <style>
-/* Home-only styles */
-.section-divider { height: 1px; background: var(--border); margin: 60px 0; }
+.section-divider { height: 1px; background: var(--border); margin: 56px 0; }
 
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-@media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
-
-.about-text h2 {
-  font-size: 28px; font-weight: 800; margin-bottom: 16px;
-  background: linear-gradient(90deg, var(--text), var(--teal));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+/* HERO ENHANCEMENTS */
+.home-hero { padding: 80px 48px 64px; }
+.hero-intro { display: flex; align-items: center; gap: 20px; margin-bottom: 28px; flex-wrap: wrap; }
+.hero-avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; flex-shrink: 0;
 }
-.about-text p { color: var(--text2); font-size: 14px; line-height: 1.8; margin-bottom: 12px; }
-.about-text .highlight { color: var(--blue); font-weight: 600; }
-
-.contact-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
-.contact-link {
-  display: flex; align-items: center; gap: 8px;
+.hero-greeting { font-size: 14px; font-family: var(--mono); color: var(--blue); letter-spacing: 2px; margin-bottom: 6px; }
+.hero-name { font-size: clamp(38px, 6vw, 60px); font-weight: 800; line-height: 1.1; margin-bottom: 12px;
+  background: linear-gradient(135deg, var(--text) 40%, var(--blue));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero-role { font-size: 17px; color: var(--teal); font-weight: 600; margin-bottom: 8px; }
+.hero-tagline { font-size: 15px; color: var(--muted); max-width: 600px; line-height: 1.7; margin-bottom: 28px; }
+.cert-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.cert-badge {
+  display: flex; align-items: center; gap: 6px;
   background: var(--surface2); border: 1px solid var(--border);
-  padding: 8px 16px; border-radius: var(--r); font-size: 13px;
-  color: var(--text); transition: all 0.2s;
+  padding: 5px 12px; border-radius: 99px; font-size: 12px; color: var(--text2);
+}
+.cert-badge .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* EXPERIENCE */
+.exp-timeline { display: flex; flex-direction: column; gap: 20px; }
+.exp-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 22px 24px;
+  border-left: 3px solid var(--border);
+  transition: border-color 0.2s;
+}
+.exp-card:hover { border-left-color: var(--blue); }
+.exp-card.current { border-left-color: var(--teal); }
+.exp-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.exp-title { font-size: 16px; font-weight: 700; }
+.exp-company { font-size: 13px; color: var(--blue); font-family: var(--mono); }
+.exp-period {
+  font-size: 11px; font-family: var(--mono); color: var(--muted);
+  background: var(--surface2); padding: 3px 10px; border-radius: 99px;
+  white-space: nowrap;
+}
+.exp-current { color: var(--teal); background: rgba(56,240,192,0.08); border: 1px solid rgba(56,240,192,0.2); }
+.exp-bullets { margin-top: 12px; }
+.exp-bullets li { font-size: 13px; color: var(--text2); line-height: 1.65; margin-bottom: 7px; padding-left: 16px; position: relative; }
+.exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--muted2); font-size: 10px; top: 3px; }
+.exp-bullets li strong { color: var(--text); }
+
+/* CERTS */
+.certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 14px; }
+.cert-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 16px 18px;
+  display: flex; align-items: flex-start; gap: 12px; transition: all 0.2s;
+}
+.cert-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.cert-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+.cert-info .cert-name { font-size: 13px; font-weight: 700; line-height: 1.4; }
+.cert-info .cert-issuer { font-size: 11px; color: var(--muted); font-family: var(--mono); margin-top: 3px; }
+.cert-info .cert-date { font-size: 11px; color: var(--teal); margin-top: 4px; }
+
+/* ABOUT */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;} .home-hero{padding:48px 20px 40px;}}
+.about-text h2 { font-size: 26px; font-weight: 800; margin-bottom: 14px;
+  background: linear-gradient(90deg, var(--text), var(--teal));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.about-text p { color: var(--text2); font-size: 14px; line-height: 1.85; margin-bottom: 14px; }
+.about-text .hl { color: var(--blue); font-weight: 600; }
+.about-text .hl2 { color: var(--teal); font-weight: 600; }
+.contact-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.contact-link {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--surface2); border: 1px solid var(--border);
+  padding: 8px 14px; border-radius: var(--r); font-size: 12px;
+  color: var(--text2); transition: all 0.2s;
 }
 .contact-link:hover { border-color: var(--blue); color: var(--blue); }
 
+/* RESUME CARD */
 .resume-card {
   background: linear-gradient(135deg, #0e1525, #131d35);
-  border: 1px solid rgba(79,142,247,0.2); border-radius: var(--r-lg);
-  padding: 28px; text-align: center;
+  border: 1px solid rgba(79,142,247,0.25); border-radius: var(--r-lg); padding: 28px; text-align: center;
 }
-.resume-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
-.resume-card p { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+.resume-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+.resume-card p { color: var(--muted); font-size: 13px; margin-bottom: 18px; line-height: 1.5; }
 .resume-btn {
   display: inline-flex; align-items: center; gap: 8px;
-  background: var(--blue); color: #fff; padding: 10px 24px;
-  border-radius: var(--r); font-size: 14px; font-weight: 700;
-  transition: all 0.2s;
+  background: var(--blue); color: #fff; padding: 11px 24px;
+  border-radius: var(--r); font-size: 14px; font-weight: 700; transition: all 0.2s;
 }
 .resume-btn:hover { background: #3d7de8; transform: translateY(-2px); }
 
+/* PROJECTS */
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.project-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 22px; transition: all 0.2s;
+  position: relative; overflow: hidden;
+}
+.project-card::before { content:''; position:absolute; top:0;left:0;right:0;height:3px; background:linear-gradient(90deg,var(--blue),var(--purple)); }
+.project-card:hover { border-color: var(--border2); transform: translateY(-2px); box-shadow:0 8px 30px rgba(0,0,0,0.2); }
+.project-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.project-card p { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.55; }
+.project-links { display: flex; gap: 8px; }
+.project-link { font-size: 11px; font-family: var(--mono); color: var(--blue); padding: 4px 10px; border: 1px solid rgba(79,142,247,0.3); border-radius: var(--r); transition: all 0.2s; }
+.project-link:hover { background: rgba(79,142,247,0.1); }
+
+/* OVERALL PROGRESS */
 .overall-progress-card {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--r-lg); padding: 24px 28px; margin-bottom: 36px;
 }
-.op-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
-.op-label { font-size: 13px; font-family: var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
-.op-stats { display: flex; gap: 24px; }
-.op-stat { text-align: center; }
-.op-stat .num { font-size: 22px; font-weight: 800; font-family: var(--mono); color: var(--text); }
-.op-stat .lbl { font-size: 11px; color: var(--muted); font-family: var(--mono); }
-.op-bar { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
-.op-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--teal)); border-radius: 99px; transition: width 0.6s ease; }
-.op-pct-row { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; font-family: var(--mono); }
-.op-pct-row span { color: var(--muted); }
-.op-pct-row .pct { color: var(--teal); font-weight: 700; }
+.op-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; gap:12px; }
+.op-label { font-size:13px; font-family:var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+.op-stat .num { font-size:24px; font-weight:800; font-family:var(--mono); color:var(--text); }
+.op-stat .lbl { font-size:11px; color:var(--muted); font-family:var(--mono); }
+.op-bar { height:8px; background:var(--border); border-radius:99px; overflow:hidden; }
+.op-fill { height:100%; background:linear-gradient(90deg,var(--blue),var(--teal)); border-radius:99px; transition:width 0.6s ease; }
+.op-pct-row { display:flex; justify-content:space-between; margin-top:8px; font-size:12px; font-family:var(--mono); }
+.op-pct-row span { color:var(--muted); }
+.op-pct-row .pct { color:var(--teal); font-weight:700; }
 
-.section-title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
-.section-title-row h2 {
-  font-size: 22px; font-weight: 800;
-  background: linear-gradient(90deg, var(--text), var(--blue));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-}
-
-.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-.project-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--r-md); padding: 20px; transition: all 0.2s;
-}
-.project-card:hover { border-color: var(--border2); transform: translateY(-2px); }
-.project-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-.project-card p { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
-.project-links { display: flex; gap: 8px; }
-.project-link {
-  font-size: 12px; font-family: var(--mono); color: var(--blue);
-  padding: 4px 10px; border: 1px solid rgba(79,142,247,0.3); border-radius: var(--r);
-  transition: all 0.2s;
-}
-.project-link:hover { background: rgba(79,142,247,0.1); }
-
-.nav-home { padding-left: 0; border: none !important; margin-right: 0 !important; }
+.section-title-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
+.section-title-row h2 { font-size:22px; font-weight:800; background:linear-gradient(90deg,var(--text),var(--blue)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
 </style>
 </head>
 <body>
 
-<!-- ── Navbar ─────────────────────────────────────────────── -->
 <nav class="navbar">
   <a class="nav-logo" href="index.html">
     <div class="logo-icon">⚡</div>
@@ -100,67 +147,76 @@
   <div class="nav-links">
     <a href="index.html" class="active">Home</a>
     <a href="lld.html">LLD</a>
+    <a href="lld-problems.html">LLD Problems</a>
     <a href="hld.html">HLD</a>
     <a href="patterns.html">Patterns</a>
     <a href="oops.html">OOPs</a>
+    <a href="dsa.html">DSA</a>
     <a href="react.html">React</a>
     <a href="nodejs.html">Node.js</a>
   </div>
   <div class="nav-actions">
-    <button class="search-btn" aria-label="Search">🔍 Search <span class="search-shortcut">⌘K</span></button>
-    <a href="assets/resume.pdf" class="btn-resume" download>Resume ↓</a>
-    <button class="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="search-btn" aria-label="Search">🔍 <span class="search-shortcut">⌘K</span></button>
+    <a href="assets/resume.pdf" class="btn-resume" target="_blank">Resume ↗</a>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
-<!-- ── Search Overlay ─────────────────────────────────────── -->
 <div class="search-overlay" id="searchOverlay">
   <div class="search-modal">
     <div class="search-input-wrap">
       <span>🔍</span>
-      <input class="search-input" id="searchInput" type="text" placeholder="Search topics, patterns, concepts…" autocomplete="off">
+      <input class="search-input" id="searchInput" type="text" placeholder="Search topics, patterns, problems…" autocomplete="off">
       <button class="search-close" id="searchClose">Esc</button>
     </div>
     <div class="search-results" id="searchResults"></div>
   </div>
 </div>
 
-<!-- ── Hero ───────────────────────────────────────────────── -->
+<!-- ── HERO ────────────────────────────────────────────────── -->
 <div class="home-hero">
-  <div class="hero-greeting">// Hello, World! 👋</div>
-  <h1 class="hero-name">I'm Krishna</h1>
+  <div class="hero-intro">
+    <div class="hero-avatar">👨‍💻</div>
+    <div>
+      <div class="hero-greeting">// Hello, World!</div>
+    </div>
+  </div>
+  <h1 class="hero-name">Krishna Karodiwal</h1>
+  <div class="hero-role">⚡ Full-Stack Software Engineer · Cloud-Native &amp; AI Systems</div>
   <p class="hero-tagline">
-    Software Engineer crafting scalable systems.<br>
-    This is my complete interview prep &amp; engineering knowledge portal.
+    1.5+ years architecting serverless backends, event-driven microservices, and AI-powered applications on AWS.<br>
+    Production systems serving <strong style="color:var(--teal)">1M+ users</strong> · AWS Certified · 5× Anthropic Certified · 700+ DSA problems
   </p>
+  <div class="cert-badges">
+    <span class="cert-badge"><span class="dot" style="background:#f90"></span> AWS Certified Developer – Associate</span>
+    <span class="cert-badge"><span class="dot" style="background:#c850c0"></span> 5× Anthropic Certified</span>
+    <span class="cert-badge"><span class="dot" style="background:var(--teal)"></span> B.Tech ECE · MNIT Jaipur</span>
+    <span class="cert-badge"><span class="dot" style="background:var(--blue)"></span> 700+ DSA Problems</span>
+  </div>
   <div class="hero-actions">
-    <a href="lld.html" class="btn-primary">🏗️ Start Learning LLD</a>
-    <a href="#sections" class="btn-outline">📚 Browse All Topics</a>
+    <a href="lld.html" class="btn-primary">🏗️ LLD Notes</a>
+    <a href="lld-problems.html" class="btn-primary" style="background:var(--purple)">🎯 LLD Problems</a>
+    <a href="dsa.html" class="btn-outline">📊 DSA Sheet</a>
     <a href="https://github.com/KK1528" class="btn-outline" target="_blank" rel="noopener">🐙 GitHub</a>
+    <a href="assets/resume.pdf" class="btn-outline" target="_blank">📄 Resume</a>
   </div>
   <div class="tag-row" style="margin-top:28px;">
-    <span class="tag">Low Level Design</span>
-    <span class="tag">High Level Design</span>
-    <span class="tag teal">Design Patterns</span>
-    <span class="tag purple">OOPs</span>
-    <span class="tag orange">System Design</span>
-    <span class="tag">ReactJS</span>
-    <span class="tag teal">Node.js</span>
-    <span class="tag red">Interview Prep</span>
+    <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">TypeScript</span>
+    <span class="tag teal">AWS Lambda</span><span class="tag teal">DynamoDB</span>
+    <span class="tag purple">React</span><span class="tag purple">React Native</span>
+    <span class="tag orange">RAG Pipelines</span><span class="tag orange">Claude API</span>
+    <span class="tag red">MCP</span><span class="tag red">Microservices</span>
   </div>
 </div>
 
-<!-- ── Main Content ───────────────────────────────────────── -->
-<div style="max-width:1140px; margin:0 auto; padding:48px 40px 80px;">
+<div style="max-width:1200px; margin:0 auto; padding:48px 40px 80px;">
 
-  <!-- Overall Progress -->
+  <!-- OVERALL PROGRESS -->
   <div class="overall-progress-card" id="overallProgress">
     <div class="op-top">
       <div>
-        <div class="op-label">📊 Your Overall Progress</div>
-        <div style="font-size:13px; color:var(--muted); margin-top:4px;">Track your learning journey across all modules</div>
+        <div class="op-label">📊 Learning Progress</div>
+        <div style="font-size:13px; color:var(--muted); margin-top:4px;">Track progress across all 8 modules</div>
       </div>
       <div class="op-stat">
         <div class="num overall-num">0%</div>
@@ -169,276 +225,369 @@
     </div>
     <div class="op-bar"><div class="op-fill progress-fill" style="width:0%"></div></div>
     <div class="op-pct-row">
-      <span id="totalTopics">0 / 61 topics done</span>
+      <span id="totalTopics">0 / 108 topics done</span>
       <span class="pct overall-num">0%</span>
     </div>
   </div>
 
-  <!-- Stats Row -->
+  <!-- STATS -->
   <div class="stats-row" style="margin-bottom:48px;">
-    <div class="stat-box">
-      <div class="stat-num" style="color:var(--blue)">6</div>
-      <div class="stat-label">Learning Modules</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-num" style="color:var(--teal)">61</div>
-      <div class="stat-label">Total Topics</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-num" style="color:var(--purple)">13+</div>
-      <div class="stat-label">Design Patterns</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-num" style="color:var(--orange)">9</div>
-      <div class="stat-label">HLD Case Studies</div>
-    </div>
+    <div class="stat-box"><div class="stat-num" style="color:var(--teal)">1M+</div><div class="stat-label">Users in Production</div></div>
+    <div class="stat-box"><div class="stat-num" style="color:var(--blue)">8</div><div class="stat-label">Learning Modules</div></div>
+    <div class="stat-box"><div class="stat-num" style="color:var(--purple)">700+</div><div class="stat-label">DSA Problems Solved</div></div>
+    <div class="stat-box"><div class="stat-num" style="color:var(--orange)">5×</div><div class="stat-label">Anthropic Certified</div></div>
   </div>
 
-  <!-- Learning Sections -->
+  <!-- LEARNING MODULES -->
   <div id="sections">
     <div class="section-title-row">
       <h2>📚 Learning Modules</h2>
-      <span class="chip">6 modules</span>
+      <span class="chip">8 modules</span>
     </div>
     <div class="topic-grid">
-
-      <!-- LLD -->
       <a href="lld.html" class="topic-card blue" data-section="lld" data-total="13">
         <div class="tc-icon">🏗️</div>
         <div class="tc-title">Low Level Design</div>
-        <div class="tc-subtitle">Master the art of writing clean, scalable, maintainable object-oriented code.</div>
+        <div class="tc-subtitle">SOLID, DRY, KISS, Coupling, Composition, DI, Clean Code</div>
         <div class="tc-tags">
-          <span class="tc-tag" style="background:rgba(79,142,247,0.1);color:var(--blue);">SOLID</span>
-          <span class="tc-tag" style="background:rgba(79,142,247,0.1);color:var(--blue);">OOPs</span>
-          <span class="tc-tag" style="background:rgba(79,142,247,0.1);color:var(--blue);">Clean Code</span>
+          <span class="tc-tag" style="background:rgba(79,142,247,0.1);color:var(--blue)">SOLID</span>
+          <span class="tc-tag" style="background:rgba(79,142,247,0.1);color:var(--blue)">OOPs</span>
+          <span class="tc-tag" style="background:rgba(79,142,247,0.1);color:var(--blue)">Clean Code</span>
         </div>
-        <div class="tc-meta">
-          <span class="tc-count">0/13 topics</span>
-          <span style="font-size:11px;color:var(--muted);font-family:var(--mono)">→ ENTER</span>
-        </div>
-        <div class="tc-progress-wrap">
-          <div class="tc-progress-bar"><div class="tc-progress-fill" style="width:0%;background:var(--blue)"></div></div>
-        </div>
+        <div class="tc-meta"><span class="tc-count">0/13 topics</span><span style="font-size:11px;color:var(--muted);font-family:var(--mono)">→ ENTER</span></div>
+        <div class="tc-progress-wrap"><div class="tc-progress-bar"><div class="tc-progress-fill" style="width:0%;background:var(--blue)"></div></div></div>
       </a>
 
-      <!-- Design Patterns -->
-      <a href="patterns.html" class="topic-card purple" data-section="patterns" data-total="13">
-        <div class="tc-icon">🎨</div>
-        <div class="tc-title">Design Patterns</div>
-        <div class="tc-subtitle">Creational, Structural, and Behavioral patterns with real-world analogies and Java code.</div>
+      <a href="lld-problems.html" class="topic-card purple" data-section="lld-problems" data-total="15">
+        <div class="tc-icon">🎯</div>
+        <div class="tc-title">LLD Interview Problems</div>
+        <div class="tc-subtitle">Top 40 Amazon LLD questions with class diagrams, patterns, Java code</div>
         <div class="tc-tags">
-          <span class="tc-tag" style="background:rgba(224,90,240,0.1);color:var(--purple);">Creational</span>
-          <span class="tc-tag" style="background:rgba(224,90,240,0.1);color:var(--purple);">Structural</span>
-          <span class="tc-tag" style="background:rgba(224,90,240,0.1);color:var(--purple);">Behavioral</span>
+          <span class="tc-tag" style="background:rgba(224,90,240,0.1);color:var(--purple)">Very High</span>
+          <span class="tc-tag" style="background:rgba(224,90,240,0.1);color:var(--purple)">Amazon</span>
+          <span class="tc-tag" style="background:rgba(224,90,240,0.1);color:var(--purple)">Patterns</span>
         </div>
-        <div class="tc-meta">
-          <span class="tc-count">0/13 topics</span>
-          <span style="font-size:11px;color:var(--muted);font-family:var(--mono)">→ ENTER</span>
-        </div>
-        <div class="tc-progress-wrap">
-          <div class="tc-progress-bar"><div class="tc-progress-fill" style="width:0%;background:var(--purple)"></div></div>
-        </div>
+        <div class="tc-meta"><span class="tc-count">0/15 topics</span><span style="font-size:11px;color:var(--muted);font-family:var(--mono)">→ ENTER</span></div>
+        <div class="tc-progress-wrap"><div class="tc-progress-bar"><div class="tc-progress-fill" style="width:0%;background:var(--purple)"></div></div></div>
       </a>
 
-      <!-- HLD -->
       <a href="hld.html" class="topic-card orange" data-section="hld" data-total="11">
         <div class="tc-icon">🌐</div>
         <div class="tc-title">High Level Design</div>
-        <div class="tc-subtitle">System design at scale — load balancing, caching, microservices, databases, and 5 case studies.</div>
+        <div class="tc-subtitle">Scalability, caching, microservices, CAP theorem + WhatsApp, YouTube, Uber case studies</div>
         <div class="tc-tags">
-          <span class="tc-tag" style="background:rgba(240,166,56,0.1);color:var(--orange);">Scalability</span>
-          <span class="tc-tag" style="background:rgba(240,166,56,0.1);color:var(--orange);">Case Studies</span>
-          <span class="tc-tag" style="background:rgba(240,166,56,0.1);color:var(--orange);">CAP Theorem</span>
+          <span class="tc-tag" style="background:rgba(240,166,56,0.1);color:var(--orange)">Scalability</span>
+          <span class="tc-tag" style="background:rgba(240,166,56,0.1);color:var(--orange)">Case Studies</span>
         </div>
-        <div class="tc-meta">
-          <span class="tc-count">0/11 topics</span>
-          <span style="font-size:11px;color:var(--muted);font-family:var(--mono)">→ ENTER</span>
-        </div>
-        <div class="tc-progress-wrap">
-          <div class="tc-progress-bar"><div class="tc-progress-fill" style="width:0%;background:var(--orange)"></div></div>
-        </div>
+        <div class="tc-meta"><span class="tc-count">0/11 topics</span><span style="font-size:11px;color:var(--muted);font-family:var(--mono)">→ ENTER</span></div>
+        <div class="tc-progress-wrap"><div class="tc-progress-bar"><div class="tc-progress-fill" style="width:0%;background:var(--orange)"></div></div></div>
       </a>
 
-      <!-- OOPs -->
-      <a href="oops.html" class="topic-card teal" data-section="oops" data-total="8">
+      <a href="patterns.html" class="topic-card teal" data-section="patterns" data-total="13">
+        <div class="tc-icon">🎨</div>
+        <div class="tc-title">Design Patterns</div>
+        <div class="tc-subtitle">GoF patterns — Creational, Structural, Behavioral with Java implementations</div>
+        <div class="tc-tags">
+          <span class="tc-tag" style="background:rgba(56,240,192,0.1);color:var(--teal)">Creational</span>
+          <span class="tc-tag" style="background:rgba(56,240,192,0.1);color:var(--teal)">Behavioral</span>
+        </div>
+        <div class="tc-meta"><span class="tc-count">0/13 topics</span><span style="font-size:11px;color:var(--muted);font-family:var(--mono)">→ ENTER</span></div>
+        <div class="tc-progress-wrap"><div class="tc-progress-bar"><div class="tc-progress-fill" style="width:0%;background:var(--teal)"></div></div></div>
+      </a>
+
+      <a href="oops.html" class="topic-card blue" data-section="oops" data-total="8">
         <div class="tc-icon">🧬</div>
         <div class="tc-title">OOPs Mastery</div>
-        <div class="tc-subtitle">Deep dive into Object-Oriented Programming — from pillars to JVM internals.</div>
+        <div class="tc-subtitle">4 pillars, JVM internals, access modifiers, memory model — Java focused</div>
         <div class="tc-tags">
-          <span class="tc-tag" style="background:rgba(56,240,192,0.1);color:var(--teal);">Encapsulation</span>
-          <span class="tc-tag" style="background:rgba(56,240,192,0.1);color:var(--teal);">Polymorphism</span>
-          <span class="tc-tag" style="background:rgba(56,240,192,0.1);color:var(--teal);">JVM</span>
+          <span class="tc-tag" style="background:rgba(79,142,247,0.1);color:var(--blue)">Inheritance</span>
+          <span class="tc-tag" style="background:rgba(79,142,247,0.1);color:var(--blue)">JVM</span>
         </div>
-        <div class="tc-meta">
-          <span class="tc-count">0/8 topics</span>
-          <span style="font-size:11px;color:var(--muted);font-family:var(--mono)">→ ENTER</span>
-        </div>
-        <div class="tc-progress-wrap">
-          <div class="tc-progress-bar"><div class="tc-progress-fill" style="width:0%;background:var(--teal)"></div></div>
-        </div>
+        <div class="tc-meta"><span class="tc-count">0/8 topics</span><span style="font-size:11px;color:var(--muted);font-family:var(--mono)">→ ENTER</span></div>
+        <div class="tc-progress-wrap"><div class="tc-progress-bar"><div class="tc-progress-fill" style="width:0%;background:var(--blue)"></div></div></div>
       </a>
 
-      <!-- React -->
+      <a href="dsa.html" class="topic-card orange" data-section="dsa" data-total="12">
+        <div class="tc-icon">📊</div>
+        <div class="tc-title">DSA Sheet</div>
+        <div class="tc-subtitle">Sorting, DP, Trees, Graphs, Sliding Window — 700+ problems reference</div>
+        <div class="tc-tags">
+          <span class="tc-tag" style="background:rgba(240,166,56,0.1);color:var(--orange)">DP</span>
+          <span class="tc-tag" style="background:rgba(240,166,56,0.1);color:var(--orange)">Graphs</span>
+          <span class="tc-tag" style="background:rgba(240,166,56,0.1);color:var(--orange)">Trees</span>
+        </div>
+        <div class="tc-meta"><span class="tc-count">0/12 topics</span><span style="font-size:11px;color:var(--muted);font-family:var(--mono)">→ ENTER</span></div>
+        <div class="tc-progress-wrap"><div class="tc-progress-bar"><div class="tc-progress-fill" style="width:0%;background:var(--orange)"></div></div></div>
+      </a>
+
       <a href="react.html" class="topic-card green" data-section="react" data-total="8">
         <div class="tc-icon">⚛️</div>
         <div class="tc-title">ReactJS Quick Revision</div>
-        <div class="tc-subtitle">Hooks, state management, routing, performance — everything for your React interview.</div>
+        <div class="tc-subtitle">Hooks, Context, Redux Toolkit, Router v6 — interview-ready</div>
         <div class="tc-tags">
-          <span class="tc-tag" style="background:rgba(77,190,129,0.1);color:var(--green);">Hooks</span>
-          <span class="tc-tag" style="background:rgba(77,190,129,0.1);color:var(--green);">Context</span>
-          <span class="tc-tag" style="background:rgba(77,190,129,0.1);color:var(--green);">Router</span>
+          <span class="tc-tag" style="background:rgba(77,190,129,0.1);color:var(--green)">Hooks</span>
+          <span class="tc-tag" style="background:rgba(77,190,129,0.1);color:var(--green)">Context</span>
         </div>
-        <div class="tc-meta">
-          <span class="tc-count">0/8 topics</span>
-          <span style="font-size:11px;color:var(--muted);font-family:var(--mono)">→ ENTER</span>
-        </div>
-        <div class="tc-progress-wrap">
-          <div class="tc-progress-bar"><div class="tc-progress-fill" style="width:0%;background:var(--green)"></div></div>
-        </div>
+        <div class="tc-meta"><span class="tc-count">0/8 topics</span><span style="font-size:11px;color:var(--muted);font-family:var(--mono)">→ ENTER</span></div>
+        <div class="tc-progress-wrap"><div class="tc-progress-bar"><div class="tc-progress-fill" style="width:0%;background:var(--green)"></div></div></div>
       </a>
 
-      <!-- NodeJS -->
       <a href="nodejs.html" class="topic-card red" data-section="nodejs" data-total="8">
         <div class="tc-icon">🟩</div>
         <div class="tc-title">Node.js Quick Revision</div>
-        <div class="tc-subtitle">Event loop, streams, Express, auth, scaling — complete Node.js interview prep.</div>
+        <div class="tc-subtitle">Event loop, streams, Express, JWT auth, clustering — full interview prep</div>
         <div class="tc-tags">
-          <span class="tc-tag" style="background:rgba(240,90,90,0.1);color:var(--red);">Event Loop</span>
-          <span class="tc-tag" style="background:rgba(240,90,90,0.1);color:var(--red);">Express</span>
-          <span class="tc-tag" style="background:rgba(240,90,90,0.1);color:var(--red);">Async</span>
+          <span class="tc-tag" style="background:rgba(240,90,90,0.1);color:var(--red)">Event Loop</span>
+          <span class="tc-tag" style="background:rgba(240,90,90,0.1);color:var(--red)">Express</span>
         </div>
-        <div class="tc-meta">
-          <span class="tc-count">0/8 topics</span>
-          <span style="font-size:11px;color:var(--muted);font-family:var(--mono)">→ ENTER</span>
-        </div>
-        <div class="tc-progress-wrap">
-          <div class="tc-progress-bar"><div class="tc-progress-fill" style="width:0%;background:var(--red)"></div></div>
-        </div>
+        <div class="tc-meta"><span class="tc-count">0/8 topics</span><span style="font-size:11px;color:var(--muted);font-family:var(--mono)">→ ENTER</span></div>
+        <div class="tc-progress-wrap"><div class="tc-progress-bar"><div class="tc-progress-fill" style="width:0%;background:var(--red)"></div></div></div>
       </a>
-
     </div>
   </div>
 
   <div class="section-divider"></div>
 
-  <!-- About Me -->
+  <!-- EXPERIENCE -->
+  <div class="section-title-row">
+    <h2>💼 Professional Experience</h2>
+    <span class="chip">1.5+ years</span>
+  </div>
+  <div class="exp-timeline">
+    <div class="exp-card current">
+      <div class="exp-top">
+        <div>
+          <div class="exp-title">Software Product Engineer</div>
+          <div class="exp-company">Atobic · Hyderabad</div>
+        </div>
+        <span class="exp-period exp-current">June 2025 – Present</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Architected <strong>end-to-end serverless microservices</strong> on AWS Lambda, API Gateway, DynamoDB, and S3 — scaling a social networking platform to <strong>1M+ registered users</strong> with 99.9% uptime and zero critical production incidents.</li>
+        <li>Engineered group chat and 1-on-1 messaging services with rule-based authorization — cutting message processing overhead by <strong>35%</strong>.</li>
+        <li>Optimized DynamoDB schema design and REST API contracts with targeted indexing strategies — <strong>70% faster query execution</strong> and <strong>30% lower API latency</strong>.</li>
+        <li>Spearheaded AWS Cognito authentication across <strong>7 microservices</strong>; automated via AWS CDK and CI/CD pipelines — <strong>50% faster deployments</strong>.</li>
+        <li>CloudWatch structured logging &amp; distributed tracing — cutting production issue detection by <strong>40%</strong>. Built mobile features in React Native (Expo) + Zustand.</li>
+      </ul>
+    </div>
+    <div class="exp-card">
+      <div class="exp-top">
+        <div>
+          <div class="exp-title">Software Engineer</div>
+          <div class="exp-company">Digital Shark Technology Pvt. Ltd. · Bangalore</div>
+        </div>
+        <span class="exp-period">Oct 2024 – Apr 2025</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Delivered a <strong>Tour Guide Management System</strong> serving 100K+ users — reducing end-to-end tour workflow delays by <strong>40%</strong>.</li>
+        <li>Implemented <strong>real-time audio streaming via GStreamer</strong> for simultaneous broadcast to 50+ passengers; layered Socket.IO for live chat.</li>
+        <li>Accelerated UI performance across ReactJS and React Native — improving session engagement via component-level optimizations.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ABOUT + RESUME -->
   <div class="about-grid">
     <div class="about-text">
       <h2>About Me</h2>
       <p>
-        Hey! I'm <span class="highlight">Krishna</span>, a software engineer passionate about building
-        clean, scalable systems. I believe in understanding the <em>why</em> behind every design decision —
-        not just memorising patterns.
+        I'm <span class="hl">Krishna Karodiwal</span>, a Full-Stack Software Engineer from Hyderabad (B.Tech ECE, <span class="hl">NIT Jaipur / MNIT</span>).
+        I specialise in building cloud-native, serverless architectures on AWS — with a strong focus on
+        LLD, system design, and AI-powered applications.
       </p>
       <p>
-        This portal is my personal knowledge base, built while studying Low Level Design, System Design,
-        and modern web development. It doubles as my study notes and portfolio.
+        At <span class="hl2">Atobic</span>, I've architected services for 1M+ users using Lambda, DynamoDB, SQS, and Cognito.
+        I'm deeply interested in <span class="hl">RAG Pipelines, Vector Databases, LLM integration</span> (Claude/Gemini), and
+        Model Context Protocol (MCP).
       </p>
       <p>
-        I focus on <span class="highlight">LLD &amp; System Design</span> for interviews while keeping up
-        with <span class="highlight">React</span> and <span class="highlight">Node.js</span> in production projects.
+        Outside of work, I grind DSA on LeetCode (700+ problems) and maintain this portal for
+        software engineering interview prep. Passionate about clean code, scalable design, and the future of AI-native development.
       </p>
       <div class="contact-links">
+        <a href="mailto:kkself427@gmail.com" class="contact-link">✉️ kkself427@gmail.com</a>
         <a href="https://github.com/KK1528" class="contact-link" target="_blank" rel="noopener">🐙 GitHub</a>
-        <a href="https://linkedin.com/in/krishna" class="contact-link" target="_blank" rel="noopener">💼 LinkedIn</a>
-        <a href="mailto:bhavikameowjangid@gmail.com" class="contact-link">✉️ Email</a>
+        <a href="https://linkedin.com/in/krishna-karodiwal" class="contact-link" target="_blank" rel="noopener">💼 LinkedIn</a>
+        <a href="tel:+918058987102" class="contact-link">📱 +91-80589 87102</a>
       </div>
     </div>
     <div>
       <div class="resume-card">
-        <div style="font-size:40px; margin-bottom:12px;">📄</div>
-        <h3>Resume</h3>
-        <p>Download my latest resume with projects, skills, and experience.</p>
-        <a href="assets/resume.pdf" class="resume-btn" download>↓ Download Resume</a>
-        <div style="margin-top:16px; font-size:11px; color:var(--muted); font-family:var(--mono);">PDF · Updated 2025</div>
+        <div style="font-size:48px; margin-bottom:12px;">📄</div>
+        <h3>Krishna Karodiwal</h3>
+        <p>Full-Stack Engineer · AWS Certified · 5× Anthropic Certified<br>NIT Jaipur · Hyderabad, India</p>
+        <a href="assets/resume.pdf" class="resume-btn" target="_blank">↗ View Resume</a>
+        <a href="assets/resume.pdf" class="resume-btn" download style="margin-top:10px;background:var(--surface2);border:1px solid var(--border);color:var(--text);display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:var(--r);font-size:13px;font-weight:600;">↓ Download PDF</a>
+        <div style="margin-top:14px; font-size:11px; color:var(--muted); font-family:var(--mono);">Updated May 2025</div>
       </div>
     </div>
   </div>
 
   <div class="section-divider"></div>
 
-  <!-- Skills -->
+  <!-- CERTIFICATIONS -->
   <div class="section-title-row">
-    <h2>🛠️ Tech Stack</h2>
+    <h2>🏆 Certifications</h2>
+    <span class="chip">6 certs</span>
   </div>
-  <div style="margin-bottom:20px;">
-    <div style="font-size:11px;font-family:var(--mono);color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;">Languages</div>
-    <div class="skills-grid">
-      <div class="skill-badge"><span class="s-icon">☕</span> Java</div>
-      <div class="skill-badge"><span class="s-icon">🟨</span> JavaScript</div>
-      <div class="skill-badge"><span class="s-icon">🔷</span> TypeScript</div>
-      <div class="skill-badge"><span class="s-icon">🐍</span> Python</div>
-      <div class="skill-badge"><span class="s-icon">💻</span> SQL</div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🟠</div>
+      <div class="cert-info">
+        <div class="cert-name">AWS Certified Developer – Associate (DVA-C02)</div>
+        <div class="cert-issuer">Amazon Web Services</div>
+        <div class="cert-date">Feb 2026 – Feb 2029</div>
+      </div>
     </div>
-  </div>
-  <div style="margin-bottom:20px;">
-    <div style="font-size:11px;font-family:var(--mono);color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;">Frameworks & Libraries</div>
-    <div class="skills-grid">
-      <div class="skill-badge"><span class="s-icon">⚛️</span> React</div>
-      <div class="skill-badge"><span class="s-icon">🟩</span> Node.js</div>
-      <div class="skill-badge"><span class="s-icon">🚂</span> Express</div>
-      <div class="skill-badge"><span class="s-icon">🌿</span> Spring Boot</div>
-      <div class="skill-badge"><span class="s-icon">▲</span> Next.js</div>
+    <div class="cert-card">
+      <div class="cert-icon">🤖</div>
+      <div class="cert-info">
+        <div class="cert-name">Building with the Claude API</div>
+        <div class="cert-issuer">Anthropic</div>
+        <div class="cert-date">Apr 2026</div>
+      </div>
     </div>
-  </div>
-  <div>
-    <div style="font-size:11px;font-family:var(--mono);color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;">Tools & Platforms</div>
-    <div class="skills-grid">
-      <div class="skill-badge"><span class="s-icon">🐳</span> Docker</div>
-      <div class="skill-badge"><span class="s-icon">☁️</span> AWS</div>
-      <div class="skill-badge"><span class="s-icon">🔴</span> Redis</div>
-      <div class="skill-badge"><span class="s-icon">🐘</span> PostgreSQL</div>
-      <div class="skill-badge"><span class="s-icon">🟠</span> MongoDB</div>
-      <div class="skill-badge"><span class="s-icon">📨</span> Kafka</div>
-      <div class="skill-badge"><span class="s-icon">🐙</span> Git</div>
+    <div class="cert-card">
+      <div class="cert-icon">🔗</div>
+      <div class="cert-info">
+        <div class="cert-name">Introduction to Model Context Protocol (MCP)</div>
+        <div class="cert-issuer">Anthropic</div>
+        <div class="cert-date">Apr 2026</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🧠</div>
+      <div class="cert-info">
+        <div class="cert-name">Introduction to Agent Skills</div>
+        <div class="cert-issuer">Anthropic</div>
+        <div class="cert-date">Apr 2026</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">⚡</div>
+      <div class="cert-info">
+        <div class="cert-name">Claude Code in Action</div>
+        <div class="cert-issuer">Anthropic</div>
+        <div class="cert-date">May 2026</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🎓</div>
+      <div class="cert-info">
+        <div class="cert-name">B.Tech Electronics &amp; Communication</div>
+        <div class="cert-issuer">NIT Jaipur (MNIT)</div>
+        <div class="cert-date">Nov 2020 – May 2024</div>
+      </div>
     </div>
   </div>
 
   <div class="section-divider"></div>
 
-  <!-- Projects -->
+  <!-- SKILLS -->
+  <div class="section-title-row"><h2>🛠️ Tech Stack</h2></div>
+  <div style="display:flex; flex-direction:column; gap:20px;">
+    <div>
+      <div style="font-size:11px;font-family:var(--mono);color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">Languages &amp; Frameworks</div>
+      <div class="skills-grid">
+        <div class="skill-badge"><span class="s-icon">☕</span> Java</div>
+        <div class="skill-badge"><span class="s-icon">🌿</span> Spring Boot</div>
+        <div class="skill-badge"><span class="s-icon">🔷</span> TypeScript</div>
+        <div class="skill-badge"><span class="s-icon">🟨</span> JavaScript</div>
+        <div class="skill-badge"><span class="s-icon">💻</span> C/C++</div>
+        <div class="skill-badge"><span class="s-icon">⚛️</span> React</div>
+        <div class="skill-badge"><span class="s-icon">📱</span> React Native</div>
+        <div class="skill-badge"><span class="s-icon">🟩</span> Node.js</div>
+        <div class="skill-badge"><span class="s-icon">🚂</span> Express.js</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-family:var(--mono);color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">Cloud &amp; DevOps</div>
+      <div class="skills-grid">
+        <div class="skill-badge"><span class="s-icon">🔶</span> AWS Lambda</div>
+        <div class="skill-badge"><span class="s-icon">🌐</span> API Gateway</div>
+        <div class="skill-badge"><span class="s-icon">⚡</span> DynamoDB</div>
+        <div class="skill-badge"><span class="s-icon">📦</span> S3</div>
+        <div class="skill-badge"><span class="s-icon">📨</span> SQS / SNS</div>
+        <div class="skill-badge"><span class="s-icon">🔐</span> Cognito</div>
+        <div class="skill-badge"><span class="s-icon">📊</span> CloudWatch</div>
+        <div class="skill-badge"><span class="s-icon">🏗️</span> AWS CDK</div>
+        <div class="skill-badge"><span class="s-icon">🐳</span> Docker</div>
+        <div class="skill-badge"><span class="s-icon">🔄</span> CI/CD</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-family:var(--mono);color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">Databases &amp; AI</div>
+      <div class="skills-grid">
+        <div class="skill-badge"><span class="s-icon">🟠</span> MongoDB</div>
+        <div class="skill-badge"><span class="s-icon">🐘</span> PostgreSQL</div>
+        <div class="skill-badge"><span class="s-icon">🧠</span> RAG Pipelines</div>
+        <div class="skill-badge"><span class="s-icon">🔮</span> Vector Embeddings</div>
+        <div class="skill-badge"><span class="s-icon">🤖</span> Claude API</div>
+        <div class="skill-badge"><span class="s-icon">🔗</span> MCP Protocol</div>
+        <div class="skill-badge"><span class="s-icon">✍️</span> Prompt Engineering</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- PROJECTS -->
   <div class="section-title-row">
     <h2>🚀 Projects</h2>
-    <a href="https://github.com/KK1528" class="chip" target="_blank" rel="noopener">View all on GitHub →</a>
+    <a href="https://github.com/KK1528" class="chip" target="_blank" rel="noopener">All on GitHub →</a>
   </div>
   <div class="projects-grid">
     <div class="project-card">
-      <h3>🏗️ DevPortal</h3>
-      <p>This site! A complete Software Engineering learning portal with progress tracking, search, and comprehensive notes.</p>
-      <div class="project-links">
-        <a href="https://github.com/KK1528/LLD" class="project-link" target="_blank">GitHub</a>
-        <a href="https://kk1528.github.io/LLD/" class="project-link" target="_blank">Live →</a>
-      </div>
-    </div>
-    <div class="project-card">
-      <h3>⚙️ LLD Implementations</h3>
-      <p>Java implementations of classic LLD problems — Parking Lot, Library System, ATM, Snake Game, and more.</p>
+      <h3>🤖 AI-Powered Code Review System</h3>
+      <p>Structured SKILL.md configs for AI-driven PR reviews via Claude API and MCP. Automated review triggers in CI/CD — raising team code quality consistently.</p>
+      <div style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-bottom:12px;">Claude API · MCP · CI/CD · Feb 2026</div>
       <div class="project-links">
         <a href="https://github.com/KK1528" class="project-link" target="_blank">GitHub</a>
       </div>
     </div>
     <div class="project-card">
-      <h3>📐 System Design Notes</h3>
-      <p>Detailed HLD breakdowns for WhatsApp, YouTube, Uber, Instagram, and URL Shortener with diagrams.</p>
+      <h3>🌐 Social Networking Platform</h3>
+      <p>Serverless microservices on AWS Lambda + DynamoDB. 1M+ registered users, 99.9% uptime. Group chat, 1-on-1 messaging, rule-based authorization.</p>
+      <div style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-bottom:12px;">AWS Lambda · DynamoDB · Cognito · React Native</div>
       <div class="project-links">
-        <a href="hld.html" class="project-link">View Notes →</a>
+        <span class="project-link" style="color:var(--teal)">@ Atobic</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <h3>🎙️ Tour Guide Management System</h3>
+      <p>Real-time audio streaming via GStreamer for 50+ passengers. Socket.IO for live chat. ReactJS + React Native UI serving 100K+ users.</p>
+      <div style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-bottom:12px;">GStreamer · Socket.IO · React · Node.js</div>
+      <div class="project-links">
+        <span class="project-link" style="color:var(--teal)">@ Digital Shark</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <h3>⚡ DevPortal (This Site)</h3>
+      <p>Complete Software Engineering learning portal — LLD, HLD, Patterns, OOPs, DSA, React, Node.js. Progress tracking, search, and interview prep.</p>
+      <div style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-bottom:12px;">Vanilla JS · GitHub Pages · 2025</div>
+      <div class="project-links">
+        <a href="https://github.com/KK1528/LLD" class="project-link" target="_blank">GitHub</a>
+        <a href="https://kk1528.github.io/LLD/" class="project-link" target="_blank">Live →</a>
       </div>
     </div>
   </div>
 
 </div>
 
-<!-- ── Footer ─────────────────────────────────────────────── -->
 <footer class="footer">
-  <div>Built by <strong>Krishna</strong> · Software Engineering Learning Portal</div>
-  <div class="footer-links">
-    <a href="https://github.com/KK1528" target="_blank" rel="noopener">GitHub</a>
-    <a href="lld.html">LLD</a>
-    <a href="hld.html">HLD</a>
-    <a href="patterns.html">Patterns</a>
-    <a href="oops.html">OOPs</a>
+  <div>
+    <strong>Krishna Karodiwal</strong> · kkself427@gmail.com · +91-80589 87102 · Hyderabad, India
   </div>
-  <div class="footer-credit">⚡ DevPortal v2.0</div>
+  <div class="footer-links">
+    <a href="https://github.com/KK1528" target="_blank">GitHub</a>
+    <a href="lld.html">LLD</a>
+    <a href="lld-problems.html">Problems</a>
+    <a href="hld.html">HLD</a>
+    <a href="dsa.html">DSA</a>
+  </div>
+  <div class="footer-credit">⚡ DevPortal v2.1</div>
 </footer>
 
 <script src="assets/js/portal.js"></script>

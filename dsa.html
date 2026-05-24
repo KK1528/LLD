@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA — Data Structures & Algorithms | DevPortal</title>
+<meta name="description" content="Complete DSA revision — Sorting, Arrays, Binary Search, Linked Lists, Trees, Graphs, DP, Backtracking with Java code and complexity tables.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/portal.css">
+</head>
+<body data-section="dsa">
+
+<!-- ── Navbar ─────────────────────────────────────────────── -->
+<nav class="navbar">
+  <a class="nav-logo" href="index.html">
+    <div class="logo-icon">⚡</div>
+    <span class="logo-name">DevPortal</span>
+    <span class="logo-tag">Krishna</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="lld.html">LLD</a>
+    <a href="lld-problems.html">LLD Problems</a>
+    <a href="hld.html">HLD</a>
+    <a href="patterns.html">Patterns</a>
+    <a href="oops.html">OOPs</a>
+    <a href="dsa.html" class="active">DSA</a>
+    <a href="react.html">React</a>
+    <a href="nodejs.html">Node.js</a>
+  </div>
+  <div class="nav-actions">
+    <button class="search-btn">🔍 Search <span class="search-shortcut">⌘K</span></button>
+    <a href="assets/resume.pdf" class="btn-resume" download>Resume ↓</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ── Search Overlay ─────────────────────────────────────── -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search topics…" autocomplete="off">
+      <button class="search-close" id="searchClose">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- ── Page Wrap ──────────────────────────────────────────── -->
+<div class="page-wrap">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-progress">
+      <div class="progress-label"><span>Progress</span><span class="progress-pct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Fundamentals</div>
+      <a href="#sorting" class="sidebar-item"><span class="sidebar-check" data-topic="sorting"></span>Sorting Algorithms</a>
+      <a href="#arrays" class="sidebar-item"><span class="sidebar-check" data-topic="arrays"></span>Arrays & Two Pointers</a>
+      <a href="#binary-search" class="sidebar-item"><span class="sidebar-check" data-topic="binary-search"></span>Binary Search</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Data Structures</div>
+      <a href="#linked-lists" class="sidebar-item"><span class="sidebar-check" data-topic="linked-lists"></span>Linked Lists</a>
+      <a href="#stack-queue" class="sidebar-item"><span class="sidebar-check" data-topic="stack-queue"></span>Stack & Queue</a>
+      <a href="#hashmaps" class="sidebar-item"><span class="sidebar-check" data-topic="hashmaps"></span>Hash Maps & Sets</a>
+      <a href="#heaps" class="sidebar-item"><span class="sidebar-check" data-topic="heaps"></span>Heaps & Priority Queue</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Trees & Graphs</div>
+      <a href="#trees" class="sidebar-item"><span class="sidebar-check" data-topic="trees"></span>Trees & BST</a>
+      <a href="#graphs" class="sidebar-item"><span class="sidebar-check" data-topic="graphs"></span>Graphs (BFS/DFS)</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Advanced</div>
+      <a href="#dp" class="sidebar-item"><span class="sidebar-check" data-topic="dp"></span>Dynamic Programming</a>
+      <a href="#backtracking" class="sidebar-item"><span class="sidebar-check" data-topic="backtracking"></span>Recursion & Backtracking</a>
+      <a href="#strings" class="sidebar-item"><span class="sidebar-check" data-topic="strings"></span>Strings</a>
+    </div>
+  </aside>
+  <div class="sidebar-overlay"></div>
+
+  <!-- Main Content -->
+  <main class="content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> <span>›</span> <span>DSA</span>
+    </div>
+
+    <div class="page-header">
+      <h1 class="page-title">📊 DSA Quick Revision</h1>
+      <p class="page-subtitle">700+ problems solved. Core patterns, complexity analysis, and Java implementations — everything you need for coding interviews.</p>
+    </div>
+
+    <!-- Complexity Cheatsheet -->
+    <section class="section-card cv-purple" style="margin-bottom:2rem;">
+      <div class="card-header">
+        <span class="card-icon">⏱️</span>
+        <div><div class="card-title">Big-O Complexity Cheatsheet</div></div>
+      </div>
+      <div class="card-body">
+        <table class="dsa-table">
+          <tr><th>Algorithm / Structure</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th></tr>
+          <tr><td>Array Access</td><td class="tc-green">O(1)</td><td class="tc-green">O(1)</td><td class="tc-green">O(1)</td><td>O(n)</td></tr>
+          <tr><td>Binary Search</td><td class="tc-green">O(1)</td><td class="tc-blue">O(log n)</td><td class="tc-blue">O(log n)</td><td>O(1)</td></tr>
+          <tr><td>Merge Sort</td><td class="tc-orange">O(n log n)</td><td class="tc-orange">O(n log n)</td><td class="tc-orange">O(n log n)</td><td>O(n)</td></tr>
+          <tr><td>Quick Sort</td><td class="tc-orange">O(n log n)</td><td class="tc-orange">O(n log n)</td><td class="tc-red">O(n²)</td><td>O(log n)</td></tr>
+          <tr><td>Heap Sort</td><td class="tc-orange">O(n log n)</td><td class="tc-orange">O(n log n)</td><td class="tc-orange">O(n log n)</td><td>O(1)</td></tr>
+          <tr><td>HashMap get/put</td><td class="tc-green">O(1)</td><td class="tc-green">O(1)</td><td class="tc-red">O(n)</td><td>O(n)</td></tr>
+          <tr><td>BST search</td><td class="tc-green">O(1)</td><td class="tc-blue">O(log n)</td><td class="tc-red">O(n)</td><td>O(n)</td></tr>
+          <tr><td>BFS / DFS</td><td>—</td><td class="tc-orange">O(V+E)</td><td class="tc-orange">O(V+E)</td><td>O(V)</td></tr>
+          <tr><td>Dijkstra</td><td>—</td><td class="tc-orange">O((V+E) log V)</td><td class="tc-orange">O((V+E) log V)</td><td>O(V)</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────── -->
+
+    <!-- Sorting -->
+    <section class="section-card cv-blue" id="sorting">
+      <div class="card-header">
+        <span class="card-icon">📊</span>
+        <div>
+          <div class="card-title">Sorting Algorithms</div>
+          <div class="card-sub">6 core algorithms — know time/space complexity cold</div>
+        </div>
+        <button class="topic-check-btn" data-topic="sorting">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <table class="dsa-table">
+          <tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable?</th></tr>
+          <tr><td>Bubble Sort</td><td class="tc-green">O(n)</td><td class="tc-red">O(n²)</td><td class="tc-red">O(n²)</td><td>O(1)</td><td>✅</td></tr>
+          <tr><td>Selection Sort</td><td class="tc-red">O(n²)</td><td class="tc-red">O(n²)</td><td class="tc-red">O(n²)</td><td>O(1)</td><td>❌</td></tr>
+          <tr><td>Insertion Sort</td><td class="tc-green">O(n)</td><td class="tc-red">O(n²)</td><td class="tc-red">O(n²)</td><td>O(1)</td><td>✅</td></tr>
+          <tr><td>Merge Sort</td><td class="tc-orange">O(n log n)</td><td class="tc-orange">O(n log n)</td><td class="tc-orange">O(n log n)</td><td>O(n)</td><td>✅</td></tr>
+          <tr><td>Quick Sort</td><td class="tc-orange">O(n log n)</td><td class="tc-orange">O(n log n)</td><td class="tc-red">O(n²)</td><td>O(log n)</td><td>❌</td></tr>
+          <tr><td>Heap Sort</td><td class="tc-orange">O(n log n)</td><td class="tc-orange">O(n log n)</td><td class="tc-orange">O(n log n)</td><td>O(1)</td><td>❌</td></tr>
+          <tr><td>Counting Sort</td><td class="tc-green">O(n+k)</td><td class="tc-green">O(n+k)</td><td class="tc-green">O(n+k)</td><td>O(k)</td><td>✅</td></tr>
+        </table>
+
+        <h3 class="sub-heading">Merge Sort — Divide & Conquer</h3>
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java</span></div>
+          <pre class="code-block"><span class="ck">public void</span> mergeSort(<span class="ck">int</span>[] arr, <span class="ck">int</span> left, <span class="ck">int</span> right) {
+    <span class="ck">if</span> (left >= right) <span class="ck">return</span>;
+    <span class="ck">int</span> mid = left + (right - left) / 2;
+    mergeSort(arr, left, mid);
+    mergeSort(arr, mid + 1, right);
+    merge(arr, left, mid, right);
+}
+
+<span class="ck">private void</span> merge(<span class="ck">int</span>[] arr, <span class="ck">int</span> left, <span class="ck">int</span> mid, <span class="ck">int</span> right) {
+    <span class="ck">int</span>[] temp = Arrays.copyOfRange(arr, left, right + 1);
+    <span class="ck">int</span> i = 0, j = mid - left + 1, k = left;
+    <span class="ck">while</span> (i <= mid - left && j < temp.length)
+        arr[k++] = (temp[i] <= temp[j]) ? temp[i++] : temp[j++];
+    <span class="ck">while</span> (i <= mid - left) arr[k++] = temp[i++];
+    <span class="ck">while</span> (j < temp.length) arr[k++] = temp[j++];
+}</pre>
+        </div>
+
+        <h3 class="sub-heading">Quick Sort — Partition</h3>
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java</span></div>
+          <pre class="code-block"><span class="ck">public void</span> quickSort(<span class="ck">int</span>[] arr, <span class="ck">int</span> low, <span class="ck">int</span> high) {
+    <span class="ck">if</span> (low < high) {
+        <span class="ck">int</span> pivot = partition(arr, low, high);
+        quickSort(arr, low, pivot - 1);
+        quickSort(arr, pivot + 1, high);
+    }
+}
+
+<span class="ck">private int</span> partition(<span class="ck">int</span>[] arr, <span class="ck">int</span> low, <span class="ck">int</span> high) {
+    <span class="ck">int</span> pivot = arr[high], i = low - 1;
+    <span class="ck">for</span> (<span class="ck">int</span> j = low; j < high; j++) {
+        <span class="ck">if</span> (arr[j] <= pivot) {
+            i++;
+            <span class="ck">int</span> tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+        }
+    }
+    <span class="ck">int</span> tmp = arr[i+1]; arr[i+1] = arr[high]; arr[high] = tmp;
+    <span class="ck">return</span> i + 1;
+}</pre>
+        </div>
+
+        <div class="interview-card" style="margin-top:1rem;">
+          <div class="ic-header">🎯 Interview Points</div>
+          <ul class="ic-list">
+            <li>Merge Sort — use for <strong>Linked Lists</strong> (no random access needed, stable)</li>
+            <li>Quick Sort — best for <strong>arrays in practice</strong>, randomize pivot to avoid O(n²)</li>
+            <li>Insertion Sort — best for <strong>nearly sorted</strong> or small arrays (n &lt; 20)</li>
+            <li>Counting Sort — use when range k is O(n) — e.g., characters, scores 0-100</li>
+            <li>Java's <code>Arrays.sort()</code> uses Dual-Pivot QuickSort (primitives) and TimSort (objects)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Arrays & Two Pointers -->
+    <section class="section-card cv-teal" id="arrays">
+      <div class="card-header">
+        <span class="card-icon">🔢</span>
+        <div>
+          <div class="card-title">Arrays, Two Pointers & Sliding Window</div>
+          <div class="card-sub">The most common pattern family in coding interviews</div>
+        </div>
+        <button class="topic-check-btn" data-topic="arrays">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="concept-grid">
+          <div class="concept-item">
+            <div class="concept-title">Two Pointers</div>
+            <div class="concept-desc">Left + Right pointers moving toward each other. Use on sorted arrays. Time: O(n), Space: O(1).</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">Sliding Window</div>
+            <div class="concept-desc">Expand/shrink a window. Use for substring/subarray problems. Fixed or variable size.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">Prefix Sum</div>
+            <div class="concept-desc">Precompute sum[0..i]. Range sum = prefix[j] - prefix[i-1]. O(1) query after O(n) build.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">Kadane's Algorithm</div>
+            <div class="concept-desc">Maximum subarray sum. Track current max vs global max. O(n).</div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Two Sum Variants</h3>
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java</span></div>
+          <pre class="code-block"><span class="cm">// Two Sum — unsorted — O(n) with HashMap</span>
+<span class="ck">public int</span>[] twoSum(<span class="ck">int</span>[] nums, <span class="ck">int</span> target) {
+    Map&lt;Integer, Integer&gt; map = <span class="ck">new</span> HashMap&lt;&gt;();
+    <span class="ck">for</span> (<span class="ck">int</span> i = 0; i < nums.length; i++) {
+        <span class="ck">int</span> complement = target - nums[i];
+        <span class="ck">if</span> (map.containsKey(complement)) <span class="ck">return new int</span>[]{map.get(complement), i};
+        map.put(nums[i], i);
+    }
+    <span class="ck">return new int</span>[]{};
+}
+
+<span class="cm">// Two Sum — sorted — O(n) two pointers</span>
+<span class="ck">public int</span>[] twoSumSorted(<span class="ck">int</span>[] nums, <span class="ck">int</span> target) {
+    <span class="ck">int</span> left = 0, right = nums.length - 1;
+    <span class="ck">while</span> (left < right) {
+        <span class="ck">int</span> sum = nums[left] + nums[right];
+        <span class="ck">if</span> (sum == target) <span class="ck">return new int</span>[]{left, right};
+        <span class="ck">else if</span> (sum < target) left++;
+        <span class="ck">else</span> right--;
+    }
+    <span class="ck">return new int</span>[]{};
+}</pre>
+        </div>
+
+        <h3 class="sub-heading">Sliding Window — Longest Substring Without Repeating</h3>
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java — Variable Sliding Window</span></div>
+          <pre class="code-block"><span class="ck">public int</span> lengthOfLongestSubstring(String s) {
+    Map&lt;Character, Integer&gt; map = <span class="ck">new</span> HashMap&lt;&gt;();
+    <span class="ck">int</span> left = 0, maxLen = 0;
+    <span class="ck">for</span> (<span class="ck">int</span> right = 0; right < s.length(); right++) {
+        <span class="ck">char</span> c = s.charAt(right);
+        <span class="ck">if</span> (map.containsKey(c) && map.get(c) >= left)
+            left = map.get(c) + 1; <span class="cm">// shrink window</span>
+        map.put(c, right);
+        maxLen = Math.max(maxLen, right - left + 1);
+    }
+    <span class="ck">return</span> maxLen;
+}</pre>
+        </div>
+
+        <h3 class="sub-heading">Trapping Rain Water — O(n) time O(1) space</h3>
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java — Two Pointer Approach</span></div>
+          <pre class="code-block"><span class="ck">public int</span> trap(<span class="ck">int</span>[] height) {
+    <span class="ck">int</span> left = 0, right = height.length - 1;
+    <span class="ck">int</span> leftMax = 0, rightMax = 0, water = 0;
+    <span class="ck">while</span> (left < right) {
+        <span class="ck">if</span> (height[left] < height[right]) {
+            leftMax = Math.max(leftMax, height[left]);
+            water += leftMax - height[left++];
+        } <span class="ck">else</span> {
+            rightMax = Math.max(rightMax, height[right]);
+            water += rightMax - height[right--];
+        }
+    }
+    <span class="ck">return</span> water;
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Binary Search -->
+    <section class="section-card cv-orange" id="binary-search">
+      <div class="card-header">
+        <span class="card-icon">🔍</span>
+        <div>
+          <div class="card-title">Binary Search & Variants</div>
+          <div class="card-sub">O(log n) — works on sorted arrays, can apply to answer space</div>
+        </div>
+        <button class="topic-check-btn" data-topic="binary-search">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java — Template (3 variants)</span></div>
+          <pre class="code-block"><span class="cm">// Classic: find exact target</span>
+<span class="ck">public int</span> binarySearch(<span class="ck">int</span>[] arr, <span class="ck">int</span> target) {
+    <span class="ck">int</span> lo = 0, hi = arr.length - 1;
+    <span class="ck">while</span> (lo <= hi) {
+        <span class="ck">int</span> mid = lo + (hi - lo) / 2; <span class="cm">// avoid overflow</span>
+        <span class="ck">if</span> (arr[mid] == target) <span class="ck">return</span> mid;
+        <span class="ck">else if</span> (arr[mid] < target) lo = mid + 1;
+        <span class="ck">else</span> hi = mid - 1;
+    }
+    <span class="ck">return</span> -1;
+}
+
+<span class="cm">// Lower bound: first index where arr[i] >= target</span>
+<span class="ck">public int</span> lowerBound(<span class="ck">int</span>[] arr, <span class="ck">int</span> target) {
+    <span class="ck">int</span> lo = 0, hi = arr.length;
+    <span class="ck">while</span> (lo < hi) {
+        <span class="ck">int</span> mid = lo + (hi - lo) / 2;
+        <span class="ck">if</span> (arr[mid] < target) lo = mid + 1;
+        <span class="ck">else</span> hi = mid;
+    }
+    <span class="ck">return</span> lo;
+}
+
+<span class="cm">// Search in rotated sorted array</span>
+<span class="ck">public int</span> searchRotated(<span class="ck">int</span>[] nums, <span class="ck">int</span> target) {
+    <span class="ck">int</span> lo = 0, hi = nums.length - 1;
+    <span class="ck">while</span> (lo <= hi) {
+        <span class="ck">int</span> mid = lo + (hi - lo) / 2;
+        <span class="ck">if</span> (nums[mid] == target) <span class="ck">return</span> mid;
+        <span class="ck">if</span> (nums[lo] <= nums[mid]) { <span class="cm">// left half sorted</span>
+            <span class="ck">if</span> (nums[lo] <= target && target < nums[mid]) hi = mid - 1;
+            <span class="ck">else</span> lo = mid + 1;
+        } <span class="ck">else</span> { <span class="cm">// right half sorted</span>
+            <span class="ck">if</span> (nums[mid] < target && target <= nums[hi]) lo = mid + 1;
+            <span class="ck">else</span> hi = mid - 1;
+        }
+    }
+    <span class="ck">return</span> -1;
+}</pre>
+        </div>
+
+        <div class="interview-card" style="margin-top:1rem;">
+          <div class="ic-header">🎯 Binary Search on Answer Space</div>
+          <ul class="ic-list">
+            <li><strong>Koko Eating Bananas</strong>: BS on speed (1 to max pile)</li>
+            <li><strong>Minimum Days to make M Bouquets</strong>: BS on days</li>
+            <li><strong>Aggressive Cows / Allocate Books</strong>: BS on minimum distance/pages</li>
+            <li>Pattern: "minimize the maximum" or "maximize the minimum" → Binary Search on answer</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Linked Lists -->
+    <section class="section-card cv-blue" id="linked-lists">
+      <div class="card-header">
+        <span class="card-icon">🔗</span>
+        <div>
+          <div class="card-title">Linked Lists</div>
+          <div class="card-sub">Fast & slow pointers, reversal, merge — classic patterns</div>
+        </div>
+        <button class="topic-check-btn" data-topic="linked-lists">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="concept-grid">
+          <div class="concept-item">
+            <div class="concept-title">Fast & Slow Pointers</div>
+            <div class="concept-desc">Cycle detection (Floyd's), middle of list, nth from end.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">Reversal</div>
+            <div class="concept-desc">In-place reversal with 3 pointers (prev, curr, next). Reverse in groups of K.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">Merge</div>
+            <div class="concept-desc">Merge two sorted lists, merge K sorted lists (heap).</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">Dummy Node Trick</div>
+            <div class="concept-desc">Dummy head simplifies edge cases (empty list, single node).</div>
+          </div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java — Core Operations</span></div>
+          <pre class="code-block"><span class="cm">// Reverse Linked List — O(n) O(1)</span>
+<span class="ck">public</span> <span class="cc">ListNode</span> reverse(<span class="cc">ListNode</span> head) {
+    <span class="cc">ListNode</span> prev = <span class="ck">null</span>, curr = head;
+    <span class="ck">while</span> (curr != <span class="ck">null</span>) {
+        <span class="cc">ListNode</span> next = curr.next;
+        curr.next = prev;
+        prev = curr;
+        curr = next;
+    }
+    <span class="ck">return</span> prev;
+}
+
+<span class="cm">// Detect Cycle — Floyd's Tortoise & Hare</span>
+<span class="ck">public boolean</span> hasCycle(<span class="cc">ListNode</span> head) {
+    <span class="cc">ListNode</span> slow = head, fast = head;
+    <span class="ck">while</span> (fast != <span class="ck">null</span> && fast.next != <span class="ck">null</span>) {
+        slow = slow.next;
+        fast = fast.next.next;
+        <span class="ck">if</span> (slow == fast) <span class="ck">return true</span>;
+    }
+    <span class="ck">return false</span>;
+}
+
+<span class="cm">// Merge Two Sorted Lists</span>
+<span class="ck">public</span> <span class="cc">ListNode</span> mergeTwoLists(<span class="cc">ListNode</span> l1, <span class="cc">ListNode</span> l2) {
+    <span class="cc">ListNode</span> dummy = <span class="ck">new</span> <span class="cc">ListNode</span>(0), curr = dummy;
+    <span class="ck">while</span> (l1 != <span class="ck">null</span> && l2 != <span class="ck">null</span>) {
+        <span class="ck">if</span> (l1.val <= l2.val) { curr.next = l1; l1 = l1.next; }
+        <span class="ck">else</span>                  { curr.next = l2; l2 = l2.next; }
+        curr = curr.next;
+    }
+    curr.next = (l1 != <span class="ck">null</span>) ? l1 : l2;
+    <span class="ck">return</span> dummy.next;
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack & Queue -->
+    <section class="section-card cv-red" id="stack-queue">
+      <div class="card-header">
+        <span class="card-icon">📚</span>
+        <div>
+          <div class="card-title">Stack & Queue</div>
+          <div class="card-sub">Monotonic stack, deque, BFS patterns</div>
+        </div>
+        <button class="topic-check-btn" data-topic="stack-queue">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java — Monotonic Stack (Next Greater Element)</span></div>
+          <pre class="code-block"><span class="cm">// Next Greater Element — O(n) using monotonic stack</span>
+<span class="ck">public int</span>[] nextGreaterElement(<span class="ck">int</span>[] nums) {
+    <span class="ck">int</span>[] result = <span class="ck">new int</span>[nums.length];
+    Arrays.fill(result, -1);
+    Deque&lt;Integer&gt; stack = <span class="ck">new</span> ArrayDeque&lt;&gt;(); <span class="cm">// stores indices</span>
+
+    <span class="ck">for</span> (<span class="ck">int</span> i = 0; i < nums.length; i++) {
+        <span class="ck">while</span> (!stack.isEmpty() && nums[i] > nums[stack.peek()])
+            result[stack.pop()] = nums[i]; <span class="cm">// found NGE for popped index</span>
+        stack.push(i);
+    }
+    <span class="ck">return</span> result;
+}
+
+<span class="cm">// Valid Parentheses</span>
+<span class="ck">public boolean</span> isValid(String s) {
+    Deque&lt;Character&gt; stack = <span class="ck">new</span> ArrayDeque&lt;&gt;();
+    <span class="ck">for</span> (<span class="ck">char</span> c : s.toCharArray()) {
+        <span class="ck">if</span> (<span class="cs">"({["</span>.indexOf(c) >= 0) stack.push(c);
+        <span class="ck">else</span> {
+            <span class="ck">if</span> (stack.isEmpty()) <span class="ck">return false</span>;
+            <span class="ck">char</span> top = stack.pop();
+            <span class="ck">if</span> (c == ')' && top != '(') <span class="ck">return false</span>;
+            <span class="ck">if</span> (c == '}' && top != '{') <span class="ck">return false</span>;
+            <span class="ck">if</span> (c == ']' && top != '[') <span class="ck">return false</span>;
+        }
+    }
+    <span class="ck">return</span> stack.isEmpty();
+}</pre>
+        </div>
+
+        <div class="interview-card" style="margin-top:1rem;">
+          <div class="ic-header">🎯 Monotonic Stack Use Cases</div>
+          <ul class="ic-list">
+            <li><strong>Next Greater Element</strong> — decreasing monotonic stack</li>
+            <li><strong>Largest Rectangle in Histogram</strong> — track left boundaries</li>
+            <li><strong>Daily Temperatures</strong> — days until warmer temperature</li>
+            <li><strong>Sliding Window Maximum</strong> — use monotonic deque, O(n)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hash Maps -->
+    <section class="section-card cv-green" id="hashmaps">
+      <div class="card-header">
+        <span class="card-icon">#️⃣</span>
+        <div>
+          <div class="card-title">Hash Maps & Sets</div>
+          <div class="card-sub">Frequency counting, anagrams, grouping — O(1) lookups</div>
+        </div>
+        <button class="topic-check-btn" data-topic="hashmaps">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java — Common HashMap Patterns</span></div>
+          <pre class="code-block"><span class="cm">// Group Anagrams — O(n·k log k)</span>
+<span class="ck">public</span> List&lt;List&lt;String&gt;&gt; groupAnagrams(String[] strs) {
+    Map&lt;String, List&lt;String&gt;&gt; map = <span class="ck">new</span> HashMap&lt;&gt;();
+    <span class="ck">for</span> (String s : strs) {
+        <span class="ck">char</span>[] chars = s.toCharArray();
+        Arrays.sort(chars);
+        String key = <span class="ck">new</span> String(chars);
+        map.computeIfAbsent(key, k -> <span class="ck">new</span> ArrayList&lt;&gt;()).add(s);
+    }
+    <span class="ck">return new</span> ArrayList&lt;&gt;(map.values());
+}
+
+<span class="cm">// Subarray sum equals K — prefix sum + HashMap O(n)</span>
+<span class="ck">public int</span> subarraySum(<span class="ck">int</span>[] nums, <span class="ck">int</span> k) {
+    Map&lt;Integer, Integer&gt; prefixCount = <span class="ck">new</span> HashMap&lt;&gt;();
+    prefixCount.put(0, 1);
+    <span class="ck">int</span> sum = 0, count = 0;
+    <span class="ck">for</span> (<span class="ck">int</span> n : nums) {
+        sum += n;
+        count += prefixCount.getOrDefault(sum - k, 0);
+        prefixCount.merge(sum, 1, Integer::sum);
+    }
+    <span class="ck">return</span> count;
+}
+
+<span class="cm">// Top K Frequent Elements — O(n log k) with heap</span>
+<span class="ck">public int</span>[] topKFrequent(<span class="ck">int</span>[] nums, <span class="ck">int</span> k) {
+    Map&lt;Integer, Integer&gt; freq = <span class="ck">new</span> HashMap&lt;&gt;();
+    <span class="ck">for</span> (<span class="ck">int</span> n : nums) freq.merge(n, 1, Integer::sum);
+    PriorityQueue&lt;Integer&gt; heap = <span class="ck">new</span> PriorityQueue&lt;&gt;(Comparator.comparingInt(freq::get));
+    <span class="ck">for</span> (<span class="ck">int</span> key : freq.keySet()) {
+        heap.offer(key);
+        <span class="ck">if</span> (heap.size() > k) heap.poll();
+    }
+    <span class="ck">return</span> heap.stream().mapToInt(x -> x).toArray();
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heaps -->
+    <section class="section-card cv-purple" id="heaps">
+      <div class="card-header">
+        <span class="card-icon">🏔️</span>
+        <div>
+          <div class="card-title">Heaps & Priority Queue</div>
+          <div class="card-sub">K-way merge, K-th largest, median of stream</div>
+        </div>
+        <button class="topic-check-btn" data-topic="heaps">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="concept-grid">
+          <div class="concept-item">
+            <div class="concept-title">Min-Heap</div>
+            <div class="concept-desc"><code>new PriorityQueue&lt;&gt;()</code> — peek/poll returns minimum. Use for K largest elements.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">Max-Heap</div>
+            <div class="concept-desc"><code>new PriorityQueue&lt;&gt;(Collections.reverseOrder())</code> — returns maximum. Use for K smallest.</div>
+          </div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java — Merge K Sorted Lists (O(n log k))</span></div>
+          <pre class="code-block"><span class="ck">public</span> <span class="cc">ListNode</span> mergeKLists(<span class="cc">ListNode</span>[] lists) {
+    PriorityQueue&lt;<span class="cc">ListNode</span>&gt; pq = <span class="ck">new</span> PriorityQueue&lt;&gt;(Comparator.comparingInt(n -> n.val));
+    <span class="ck">for</span> (<span class="cc">ListNode</span> node : lists)
+        <span class="ck">if</span> (node != <span class="ck">null</span>) pq.offer(node);
+
+    <span class="cc">ListNode</span> dummy = <span class="ck">new</span> <span class="cc">ListNode</span>(0), curr = dummy;
+    <span class="ck">while</span> (!pq.isEmpty()) {
+        <span class="cc">ListNode</span> node = pq.poll();
+        curr.next = node;
+        curr = curr.next;
+        <span class="ck">if</span> (node.next != <span class="ck">null</span>) pq.offer(node.next);
+    }
+    <span class="ck">return</span> dummy.next;
+}
+
+<span class="cm">// Median of a Data Stream — two heaps trick</span>
+<span class="ck">class</span> <span class="cc">MedianFinder</span> {
+    PriorityQueue&lt;Integer&gt; lo = <span class="ck">new</span> PriorityQueue&lt;&gt;(Collections.reverseOrder()); <span class="cm">// max-heap (left)</span>
+    PriorityQueue&lt;Integer&gt; hi = <span class="ck">new</span> PriorityQueue&lt;&gt;();  <span class="cm">// min-heap (right)</span>
+
+    <span class="ck">public void</span> addNum(<span class="ck">int</span> num) {
+        lo.offer(num);
+        hi.offer(lo.poll()); <span class="cm">// balance: push to lo, then top to hi</span>
+        <span class="ck">if</span> (lo.size() < hi.size()) lo.offer(hi.poll());
+    }
+
+    <span class="ck">public double</span> findMedian() {
+        <span class="ck">return</span> lo.size() > hi.size() ? lo.peek() : (lo.peek() + hi.peek()) / 2.0;
+    }
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trees -->
+    <section class="section-card cv-orange" id="trees">
+      <div class="card-header">
+        <span class="card-icon">🌳</span>
+        <div>
+          <div class="card-title">Trees & Binary Search Tree</div>
+          <div class="card-sub">DFS traversals, LCA, diameter, BST operations</div>
+        </div>
+        <button class="topic-check-btn" data-topic="trees">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="concept-grid">
+          <div class="concept-item">
+            <div class="concept-title">Inorder (L-Root-R)</div>
+            <div class="concept-desc">BST → gives sorted order. Recursive or iterative (stack).</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">Preorder (Root-L-R)</div>
+            <div class="concept-desc">Used to serialize/reconstruct tree. Copy a tree.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">Postorder (L-R-Root)</div>
+            <div class="concept-desc">Delete tree. Calculate subtree properties bottom-up.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">Level Order (BFS)</div>
+            <div class="concept-desc">Queue-based. Right side view, zigzag, average per level.</div>
+          </div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java — Core Tree Problems</span></div>
+          <pre class="code-block"><span class="cm">// Lowest Common Ancestor — O(n)</span>
+<span class="ck">public</span> <span class="cc">TreeNode</span> lowestCommonAncestor(<span class="cc">TreeNode</span> root, <span class="cc">TreeNode</span> p, <span class="cc">TreeNode</span> q) {
+    <span class="ck">if</span> (root == <span class="ck">null</span> || root == p || root == q) <span class="ck">return</span> root;
+    <span class="cc">TreeNode</span> left = lowestCommonAncestor(root.left, p, q);
+    <span class="cc">TreeNode</span> right = lowestCommonAncestor(root.right, p, q);
+    <span class="ck">if</span> (left != <span class="ck">null</span> && right != <span class="ck">null</span>) <span class="ck">return</span> root; <span class="cm">// p and q on both sides</span>
+    <span class="ck">return</span> (left != <span class="ck">null</span>) ? left : right;
+}
+
+<span class="cm">// Diameter of Binary Tree — O(n)</span>
+<span class="ck">private int</span> maxDiameter = 0;
+<span class="ck">public int</span> diameterOfBinaryTree(<span class="cc">TreeNode</span> root) {
+    height(root);
+    <span class="ck">return</span> maxDiameter;
+}
+<span class="ck">private int</span> height(<span class="cc">TreeNode</span> node) {
+    <span class="ck">if</span> (node == <span class="ck">null</span>) <span class="ck">return</span> 0;
+    <span class="ck">int</span> left = height(node.left), right = height(node.right);
+    maxDiameter = Math.max(maxDiameter, left + right);
+    <span class="ck">return</span> 1 + Math.max(left, right);
+}
+
+<span class="cm">// Level Order BFS</span>
+<span class="ck">public</span> List&lt;List&lt;Integer&gt;&gt; levelOrder(<span class="cc">TreeNode</span> root) {
+    List&lt;List&lt;Integer&gt;&gt; result = <span class="ck">new</span> ArrayList&lt;&gt;();
+    <span class="ck">if</span> (root == <span class="ck">null</span>) <span class="ck">return</span> result;
+    Queue&lt;<span class="cc">TreeNode</span>&gt; q = <span class="ck">new</span> LinkedList&lt;&gt;();
+    q.offer(root);
+    <span class="ck">while</span> (!q.isEmpty()) {
+        <span class="ck">int</span> size = q.size();
+        List&lt;Integer&gt; level = <span class="ck">new</span> ArrayList&lt;&gt;();
+        <span class="ck">for</span> (<span class="ck">int</span> i = 0; i < size; i++) {
+            <span class="cc">TreeNode</span> node = q.poll();
+            level.add(node.val);
+            <span class="ck">if</span> (node.left != <span class="ck">null</span>) q.offer(node.left);
+            <span class="ck">if</span> (node.right != <span class="ck">null</span>) q.offer(node.right);
+        }
+        result.add(level);
+    }
+    <span class="ck">return</span> result;
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Graphs -->
+    <section class="section-card cv-teal" id="graphs">
+      <div class="card-header">
+        <span class="card-icon">🕸️</span>
+        <div>
+          <div class="card-title">Graphs — BFS, DFS, Shortest Path</div>
+          <div class="card-sub">Adjacency list, visited set, topological sort</div>
+        </div>
+        <button class="topic-check-btn" data-topic="graphs">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="concept-grid">
+          <div class="concept-item">
+            <div class="concept-title">BFS (Queue)</div>
+            <div class="concept-desc">Shortest path in unweighted graph. Level-by-level traversal.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">DFS (Stack/Recursion)</div>
+            <div class="concept-desc">Cycle detection. Topological sort. Connected components.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">Dijkstra</div>
+            <div class="concept-desc">Shortest path weighted graph (non-negative). Min-heap + distances array.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">Union-Find</div>
+            <div class="concept-desc">Connected components, cycle detection. O(α(n)) per op with path compression.</div>
+          </div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java — BFS + Dijkstra</span></div>
+          <pre class="code-block"><span class="cm">// BFS — shortest path in unweighted graph</span>
+<span class="ck">public int</span> bfsShortestPath(<span class="ck">int</span>[][] graph, <span class="ck">int</span> src, <span class="ck">int</span> dest) {
+    Queue&lt;Integer&gt; q = <span class="ck">new</span> LinkedList&lt;&gt;();
+    <span class="ck">boolean</span>[] visited = <span class="ck">new boolean</span>[graph.length];
+    q.offer(src); visited[src] = <span class="ck">true</span>;
+    <span class="ck">int</span> dist = 0;
+    <span class="ck">while</span> (!q.isEmpty()) {
+        <span class="ck">int</span> size = q.size();
+        <span class="ck">for</span> (<span class="ck">int</span> i = 0; i < size; i++) {
+            <span class="ck">int</span> node = q.poll();
+            <span class="ck">if</span> (node == dest) <span class="ck">return</span> dist;
+            <span class="ck">for</span> (<span class="ck">int</span> neighbor : graph[node]) {
+                <span class="ck">if</span> (!visited[neighbor]) { visited[neighbor] = <span class="ck">true</span>; q.offer(neighbor); }
+            }
+        }
+        dist++;
+    }
+    <span class="ck">return</span> -1;
+}
+
+<span class="cm">// Dijkstra — O((V+E) log V)</span>
+<span class="ck">public int</span>[] dijkstra(List&lt;List&lt;<span class="ck">int</span>[]&gt;&gt; graph, <span class="ck">int</span> src) {
+    <span class="ck">int</span>[] dist = <span class="ck">new int</span>[graph.size()];
+    Arrays.fill(dist, Integer.MAX_VALUE);
+    dist[src] = 0;
+    PriorityQueue&lt;<span class="ck">int</span>[]&gt; pq = <span class="ck">new</span> PriorityQueue&lt;&gt;(Comparator.comparingInt(a -> a[1]));
+    pq.offer(<span class="ck">new int</span>[]{src, 0});
+    <span class="ck">while</span> (!pq.isEmpty()) {
+        <span class="ck">int</span>[] curr = pq.poll();
+        <span class="ck">int</span> node = curr[0], d = curr[1];
+        <span class="ck">if</span> (d > dist[node]) <span class="ck">continue</span>; <span class="cm">// stale entry</span>
+        <span class="ck">for</span> (<span class="ck">int</span>[] edge : graph.get(node)) {
+            <span class="ck">int</span> next = edge[0], weight = edge[1];
+            <span class="ck">if</span> (dist[node] + weight < dist[next]) {
+                dist[next] = dist[node] + weight;
+                pq.offer(<span class="ck">new int</span>[]{next, dist[next]});
+            }
+        }
+    }
+    <span class="ck">return</span> dist;
+}</pre>
+        </div>
+
+        <div class="interview-card" style="margin-top:1rem;">
+          <div class="ic-header">🎯 Graph Problem Patterns</div>
+          <ul class="ic-list">
+            <li><strong>Number of Islands</strong> — DFS/BFS from each unvisited '1'</li>
+            <li><strong>Course Schedule</strong> — Topological sort (Kahn's BFS or DFS cycle detection)</li>
+            <li><strong>Word Ladder</strong> — BFS with string mutation</li>
+            <li><strong>Alien Dictionary</strong> — Build graph from ordering, topo sort</li>
+            <li><strong>Cheapest Flights</strong> — Modified Dijkstra / Bellman-Ford (k stops)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- DP -->
+    <section class="section-card cv-blue" id="dp">
+      <div class="card-header">
+        <span class="card-icon">💎</span>
+        <div>
+          <div class="card-title">Dynamic Programming</div>
+          <div class="card-sub">Knapsack, LCS, LIS, DP on strings — master the patterns</div>
+        </div>
+        <button class="topic-check-btn" data-topic="dp">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="concept-grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));">
+          <div class="concept-item">
+            <div class="concept-title">1D DP</div>
+            <div class="concept-desc">Fibonacci, Climbing Stairs, House Robber, Coin Change.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">0/1 Knapsack</div>
+            <div class="concept-desc">dp[i][w] = max value using first i items, capacity w.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">LCS Pattern</div>
+            <div class="concept-desc">Longest Common Subsequence, Edit Distance, Shortest Common Supersequence.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">Interval DP</div>
+            <div class="concept-desc">Burst Balloons, Matrix Chain Multiplication.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">Grid DP</div>
+            <div class="concept-desc">Unique Paths, Min Path Sum, Dungeon Game.</div>
+          </div>
+          <div class="concept-item">
+            <div class="concept-title">Stock Problems</div>
+            <div class="concept-desc">6 variants — state: holding, not holding, cooldown, transaction limit.</div>
+          </div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java — Key DP Problems</span></div>
+          <pre class="code-block"><span class="cm">// 0/1 Knapsack — O(n·W) time, O(W) space</span>
+<span class="ck">public int</span> knapsack(<span class="ck">int</span>[] weights, <span class="ck">int</span>[] values, <span class="ck">int</span> W) {
+    <span class="ck">int</span>[] dp = <span class="ck">new int</span>[W + 1];
+    <span class="ck">for</span> (<span class="ck">int</span> i = 0; i < weights.length; i++)
+        <span class="ck">for</span> (<span class="ck">int</span> w = W; w >= weights[i]; w--) <span class="cm">// reverse to avoid reuse</span>
+            dp[w] = Math.max(dp[w], dp[w - weights[i]] + values[i]);
+    <span class="ck">return</span> dp[W];
+}
+
+<span class="cm">// Longest Common Subsequence — O(m·n)</span>
+<span class="ck">public int</span> lcs(String s1, String s2) {
+    <span class="ck">int</span> m = s1.length(), n = s2.length();
+    <span class="ck">int</span>[][] dp = <span class="ck">new int</span>[m+1][n+1];
+    <span class="ck">for</span> (<span class="ck">int</span> i = 1; i <= m; i++)
+        <span class="ck">for</span> (<span class="ck">int</span> j = 1; j <= n; j++)
+            dp[i][j] = s1.charAt(i-1) == s2.charAt(j-1)
+                ? dp[i-1][j-1] + 1
+                : Math.max(dp[i-1][j], dp[i][j-1]);
+    <span class="ck">return</span> dp[m][n];
+}
+
+<span class="cm">// Coin Change (Unbounded Knapsack) — O(amount·coins)</span>
+<span class="ck">public int</span> coinChange(<span class="ck">int</span>[] coins, <span class="ck">int</span> amount) {
+    <span class="ck">int</span>[] dp = <span class="ck">new int</span>[amount + 1];
+    Arrays.fill(dp, amount + 1); <span class="cm">// init with "infinity"</span>
+    dp[0] = 0;
+    <span class="ck">for</span> (<span class="ck">int</span> coin : coins)
+        <span class="ck">for</span> (<span class="ck">int</span> i = coin; i <= amount; i++)
+            dp[i] = Math.min(dp[i], dp[i - coin] + 1);
+    <span class="ck">return</span> dp[amount] > amount ? -1 : dp[amount];
+}
+
+<span class="cm">// Longest Increasing Subsequence — O(n log n) with patience sorting</span>
+<span class="ck">public int</span> lengthOfLIS(<span class="ck">int</span>[] nums) {
+    List&lt;Integer&gt; tails = <span class="ck">new</span> ArrayList&lt;&gt;();
+    <span class="ck">for</span> (<span class="ck">int</span> n : nums) {
+        <span class="ck">int</span> pos = Collections.binarySearch(tails, n);
+        <span class="ck">if</span> (pos < 0) pos = -(pos + 1);
+        <span class="ck">if</span> (pos == tails.size()) tails.add(n);
+        <span class="ck">else</span> tails.set(pos, n);
+    }
+    <span class="ck">return</span> tails.size();
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Backtracking -->
+    <section class="section-card cv-purple" id="backtracking">
+      <div class="card-header">
+        <span class="card-icon">🔙</span>
+        <div>
+          <div class="card-title">Recursion & Backtracking</div>
+          <div class="card-sub">Subsets, Permutations, N-Queens, Sudoku Solver</div>
+        </div>
+        <button class="topic-check-btn" data-topic="backtracking">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="formula">
+          <strong>Backtracking Template:</strong><br>
+          choose → explore → unchoose (undo)
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java — Subsets + Permutations</span></div>
+          <pre class="code-block"><span class="cm">// All Subsets — O(2^n · n)</span>
+<span class="ck">public</span> List&lt;List&lt;Integer&gt;&gt; subsets(<span class="ck">int</span>[] nums) {
+    List&lt;List&lt;Integer&gt;&gt; result = <span class="ck">new</span> ArrayList&lt;&gt;();
+    backtrack(nums, 0, <span class="ck">new</span> ArrayList&lt;&gt;(), result);
+    <span class="ck">return</span> result;
+}
+<span class="ck">private void</span> backtrack(<span class="ck">int</span>[] nums, <span class="ck">int</span> start, List&lt;Integer&gt; current, List&lt;List&lt;Integer&gt;&gt; result) {
+    result.add(<span class="ck">new</span> ArrayList&lt;&gt;(current));
+    <span class="ck">for</span> (<span class="ck">int</span> i = start; i < nums.length; i++) {
+        current.add(nums[i]);                    <span class="cm">// choose</span>
+        backtrack(nums, i + 1, current, result); <span class="cm">// explore</span>
+        current.remove(current.size() - 1);      <span class="cm">// unchoose</span>
+    }
+}
+
+<span class="cm">// All Permutations — O(n!)</span>
+<span class="ck">public</span> List&lt;List&lt;Integer&gt;&gt; permute(<span class="ck">int</span>[] nums) {
+    List&lt;List&lt;Integer&gt;&gt; result = <span class="ck">new</span> ArrayList&lt;&gt;();
+    <span class="ck">boolean</span>[] used = <span class="ck">new boolean</span>[nums.length];
+    permuteHelper(nums, used, <span class="ck">new</span> ArrayList&lt;&gt;(), result);
+    <span class="ck">return</span> result;
+}
+<span class="ck">private void</span> permuteHelper(<span class="ck">int</span>[] nums, <span class="ck">boolean</span>[] used, List&lt;Integer&gt; curr, List&lt;List&lt;Integer&gt;&gt; res) {
+    <span class="ck">if</span> (curr.size() == nums.length) { res.add(<span class="ck">new</span> ArrayList&lt;&gt;(curr)); <span class="ck">return</span>; }
+    <span class="ck">for</span> (<span class="ck">int</span> i = 0; i < nums.length; i++) {
+        <span class="ck">if</span> (used[i]) <span class="ck">continue</span>;
+        used[i] = <span class="ck">true</span>; curr.add(nums[i]);
+        permuteHelper(nums, used, curr, res);
+        used[i] = <span class="ck">false</span>; curr.remove(curr.size() - 1);
+    }
+}
+
+<span class="cm">// N-Queens — O(n!)</span>
+<span class="ck">public</span> List&lt;List&lt;String&gt;&gt; solveNQueens(<span class="ck">int</span> n) {
+    List&lt;List&lt;String&gt;&gt; result = <span class="ck">new</span> ArrayList&lt;&gt;();
+    <span class="ck">int</span>[] queens = <span class="ck">new int</span>[n]; Arrays.fill(queens, -1);
+    Set&lt;Integer&gt; cols = <span class="ck">new</span> HashSet&lt;&gt;(), diag1 = <span class="ck">new</span> HashSet&lt;&gt;(), diag2 = <span class="ck">new</span> HashSet&lt;&gt;();
+    solveQueens(0, n, queens, cols, diag1, diag2, result);
+    <span class="ck">return</span> result;
+}
+<span class="ck">private void</span> solveQueens(<span class="ck">int</span> row, <span class="ck">int</span> n, <span class="ck">int</span>[] queens,
+    Set&lt;Integer&gt; cols, Set&lt;Integer&gt; d1, Set&lt;Integer&gt; d2, List&lt;List&lt;String&gt;&gt; res) {
+    <span class="ck">if</span> (row == n) { res.add(buildBoard(queens, n)); <span class="ck">return</span>; }
+    <span class="ck">for</span> (<span class="ck">int</span> col = 0; col < n; col++) {
+        <span class="ck">if</span> (cols.contains(col) || d1.contains(row-col) || d2.contains(row+col)) <span class="ck">continue</span>;
+        queens[row] = col; cols.add(col); d1.add(row-col); d2.add(row+col);
+        solveQueens(row+1, n, queens, cols, d1, d2, res);
+        queens[row] = -1; cols.remove(col); d1.remove(row-col); d2.remove(row+col);
+    }
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strings -->
+    <section class="section-card cv-green" id="strings">
+      <div class="card-header">
+        <span class="card-icon">🔤</span>
+        <div>
+          <div class="card-title">Strings</div>
+          <div class="card-sub">KMP, palindromes, string manipulation tricks</div>
+        </div>
+        <button class="topic-check-btn" data-topic="strings">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="code-wrap">
+          <div class="code-header"><span class="lang-tag">Java — Key String Problems</span></div>
+          <pre class="code-block"><span class="cm">// Longest Palindromic Substring — O(n²) Expand Around Center</span>
+<span class="ck">public</span> String longestPalindrome(String s) {
+    <span class="ck">int</span> start = 0, maxLen = 1;
+    <span class="ck">for</span> (<span class="ck">int</span> i = 0; i < s.length(); i++) {
+        <span class="ck">for</span> (<span class="ck">int</span> len : <span class="ck">new int</span>[]{expand(s, i, i), expand(s, i, i+1)}) {
+            <span class="ck">if</span> (len > maxLen) { maxLen = len; start = i - (len-1)/2; }
+        }
+    }
+    <span class="ck">return</span> s.substring(start, start + maxLen);
+}
+<span class="ck">private int</span> expand(String s, <span class="ck">int</span> l, <span class="ck">int</span> r) {
+    <span class="ck">while</span> (l >= 0 && r < s.length() && s.charAt(l) == s.charAt(r)) { l--; r++; }
+    <span class="ck">return</span> r - l - 1;
+}
+
+<span class="cm">// KMP Pattern Matching — O(n+m)</span>
+<span class="ck">public int</span>[] buildKMPTable(String pattern) {
+    <span class="ck">int</span>[] lps = <span class="ck">new int</span>[pattern.length()];
+    <span class="ck">int</span> len = 0, i = 1;
+    <span class="ck">while</span> (i < pattern.length()) {
+        <span class="ck">if</span> (pattern.charAt(i) == pattern.charAt(len)) lps[i++] = ++len;
+        <span class="ck">else if</span> (len != 0) len = lps[len - 1];
+        <span class="ck">else</span> lps[i++] = 0;
+    }
+    <span class="ck">return</span> lps;
+}
+
+<span class="cm">// Valid Anagram — O(n)</span>
+<span class="ck">public boolean</span> isAnagram(String s, String t) {
+    <span class="ck">if</span> (s.length() != t.length()) <span class="ck">return false</span>;
+    <span class="ck">int</span>[] count = <span class="ck">new int</span>[26];
+    <span class="ck">for</span> (<span class="ck">int</span> i = 0; i < s.length(); i++) {
+        count[s.charAt(i) - 'a']++;
+        count[t.charAt(i) - 'a']--;
+    }
+    <span class="ck">for</span> (<span class="ck">int</span> c : count) <span class="ck">if</span> (c != 0) <span class="ck">return false</span>;
+    <span class="ck">return true</span>;
+}</pre>
+        </div>
+
+        <div class="interview-card" style="margin-top:1rem;">
+          <div class="ic-header">🎯 String Interview Checklist</div>
+          <ul class="ic-list">
+            <li>Always clarify: ASCII or Unicode? Case sensitive?</li>
+            <li><strong>Anagram</strong> → sort both, or use frequency array</li>
+            <li><strong>Palindrome check</strong> → two pointers from ends</li>
+            <li><strong>Substring search</strong> → KMP for O(n+m), or use <code>String.indexOf()</code> for interviews</li>
+            <li><strong>String rotation</strong> → s2 is rotation of s1 iff s2 is a substring of s1+s1</li>
+            <li>Use <code>StringBuilder</code> for concatenation in loops (O(n) vs O(n²) for String +)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<style>
+/* ── DSA page extras ──────────────────────────────────────── */
+.dsa-table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:12.5px; }
+.dsa-table th { background:#1a2035; color:#4f8ef7; padding:8px 12px; text-align:left; border:1px solid #252d45; font-family:'Space Mono',monospace; }
+.dsa-table td { padding:8px 12px; border:1px solid #252d45; color:#dce4f5; font-family:'Space Mono',monospace; }
+.dsa-table tr:nth-child(even) td { background:#131726; }
+.tc-green { color:#38f0c0; font-weight:700; }
+.tc-blue  { color:#4f8ef7; font-weight:700; }
+.tc-orange { color:#f0a638; font-weight:700; }
+.tc-red   { color:#f05a5a; font-weight:700; }
+
+.interview-card { background:#131726; border:1px solid #252d45; border-left:3px solid #38f0c0; border-radius:8px; padding:1rem 1.2rem; }
+.ic-header { font-family:'Space Mono',monospace; color:#38f0c0; font-size:12px; font-weight:700; margin-bottom:0.6rem; }
+.ic-list { margin:0; padding-left:1.2rem; color:#b0bdd0; font-size:13.5px; line-height:1.8; }
+.ic-list li { margin-bottom:0.2rem; }
+.ic-list strong { color:#dce4f5; }
+</style>
+
+<script src="assets/js/portal.js"></script>
+</body>
+</html>

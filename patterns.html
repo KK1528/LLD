@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Patterns | DevPortal</title>
+<meta name="description" content="Complete Design Patterns notes — Creational, Structural, Behavioral patterns with Java code, real-world analogies, and interview questions.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/portal.css">
+</head>
+<body data-section="patterns">
+
+<nav class="navbar">
+  <a class="nav-logo" href="index.html">
+    <div class="logo-icon">⚡</div>
+    <span class="logo-name">DevPortal</span>
+    <span class="logo-tag">Krishna</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="lld.html">LLD</a>
+    <a href="hld.html">HLD</a>
+    <a href="patterns.html" class="active">Patterns</a>
+    <a href="oops.html">OOPs</a>
+    <a href="react.html">React</a>
+    <a href="nodejs.html">Node.js</a>
+  </div>
+  <div class="nav-actions">
+    <button class="search-btn">🔍 Search <span class="search-shortcut">⌘K</span></button>
+    <a href="assets/resume.pdf" class="btn-resume" download>Resume ↓</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search patterns…" autocomplete="off">
+      <button class="search-close" id="searchClose">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="page-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-progress">
+      <div class="progress-label"><span>Progress</span><span class="progress-pct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Creational</div>
+      <a href="#singleton" class="sidebar-item"><span class="sidebar-check" data-topic="singleton"></span>Singleton</a>
+      <a href="#factory" class="sidebar-item"><span class="sidebar-check" data-topic="factory"></span>Factory Method</a>
+      <a href="#abstract-factory" class="sidebar-item"><span class="sidebar-check" data-topic="abstract-factory"></span>Abstract Factory</a>
+      <a href="#builder" class="sidebar-item"><span class="sidebar-check" data-topic="builder"></span>Builder</a>
+      <a href="#prototype" class="sidebar-item"><span class="sidebar-check" data-topic="prototype"></span>Prototype</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Structural</div>
+      <a href="#adapter" class="sidebar-item"><span class="sidebar-check" data-topic="adapter"></span>Adapter</a>
+      <a href="#decorator" class="sidebar-item"><span class="sidebar-check" data-topic="decorator"></span>Decorator</a>
+      <a href="#facade" class="sidebar-item"><span class="sidebar-check" data-topic="facade"></span>Facade</a>
+      <a href="#proxy" class="sidebar-item"><span class="sidebar-check" data-topic="proxy"></span>Proxy</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Behavioral</div>
+      <a href="#observer" class="sidebar-item"><span class="sidebar-check" data-topic="observer"></span>Observer</a>
+      <a href="#strategy" class="sidebar-item"><span class="sidebar-check" data-topic="strategy"></span>Strategy</a>
+      <a href="#command" class="sidebar-item"><span class="sidebar-check" data-topic="command"></span>Command</a>
+      <a href="#state" class="sidebar-item"><span class="sidebar-check" data-topic="state"></span>State</a>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span class="sep">/</span><span>Design Patterns</span>
+    </div>
+
+    <div class="page-hero">
+      <div class="hero-label">Design Patterns</div>
+      <h1>GoF Design Patterns</h1>
+      <p>All 23 Gang of Four patterns grouped into Creational, Structural, and Behavioral — with Java implementations, real-world analogies, when to use/not use, and interview questions.</p>
+      <div class="tag-row">
+        <span class="tag">Creational</span>
+        <span class="tag purple">Structural</span>
+        <span class="tag teal">Behavioral</span>
+        <span class="tag orange">Java</span>
+        <span class="tag red">Interviews</span>
+      </div>
+    </div>
+
+    <!-- ═══ CREATIONAL ═══════════════════════════════════════ -->
+    <div style="margin-bottom:20px; font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:3px; text-transform:uppercase;">
+      🏭 Creational Patterns — Object Creation
+    </div>
+
+    <!-- SINGLETON ─────────────────────────────────────────── -->
+    <div class="section-card cv-blue" id="singleton">
+      <div class="card-header">
+        <div class="card-icon">1️⃣</div>
+        <div class="card-header-text">
+          <div class="card-title">Singleton Pattern</div>
+          <div class="card-subtitle">CREATIONAL · Ensure only one instance exists</div>
+        </div>
+        <button class="topic-check-btn" data-topic="singleton">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="block">
+          <div class="block-title blue">Intent &amp; Analogy</div>
+          <p class="desc"><strong>Intent:</strong> Ensure a class has only one instance and provide a global access point to it.</p>
+          <p class="desc"><strong>Analogy:</strong> A country has only one government. "The Government of India" is a global instance — there's no "new Government()" for each citizen. Everyone accesses the same one.</p>
+        </div>
+
+        <div class="comparison">
+          <div class="comp-box" style="background:rgba(56,240,192,0.06);border:1px solid rgba(56,240,192,0.2);">
+            <div class="comp-label" style="color:var(--teal)">✅ When to Use</div>
+            <ul class="list">
+              <li>Logging framework (one logger per app)</li>
+              <li>Database connection pool</li>
+              <li>Configuration manager</li>
+              <li>Thread pool, cache, registry</li>
+            </ul>
+          </div>
+          <div class="comp-box bad">
+            <div class="comp-label">❌ When NOT to Use</div>
+            <ul class="list">
+              <li>When it makes testing hard (global state)</li>
+              <li>When you might need multiple instances later</li>
+              <li>Avoid in heavily concurrent code (tricky)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java — Thread-Safe Double-Checked Locking</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">public class</span> <span class="cc">DatabasePool</span> {
+  <span class="ck">private static volatile</span> <span class="cc">DatabasePool</span> instance;
+
+  <span class="ck">private</span> <span class="cf">DatabasePool</span>() {}  <span class="cm">// Private constructor</span>
+
+  <span class="ck">public static</span> <span class="cc">DatabasePool</span> <span class="cf">getInstance</span>() {
+    <span class="ck">if</span> (instance == <span class="ck">null</span>) {                     <span class="cm">// First check</span>
+      <span class="ck">synchronized</span> (<span class="cc">DatabasePool</span>.<span class="ck">class</span>) {
+        <span class="ck">if</span> (instance == <span class="ck">null</span>) {                  <span class="cm">// Second check</span>
+          instance = <span class="ck">new</span> <span class="cc">DatabasePool</span>();
+        }
+      }
+    }
+    <span class="ck">return</span> instance;
+  }
+}
+
+<span class="cm">// Usage — always the same instance</span>
+<span class="cc">DatabasePool</span> pool = <span class="cc">DatabasePool</span>.<span class="cf">getInstance</span>();
+
+<span class="cm">// Modern Java: Enum Singleton (best practice)</span>
+<span class="ck">enum</span> <span class="cc">AppConfig</span> {
+  INSTANCE;
+  <span class="ck">private</span> <span class="cc">String</span> apiKey = <span class="cs">"secret"</span>;
+  <span class="ck">public</span> <span class="cc">String</span> <span class="cf">getApiKey</span>() { <span class="ck">return</span> apiKey; }
+}</div>
+        </div>
+
+        <div class="interview-card">
+          <div class="interview-badge">🎯 Interview</div>
+          <h3>Singleton Interview Questions</h3>
+          <ul class="list">
+            <li><strong>"Why volatile?"</strong> — Prevents instruction reordering. Without it, another thread could get a partially constructed object.</li>
+            <li><strong>"Why double-checked locking?"</strong> — Avoids synchronization on every call after initialization (performance).</li>
+            <li><strong>"How to break Singleton?"</strong> — Reflection, serialization, or cloning. Enum singleton is immune to all three.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- FACTORY ───────────────────────────────────────────── -->
+    <div class="section-card cv-purple" id="factory">
+      <div class="card-header">
+        <div class="card-icon">🏭</div>
+        <div class="card-header-text">
+          <div class="card-title">Factory Method Pattern</div>
+          <div class="card-subtitle">CREATIONAL · Let subclasses decide which class to instantiate</div>
+        </div>
+        <button class="topic-check-btn" data-topic="factory">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Intent:</strong> Define an interface for creating an object, but let subclasses decide which class to instantiate. Factory Method lets a class defer instantiation to subclasses.</p>
+        <p class="desc"><strong>Analogy:</strong> A logistics company has a <code>createTransport()</code> method. Road Logistics creates a Truck. Sea Logistics creates a Ship. The client code just calls <code>createTransport()</code> and gets a vehicle back — it doesn't care which type.</p>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java — Factory Method</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">interface</span> <span class="cc">Notification</span> {
+  <span class="ck">void</span> <span class="cf">send</span>(<span class="cc">String</span> message);
+}
+
+<span class="ck">class</span> <span class="cc">EmailNotification</span> <span class="ck">implements</span> <span class="cc">Notification</span> {
+  <span class="ck">public void</span> <span class="cf">send</span>(<span class="cc">String</span> msg) { System.out.<span class="cf">println</span>(<span class="cs">"Email: "</span> + msg); }
+}
+<span class="ck">class</span> <span class="cc">SMSNotification</span> <span class="ck">implements</span> <span class="cc">Notification</span> {
+  <span class="ck">public void</span> <span class="cf">send</span>(<span class="cc">String</span> msg) { System.out.<span class="cf">println</span>(<span class="cs">"SMS: "</span> + msg); }
+}
+
+<span class="cm">// Factory — creates objects without exposing creation logic</span>
+<span class="ck">class</span> <span class="cc">NotificationFactory</span> {
+  <span class="ck">public static</span> <span class="cc">Notification</span> <span class="cf">create</span>(<span class="cc">String</span> type) {
+    <span class="ck">return switch</span> (type) {
+      <span class="ck">case</span> <span class="cs">"EMAIL"</span> -> <span class="ck">new</span> <span class="cc">EmailNotification</span>();
+      <span class="ck">case</span> <span class="cs">"SMS"</span>   -> <span class="ck">new</span> <span class="cc">SMSNotification</span>();
+      <span class="ck">default</span> -> <span class="ck">throw new</span> <span class="cc">IllegalArgumentException</span>(<span class="cs">"Unknown: "</span> + type);
+    };
+  }
+}
+
+<span class="cm">// Client doesn't know which class it gets — just uses the interface</span>
+<span class="cc">Notification</span> n = <span class="cc">NotificationFactory</span>.<span class="cf">create</span>(<span class="cs">"EMAIL"</span>);
+n.<span class="cf">send</span>(<span class="cs">"Order shipped!"</span>);</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUILDER ───────────────────────────────────────────── -->
+    <div class="section-card cv-teal" id="builder">
+      <div class="card-header">
+        <div class="card-icon">🔨</div>
+        <div class="card-header-text">
+          <div class="card-title">Builder Pattern</div>
+          <div class="card-subtitle">CREATIONAL · Construct complex objects step by step</div>
+        </div>
+        <button class="topic-check-btn" data-topic="builder">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Intent:</strong> Separate the construction of a complex object from its representation. Build step by step. Useful when objects have many optional parameters — avoids telescoping constructors.</p>
+        <p class="desc"><strong>Analogy:</strong> Ordering a custom burger — you build it step by step: choose bun, patty, cheese, toppings, sauces. You don't pass all 15 parameters to a constructor.</p>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java — Builder Pattern</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">class</span> <span class="cc">QueryBuilder</span> {
+  <span class="ck">private</span> <span class="cc">String</span> table, condition, orderBy;
+  <span class="ck">private int</span> limit = <span class="cn">10</span>;
+
+  <span class="ck">private</span> <span class="cf">QueryBuilder</span>() {}
+
+  <span class="ck">public static class</span> <span class="cc">Builder</span> {
+    <span class="ck">private final</span> <span class="cc">QueryBuilder</span> query = <span class="ck">new</span> <span class="cc">QueryBuilder</span>();
+
+    <span class="ck">public</span> <span class="cc">Builder</span> <span class="cf">from</span>(<span class="cc">String</span> table) {
+      query.table = table; <span class="ck">return this</span>;
+    }
+    <span class="ck">public</span> <span class="cc">Builder</span> <span class="cf">where</span>(<span class="cc">String</span> condition) {
+      query.condition = condition; <span class="ck">return this</span>;
+    }
+    <span class="ck">public</span> <span class="cc">Builder</span> <span class="cf">limit</span>(<span class="ck">int</span> n) {
+      query.limit = n; <span class="ck">return this</span>;
+    }
+    <span class="ck">public</span> <span class="cc">QueryBuilder</span> <span class="cf">build</span>() { <span class="ck">return</span> query; }
+  }
+}
+
+<span class="cm">// Usage — clean, readable, no telescoping constructors</span>
+<span class="cc">QueryBuilder</span> q = <span class="ck">new</span> <span class="cc">QueryBuilder</span>.<span class="cc">Builder</span>()
+    .<span class="cf">from</span>(<span class="cs">"users"</span>)
+    .<span class="cf">where</span>(<span class="cs">"age > 18"</span>)
+    .<span class="cf">limit</span>(<span class="cn">50</span>)
+    .<span class="cf">build</span>();</div>
+        </div>
+
+        <div class="callout blue">
+          <span class="callout-icon">💡</span>
+          <div><strong>Real-world use:</strong> StringBuilder, Lombok's <code>@Builder</code>, OkHttp's Request.Builder, Spring's MockMvcRequestBuilders. This is one of the most commonly used patterns in Java ecosystems.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABSTRACT FACTORY ──────────────────────────────────── -->
+    <div class="section-card cv-orange" id="abstract-factory">
+      <div class="card-header">
+        <div class="card-icon">🏗️</div>
+        <div class="card-header-text">
+          <div class="card-title">Abstract Factory Pattern</div>
+          <div class="card-subtitle">CREATIONAL · Factory of factories</div>
+        </div>
+        <button class="topic-check-btn" data-topic="abstract-factory">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Intent:</strong> Provide an interface for creating families of related or dependent objects without specifying their concrete classes. A factory that creates other factories.</p>
+        <p class="desc"><strong>Analogy:</strong> A furniture factory produces Victorian furniture (Victorian Chair, Victorian Sofa, Victorian Table) OR Modern furniture (Modern Chair, Modern Sofa, Modern Table). You pick the factory style; it creates all matching pieces.</p>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java — Abstract Factory</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">interface</span> <span class="cc">UIFactory</span> {
+  <span class="cc">Button</span> <span class="cf">createButton</span>();
+  <span class="cc">Checkbox</span> <span class="cf">createCheckbox</span>();
+}
+
+<span class="ck">class</span> <span class="cc">WindowsFactory</span> <span class="ck">implements</span> <span class="cc">UIFactory</span> {
+  <span class="ck">public</span> <span class="cc">Button</span>   <span class="cf">createButton</span>()   { <span class="ck">return new</span> <span class="cc">WindowsButton</span>(); }
+  <span class="ck">public</span> <span class="cc">Checkbox</span> <span class="cf">createCheckbox</span>() { <span class="ck">return new</span> <span class="cc">WindowsCheckbox</span>(); }
+}
+
+<span class="ck">class</span> <span class="cc">MacOSFactory</span> <span class="ck">implements</span> <span class="cc">UIFactory</span> {
+  <span class="ck">public</span> <span class="cc">Button</span>   <span class="cf">createButton</span>()   { <span class="ck">return new</span> <span class="cc">MacButton</span>(); }
+  <span class="ck">public</span> <span class="cc">Checkbox</span> <span class="cf">createCheckbox</span>() { <span class="ck">return new</span> <span class="cc">MacCheckbox</span>(); }
+}
+
+<span class="cm">// Client picks factory, gets a matching family of components</span>
+<span class="cc">UIFactory</span> factory = <span class="cf">getFactory</span>(os); <span class="cm">// returns Windows or Mac factory</span>
+<span class="cc">Button</span> btn = factory.<span class="cf">createButton</span>(); <span class="cm">// always consistent UI</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROTOTYPE ─────────────────────────────────────────── -->
+    <div class="section-card cv-red" id="prototype">
+      <div class="card-header">
+        <div class="card-icon">🧬</div>
+        <div class="card-header-text">
+          <div class="card-title">Prototype Pattern</div>
+          <div class="card-subtitle">CREATIONAL · Clone existing objects</div>
+        </div>
+        <button class="topic-check-btn" data-topic="prototype">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Intent:</strong> Create new objects by copying (cloning) an existing object. Useful when object creation is expensive and a similar object already exists.</p>
+        <p class="desc"><strong>When to use:</strong> Database records that take time to load. Game objects (create one, clone many). Configuration templates. Objects with complex state that's expensive to recreate.</p>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java — Prototype</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">class</span> <span class="cc">UserProfile</span> <span class="ck">implements</span> <span class="cc">Cloneable</span> {
+  <span class="ck">private</span> <span class="cc">String</span> name, email;
+  <span class="ck">private</span> <span class="cc">List</span><<span class="cc">String</span>> roles;
+
+  <span class="ca">@Override</span>
+  <span class="ck">protected</span> <span class="cc">UserProfile</span> <span class="cf">clone</span>() {
+    <span class="ck">try</span> {
+      <span class="cc">UserProfile</span> copy = (<span class="cc">UserProfile</span>) <span class="ck">super</span>.<span class="cf">clone</span>();
+      copy.roles = <span class="ck">new</span> <span class="cc">ArrayList</span><>(this.roles); <span class="cm">// deep copy list</span>
+      <span class="ck">return</span> copy;
+    } <span class="ck">catch</span> (<span class="cc">CloneNotSupportedException</span> e) {
+      <span class="ck">throw new</span> <span class="cc">RuntimeException</span>(e);
+    }
+  }
+}
+
+<span class="cm">// Clone is faster than loading from DB again</span>
+<span class="cc">UserProfile</span> template = loadFromDB(<span class="cs">"admin"</span>);
+<span class="cc">UserProfile</span> newUser  = template.<span class="cf">clone</span>();
+newUser.<span class="cf">setName</span>(<span class="cs">"Bob"</span>);</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ STRUCTURAL ══════════════════════════════════════ -->
+    <div style="margin: 36px 0 20px; font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:3px; text-transform:uppercase;">
+      🔌 Structural Patterns — Class Composition
+    </div>
+
+    <!-- ADAPTER ───────────────────────────────────────────── -->
+    <div class="section-card cv-blue" id="adapter">
+      <div class="card-header">
+        <div class="card-icon">🔌</div>
+        <div class="card-header-text">
+          <div class="card-title">Adapter Pattern</div>
+          <div class="card-subtitle">STRUCTURAL · Make incompatible interfaces work together</div>
+        </div>
+        <button class="topic-check-btn" data-topic="adapter">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Intent:</strong> Convert the interface of a class into another interface clients expect. Lets classes work together that couldn't otherwise because of incompatible interfaces.</p>
+        <p class="desc"><strong>Analogy:</strong> A power adapter. Your US device has a US plug, but you're in Europe with EU sockets. The adapter converts one interface to another without changing either side.</p>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java — Adapter Pattern</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="cm">// Existing third-party XML parser (can't change this)</span>
+<span class="ck">class</span> <span class="cc">XmlAnalytics</span> {
+  <span class="ck">public</span> <span class="cc">String</span> <span class="cf">analyzeXml</span>(<span class="cc">String</span> xml) { <span class="ck">return</span> <span class="cs">"XML result"</span>; }
+}
+
+<span class="cm">// What our app expects</span>
+<span class="ck">interface</span> <span class="cc">Analytics</span> {
+  <span class="cc">String</span> <span class="cf">analyze</span>(<span class="cc">String</span> data);
+}
+
+<span class="cm">// Adapter wraps XmlAnalytics, implements Analytics interface</span>
+<span class="ck">class</span> <span class="cc">XmlAnalyticsAdapter</span> <span class="ck">implements</span> <span class="cc">Analytics</span> {
+  <span class="ck">private final</span> <span class="cc">XmlAnalytics</span> xmlAnalytics;
+
+  <span class="cf">XmlAnalyticsAdapter</span>(<span class="cc">XmlAnalytics</span> xa) { this.xmlAnalytics = xa; }
+
+  <span class="ck">public</span> <span class="cc">String</span> <span class="cf">analyze</span>(<span class="cc">String</span> data) {
+    <span class="cc">String</span> xml = <span class="cf">convertToXml</span>(data); <span class="cm">// convert JSON→XML</span>
+    <span class="ck">return</span> xmlAnalytics.<span class="cf">analyzeXml</span>(xml);
+  }
+}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DECORATOR ─────────────────────────────────────────── -->
+    <div class="section-card cv-teal" id="decorator">
+      <div class="card-header">
+        <div class="card-icon">🎨</div>
+        <div class="card-header-text">
+          <div class="card-title">Decorator Pattern</div>
+          <div class="card-subtitle">STRUCTURAL · Add responsibilities dynamically</div>
+        </div>
+        <button class="topic-check-btn" data-topic="decorator">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Intent:</strong> Attach additional responsibilities to an object dynamically. Decorators provide a flexible alternative to subclassing for extending functionality.</p>
+        <p class="desc"><strong>Analogy:</strong> Coffee shop. A plain coffee costs $2. Add milk → $2.50. Add whipped cream → +$0.75. Add syrup → +$0.50. Each condiment is a decorator wrapping the base coffee.</p>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java — Decorator (Coffee Example)</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">interface</span> <span class="cc">Coffee</span> {
+  <span class="ck">double</span> <span class="cf">cost</span>();
+  <span class="cc">String</span> <span class="cf">description</span>();
+}
+
+<span class="ck">class</span> <span class="cc">SimpleCoffee</span> <span class="ck">implements</span> <span class="cc">Coffee</span> {
+  <span class="ck">public double</span> <span class="cf">cost</span>()        { <span class="ck">return</span> <span class="cn">2.0</span>; }
+  <span class="ck">public</span> <span class="cc">String</span> <span class="cf">description</span>() { <span class="ck">return</span> <span class="cs">"Coffee"</span>; }
+}
+
+<span class="ck">abstract class</span> <span class="cc">CoffeeDecorator</span> <span class="ck">implements</span> <span class="cc">Coffee</span> {
+  <span class="ck">protected final</span> <span class="cc">Coffee</span> coffee;
+  <span class="cf">CoffeeDecorator</span>(<span class="cc">Coffee</span> c) { this.coffee = c; }
+}
+
+<span class="ck">class</span> <span class="cc">MilkDecorator</span> <span class="ck">extends</span> <span class="cc">CoffeeDecorator</span> {
+  <span class="cf">MilkDecorator</span>(<span class="cc">Coffee</span> c) { <span class="ck">super</span>(c); }
+  <span class="ck">public double</span> <span class="cf">cost</span>()        { <span class="ck">return</span> coffee.<span class="cf">cost</span>() + <span class="cn">0.5</span>; }
+  <span class="ck">public</span> <span class="cc">String</span> <span class="cf">description</span>() { <span class="ck">return</span> coffee.<span class="cf">description</span>() + <span class="cs">", Milk"</span>; }
+}
+
+<span class="cm">// Stacking decorators</span>
+<span class="cc">Coffee</span> c = <span class="ck">new</span> <span class="cc">MilkDecorator</span>(<span class="ck">new</span> <span class="cc">SimpleCoffee</span>());
+System.out.<span class="cf">println</span>(c.<span class="cf">cost</span>()); <span class="cm">// 2.5</span>
+
+<span class="cm">// Java I/O streams use Decorator heavily!</span>
+<span class="cm">// new BufferedReader(new InputStreamReader(new FileInputStream("file")))</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FACADE ─────────────────────────────────────────────── -->
+    <div class="section-card cv-orange" id="facade">
+      <div class="card-header">
+        <div class="card-icon">🏠</div>
+        <div class="card-header-text">
+          <div class="card-title">Facade Pattern</div>
+          <div class="card-subtitle">STRUCTURAL · Simplified interface to complex subsystem</div>
+        </div>
+        <button class="topic-check-btn" data-topic="facade">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Intent:</strong> Provide a simplified interface to a complex subsystem. The facade doesn't prevent access to the subsystem; it just provides a simpler way to use it for common operations.</p>
+        <p class="desc"><strong>Analogy:</strong> Smart home app. Instead of individually controlling lights, thermostat, security system, TV, and coffee maker — you just tap "Good Morning" which orchestrates all of them.</p>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java — Facade Pattern</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="cm">// Complex subsystem classes</span>
+<span class="ck">class</span> <span class="cc">Inventory</span>   { <span class="ck">boolean</span> <span class="cf">checkStock</span>(<span class="cc">String</span> item) { <span class="ck">return true</span>; } }
+<span class="ck">class</span> <span class="cc">Payment</span>     { <span class="ck">boolean</span> <span class="cf">processPayment</span>(<span class="ck">double</span> amt) { <span class="ck">return true</span>; } }
+<span class="ck">class</span> <span class="cc">Shipping</span>    { <span class="ck">void</span> <span class="cf">arrangeDelivery</span>(<span class="cc">String</span> addr) {} }
+<span class="ck">class</span> <span class="cc">Notification</span> { <span class="ck">void</span> <span class="cf">sendEmail</span>(<span class="cc">String</span> email) {} }
+
+<span class="cm">// Facade — one simple method coordinates everything</span>
+<span class="ck">class</span> <span class="cc">OrderFacade</span> {
+  <span class="ck">private</span> <span class="cc">Inventory</span> inv = <span class="ck">new</span> <span class="cc">Inventory</span>();
+  <span class="ck">private</span> <span class="cc">Payment</span> pay   = <span class="ck">new</span> <span class="cc">Payment</span>();
+  <span class="ck">private</span> <span class="cc">Shipping</span> ship  = <span class="ck">new</span> <span class="cc">Shipping</span>();
+  <span class="ck">private</span> <span class="cc">Notification</span> notif = <span class="ck">new</span> <span class="cc">Notification</span>();
+
+  <span class="ck">public boolean</span> <span class="cf">placeOrder</span>(<span class="cc">String</span> item, <span class="ck">double</span> price, <span class="cc">String</span> address) {
+    <span class="ck">if</span> (!inv.<span class="cf">checkStock</span>(item)) <span class="ck">return false</span>;
+    <span class="ck">if</span> (!pay.<span class="cf">processPayment</span>(price)) <span class="ck">return false</span>;
+    ship.<span class="cf">arrangeDelivery</span>(address);
+    notif.<span class="cf">sendEmail</span>(<span class="cs">"Order confirmed!"</span>);
+    <span class="ck">return true</span>;
+  }
+}
+
+<span class="cm">// Client calls ONE method instead of orchestrating 4 classes</span>
+<span class="ck">new</span> <span class="cc">OrderFacade</span>().<span class="cf">placeOrder</span>(<span class="cs">"Laptop"</span>, <span class="cn">999.99</span>, <span class="cs">"Mumbai"</span>);</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROXY ─────────────────────────────────────────────── -->
+    <div class="section-card cv-purple" id="proxy">
+      <div class="card-header">
+        <div class="card-icon">🪄</div>
+        <div class="card-header-text">
+          <div class="card-title">Proxy Pattern</div>
+          <div class="card-subtitle">STRUCTURAL · Surrogate / Placeholder for another object</div>
+        </div>
+        <button class="topic-check-btn" data-topic="proxy">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Intent:</strong> Provide a surrogate or placeholder for another object to control access to it. The proxy implements the same interface as the real object.</p>
+
+        <div class="block">
+          <div class="block-title purple">Types of Proxies</div>
+          <ul class="list">
+            <li><strong>Virtual Proxy:</strong> Lazy initialization — create expensive object only when needed. (Image loading in a browser)</li>
+            <li><strong>Protection Proxy:</strong> Access control — check permissions before forwarding call. (Hibernate security)</li>
+            <li><strong>Caching Proxy:</strong> Cache results of expensive operations. (Spring @Cacheable)</li>
+            <li><strong>Remote Proxy:</strong> Represent object in another address space. (RMI, gRPC stubs)</li>
+            <li><strong>Logging Proxy:</strong> Log all calls to the real object. (Spring AOP)</li>
+          </ul>
+        </div>
+
+        <div class="callout purple">
+          <span class="callout-icon">💡</span>
+          <div><strong>Real World:</strong> Spring's <code>@Transactional</code>, <code>@Cacheable</code>, and <code>@Async</code> all use dynamic proxy under the hood (JDK Dynamic Proxy or CGLIB). Hibernate lazy loading uses virtual proxy to defer DB queries.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ BEHAVIORAL ══════════════════════════════════════ -->
+    <div style="margin: 36px 0 20px; font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:3px; text-transform:uppercase;">
+      🎯 Behavioral Patterns — Object Communication
+    </div>
+
+    <!-- OBSERVER ──────────────────────────────────────────── -->
+    <div class="section-card cv-teal" id="observer">
+      <div class="card-header">
+        <div class="card-icon">👁️</div>
+        <div class="card-header-text">
+          <div class="card-title">Observer Pattern</div>
+          <div class="card-subtitle">BEHAVIORAL · Publish/Subscribe · Event-driven</div>
+        </div>
+        <button class="topic-check-btn" data-topic="observer">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Intent:</strong> Define a one-to-many dependency between objects. When one object (Subject) changes state, all its dependents (Observers) are notified and updated automatically.</p>
+        <p class="desc"><strong>Analogy:</strong> YouTube subscriptions. When a channel (Subject) uploads a video, all subscribers (Observers) get notified. Subscribers can subscribe/unsubscribe anytime.</p>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java — Observer Pattern</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">interface</span> <span class="cc">Observer</span> { <span class="ck">void</span> <span class="cf">update</span>(<span class="cc">String</span> event); }
+
+<span class="ck">class</span> <span class="cc">EventBus</span> {  <span class="cm">// Subject</span>
+  <span class="ck">private</span> <span class="cc">Map</span><<span class="cc">String</span>, <span class="cc">List</span><<span class="cc">Observer</span>>> listeners = <span class="ck">new</span> <span class="cc">HashMap</span><>();
+
+  <span class="ck">public void</span> <span class="cf">subscribe</span>(<span class="cc">String</span> eventType, <span class="cc">Observer</span> observer) {
+    listeners.<span class="cf">computeIfAbsent</span>(eventType, k -> <span class="ck">new</span> <span class="cc">ArrayList</span><>())
+             .<span class="cf">add</span>(observer);
+  }
+
+  <span class="ck">public void</span> <span class="cf">publish</span>(<span class="cc">String</span> eventType, <span class="cc">String</span> data) {
+    listeners.<span class="cf">getOrDefault</span>(eventType, <span class="cc">List</span>.<span class="cf">of</span>())
+             .<span class="cf">forEach</span>(o -> o.<span class="cf">update</span>(data));
+  }
+}
+
+<span class="cm">// Usage</span>
+<span class="cc">EventBus</span> bus = <span class="ck">new</span> <span class="cc">EventBus</span>();
+bus.<span class="cf">subscribe</span>(<span class="cs">"ORDER_PLACED"</span>, data -> <span class="cf">sendEmail</span>(data));
+bus.<span class="cf">subscribe</span>(<span class="cs">"ORDER_PLACED"</span>, data -> <span class="cf">updateInventory</span>(data));
+bus.<span class="cf">subscribe</span>(<span class="cs">"ORDER_PLACED"</span>, data -> <span class="cf">notifyWarehouse</span>(data));
+
+bus.<span class="cf">publish</span>(<span class="cs">"ORDER_PLACED"</span>, <span class="cs">"order_id:123"</span>);
+<span class="cm">// All 3 observers notified automatically</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STRATEGY ──────────────────────────────────────────── -->
+    <div class="section-card cv-orange" id="strategy">
+      <div class="card-header">
+        <div class="card-icon">🎯</div>
+        <div class="card-header-text">
+          <div class="card-title">Strategy Pattern</div>
+          <div class="card-subtitle">BEHAVIORAL · Select algorithm at runtime</div>
+        </div>
+        <button class="topic-check-btn" data-topic="strategy">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Intent:</strong> Define a family of algorithms, encapsulate each one, and make them interchangeable. Strategy lets the algorithm vary independently from clients that use it.</p>
+        <p class="desc"><strong>Analogy:</strong> Google Maps — you choose your routing strategy: fastest route, shortest route, or avoid tolls. The map app doesn't change; you swap the strategy.</p>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java — Strategy Pattern</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">interface</span> <span class="cc">SortStrategy</span> { <span class="ck">void</span> <span class="cf">sort</span>(<span class="ck">int</span>[] data); }
+
+<span class="ck">class</span> <span class="cc">QuickSort</span>    <span class="ck">implements</span> <span class="cc">SortStrategy</span> {
+  <span class="ck">public void</span> <span class="cf">sort</span>(<span class="ck">int</span>[] d) { <span class="cm">/* quicksort */</span> }
+}
+<span class="ck">class</span> <span class="cc">MergeSort</span>    <span class="ck">implements</span> <span class="cc">SortStrategy</span> {
+  <span class="ck">public void</span> <span class="cf">sort</span>(<span class="ck">int</span>[] d) { <span class="cm">/* mergesort */</span> }
+}
+<span class="ck">class</span> <span class="cc">BubbleSort</span>   <span class="ck">implements</span> <span class="cc">SortStrategy</span> {
+  <span class="ck">public void</span> <span class="cf">sort</span>(<span class="ck">int</span>[] d) { <span class="cm">/* bubblesort */</span> }
+}
+
+<span class="ck">class</span> <span class="cc">DataSorter</span> {
+  <span class="ck">private</span> <span class="cc">SortStrategy</span> strategy;
+
+  <span class="cf">DataSorter</span>(<span class="cc">SortStrategy</span> strategy) { this.strategy = strategy; }
+
+  <span class="cm">// Swap strategy at runtime!</span>
+  <span class="ck">void</span> <span class="cf">setStrategy</span>(<span class="cc">SortStrategy</span> s) { this.strategy = s; }
+
+  <span class="ck">void</span> <span class="cf">sort</span>(<span class="ck">int</span>[] data) { strategy.<span class="cf">sort</span>(data); }
+}
+
+<span class="cc">DataSorter</span> sorter = <span class="ck">new</span> <span class="cc">DataSorter</span>(<span class="ck">new</span> <span class="cc">QuickSort</span>());
+sorter.<span class="cf">sort</span>(data);
+sorter.<span class="cf">setStrategy</span>(<span class="ck">new</span> <span class="cc">MergeSort</span>()); <span class="cm">// swap at runtime</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMAND ───────────────────────────────────────────── -->
+    <div class="section-card cv-red" id="command">
+      <div class="card-header">
+        <div class="card-icon">📋</div>
+        <div class="card-header-text">
+          <div class="card-title">Command Pattern</div>
+          <div class="card-subtitle">BEHAVIORAL · Encapsulate requests as objects</div>
+        </div>
+        <button class="topic-check-btn" data-topic="command">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Intent:</strong> Encapsulate a request as an object, allowing you to parameterise clients with requests, queue or log requests, and support undoable operations.</p>
+        <p class="desc"><strong>Analogy:</strong> A restaurant. Waiter takes your order (Command), gives it to the chef (Receiver). The waiter doesn't cook — they just pass the command. The order slip can be undone (cancel order) or queued.</p>
+
+        <div class="block">
+          <div class="block-title red">When to Use</div>
+          <ul class="list">
+            <li>Undo/Redo operations (text editors, Ctrl+Z)</li>
+            <li>Transaction queuing — execute commands later or in order</li>
+            <li>Macro recording — record a sequence of commands</li>
+            <li>GUI buttons that trigger various actions depending on context</li>
+          </ul>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java — Command with Undo</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">interface</span> <span class="cc">Command</span> { <span class="ck">void</span> <span class="cf">execute</span>(); <span class="ck">void</span> <span class="cf">undo</span>(); }
+
+<span class="ck">class</span> <span class="cc">LightOnCommand</span> <span class="ck">implements</span> <span class="cc">Command</span> {
+  <span class="ck">private</span> <span class="cc">Light</span> light;
+  <span class="cf">LightOnCommand</span>(<span class="cc">Light</span> l) { this.light = l; }
+  <span class="ck">public void</span> <span class="cf">execute</span>() { light.<span class="cf">on</span>(); }
+  <span class="ck">public void</span> <span class="cf">undo</span>()    { light.<span class="cf">off</span>(); }
+}
+
+<span class="ck">class</span> <span class="cc">RemoteControl</span> {  <span class="cm">// Invoker</span>
+  <span class="ck">private</span> <span class="cc">Deque</span><<span class="cc">Command</span>> history = <span class="ck">new</span> <span class="cc">ArrayDeque</span><>();
+
+  <span class="ck">void</span> <span class="cf">press</span>(<span class="cc">Command</span> cmd) {
+    cmd.<span class="cf">execute</span>();
+    history.<span class="cf">push</span>(cmd);
+  }
+
+  <span class="ck">void</span> <span class="cf">undo</span>() {
+    <span class="ck">if</span> (!history.<span class="cf">isEmpty</span>()) history.<span class="cf">pop</span>().<span class="cf">undo</span>();
+  }
+}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATE ─────────────────────────────────────────────── -->
+    <div class="section-card cv-green" id="state">
+      <div class="card-header">
+        <div class="card-icon">🔄</div>
+        <div class="card-header-text">
+          <div class="card-title">State Pattern</div>
+          <div class="card-subtitle">BEHAVIORAL · Change behavior when internal state changes</div>
+        </div>
+        <button class="topic-check-btn" data-topic="state">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Intent:</strong> Allow an object to alter its behavior when its internal state changes. The object will appear to change its class. Eliminates massive if/else or switch-case chains based on state.</p>
+        <p class="desc"><strong>Analogy:</strong> A vending machine. When it's in state "waiting" it accepts coins. When "has money" it accepts product selection. When "dispensing" it dispenses the product. Each state handles events differently.</p>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java — State (Traffic Light)</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">interface</span> <span class="cc">TrafficState</span> { <span class="ck">void</span> <span class="cf">handle</span>(<span class="cc">TrafficLight</span> light); }
+
+<span class="ck">class</span> <span class="cc">RedState</span> <span class="ck">implements</span> <span class="cc">TrafficState</span> {
+  <span class="ck">public void</span> <span class="cf">handle</span>(<span class="cc">TrafficLight</span> light) {
+    System.out.<span class="cf">println</span>(<span class="cs">"RED — Stop"</span>);
+    light.<span class="cf">setState</span>(<span class="ck">new</span> <span class="cc">GreenState</span>());
+  }
+}
+<span class="ck">class</span> <span class="cc">GreenState</span> <span class="ck">implements</span> <span class="cc">TrafficState</span> {
+  <span class="ck">public void</span> <span class="cf">handle</span>(<span class="cc">TrafficLight</span> light) {
+    System.out.<span class="cf">println</span>(<span class="cs">"GREEN — Go"</span>);
+    light.<span class="cf">setState</span>(<span class="ck">new</span> <span class="cc">YellowState</span>());
+  }
+}
+
+<span class="ck">class</span> <span class="cc">TrafficLight</span> {
+  <span class="ck">private</span> <span class="cc">TrafficState</span> state = <span class="ck">new</span> <span class="cc">RedState</span>();
+  <span class="ck">void</span> <span class="cf">setState</span>(<span class="cc">TrafficState</span> s) { this.state = s; }
+  <span class="ck">void</span> <span class="cf">change</span>() { state.<span class="cf">handle</span>(<span class="ck">this</span>); }
+}</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <div>Built by <strong>Krishna</strong> · DevPortal</div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="lld.html">LLD</a>
+    <a href="hld.html">HLD</a>
+    <a href="oops.html">OOPs</a>
+  </div>
+  <div class="footer-credit">⚡ Design Patterns</div>
+</footer>
+
+<script src="assets/js/portal.js"></script>
+</body>
+</html>

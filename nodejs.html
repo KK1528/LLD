@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Node.js Quick Revision | DevPortal</title>
+<meta name="description" content="Node.js interview prep — event loop, streams, async/await, Express.js, authentication, and scaling.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/portal.css">
+</head>
+<body data-section="nodejs">
+
+<nav class="navbar">
+  <a class="nav-logo" href="index.html">
+    <div class="logo-icon">⚡</div>
+    <span class="logo-name">DevPortal</span>
+    <span class="logo-tag">Krishna</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="lld.html">LLD</a>
+    <a href="hld.html">HLD</a>
+    <a href="patterns.html">Patterns</a>
+    <a href="oops.html">OOPs</a>
+    <a href="react.html">React</a>
+    <a href="nodejs.html" class="active">Node.js</a>
+  </div>
+  <div class="nav-actions">
+    <button class="search-btn">🔍 Search <span class="search-shortcut">⌘K</span></button>
+    <a href="assets/resume.pdf" class="btn-resume" download>Resume ↓</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search Node.js topics…" autocomplete="off">
+      <button class="search-close" id="searchClose">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="page-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-progress">
+      <div class="progress-label"><span>Progress</span><span class="progress-pct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Core</div>
+      <a href="#event-loop" class="sidebar-item"><span class="sidebar-check" data-topic="event-loop"></span>Event Loop</a>
+      <a href="#async" class="sidebar-item"><span class="sidebar-check" data-topic="async"></span>Async Programming</a>
+      <a href="#streams" class="sidebar-item"><span class="sidebar-check" data-topic="streams"></span>Streams</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Express</div>
+      <a href="#express" class="sidebar-item"><span class="sidebar-check" data-topic="express"></span>Express.js &amp; Routing</a>
+      <a href="#middleware" class="sidebar-item"><span class="sidebar-check" data-topic="middleware"></span>Middleware</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Advanced</div>
+      <a href="#auth" class="sidebar-item"><span class="sidebar-check" data-topic="auth"></span>Authentication (JWT)</a>
+      <a href="#scaling" class="sidebar-item"><span class="sidebar-check" data-topic="scaling"></span>Scaling Node.js</a>
+      <a href="#node-interview" class="sidebar-item"><span class="sidebar-check" data-topic="node-interview"></span>Interview Q&amp;A</a>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span class="sep">/</span><span>Node.js Quick Revision</span>
+    </div>
+
+    <div class="page-hero">
+      <div class="hero-label">🟩 Node.js</div>
+      <h1>Node.js — Quick Revision</h1>
+      <p>Event loop, async programming, streams, Express.js, authentication, and scaling strategies — everything for your Node.js interview. Concise and code-heavy.</p>
+      <div class="tag-row">
+        <span class="tag">Event Loop</span><span class="tag teal">Async/Await</span>
+        <span class="tag purple">Express</span><span class="tag orange">JWT</span>
+        <span class="tag red">Scaling</span>
+      </div>
+    </div>
+
+    <!-- EVENT LOOP ────────────────────────────────────────── -->
+    <div class="section-card cv-teal" id="event-loop">
+      <div class="card-header">
+        <div class="card-icon">🔄</div>
+        <div class="card-header-text">
+          <div class="card-title">The Event Loop</div>
+          <div class="card-subtitle">Non-blocking I/O · Single-threaded concurrency</div>
+        </div>
+        <button class="topic-check-btn" data-topic="event-loop">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc">Node.js is single-threaded but non-blocking. The Event Loop is the mechanism that allows Node.js to perform non-blocking I/O operations by offloading operations to the OS or thread pool (libuv) and calling back when they complete.</p>
+
+        <div class="formula">
+          Call Stack → (sync code runs here)
+          ──────────────────────────────────────────────────────
+          Microtask Queue:  Promises (.then), queueMicrotask
+          ──────────────────────────────────────────────────────
+          Macrotask Queue:  setTimeout, setInterval, I/O, setImmediate
+          ──────────────────────────────────────────────────────
+          Order: Call Stack → All Microtasks → Next Macrotask → repeat
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Node.js — Event Loop Order</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block">console.<span class="cf">log</span>(<span class="cs">'1 — sync'</span>);               <span class="cm">// Runs immediately</span>
+
+setTimeout(() => console.<span class="cf">log</span>(<span class="cs">'4 — macro'</span>), <span class="cn">0</span>);  <span class="cm">// Macrotask</span>
+
+Promise.<span class="cf">resolve</span>().<span class="cf">then</span>(() => console.<span class="cf">log</span>(<span class="cs">'3 — micro'</span>)); <span class="cm">// Microtask</span>
+
+console.<span class="cf">log</span>(<span class="cs">'2 — sync'</span>);               <span class="cm">// Runs immediately</span>
+
+<span class="cm">// Output: 1 → 2 → 3 → 4</span>
+<span class="cm">// Sync first, then all microtasks, then macrotasks</span>
+
+<span class="cm">// Event Loop phases (simplified):</span>
+<span class="cm">// timers → I/O callbacks → idle → poll → check (setImmediate) → close callbacks</span></div>
+        </div>
+
+        <div class="block">
+          <div class="block-title teal">Key Interview Points</div>
+          <ul class="list">
+            <li><strong>Why single-threaded?</strong> Simplicity — no race conditions, no lock/mutex needed. Concurrency via events, not threads.</li>
+            <li><strong>What blocks the event loop?</strong> CPU-intensive sync code (heavy computation, sync crypto, sync I/O). Never block in Node.js!</li>
+            <li><strong>How to handle CPU tasks?</strong> Worker threads (worker_threads module) or child processes. Offload to a queue and process separately.</li>
+            <li><strong>libuv thread pool:</strong> Default 4 threads for I/O, crypto, compression. Increase with <code>UV_THREADPOOL_SIZE</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ASYNC ────────────────────────────────────────────── -->
+    <div class="section-card cv-blue" id="async">
+      <div class="card-header">
+        <div class="card-icon">⚡</div>
+        <div class="card-header-text">
+          <div class="card-title">Async Programming</div>
+          <div class="card-subtitle">Callbacks → Promises → Async/Await</div>
+        </div>
+        <button class="topic-check-btn" data-topic="async">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Node.js — Async evolution</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="cm">// ❌ Callback Hell (Pyramid of Doom)</span>
+<span class="cf">readFile</span>(<span class="cs">'a.txt'</span>, (err, data) => {
+  <span class="cf">processData</span>(data, (err, result) => {
+    <span class="cf">saveResult</span>(result, (err) => {
+      <span class="cm">// 4 levels deep and growing…</span>
+    });
+  });
+});
+
+<span class="cm">// ✅ Promises (ES6)</span>
+<span class="cf">readFile</span>(<span class="cs">'a.txt'</span>)
+  .<span class="cf">then</span>(data => <span class="cf">processData</span>(data))
+  .<span class="cf">then</span>(result => <span class="cf">saveResult</span>(result))
+  .<span class="cf">catch</span>(err => console.<span class="cf">error</span>(err));
+
+<span class="cm">// ✅ Async/Await (ES2017) — looks synchronous!</span>
+<span class="ck">async function</span> <span class="cf">pipeline</span>() {
+  <span class="ck">try</span> {
+    <span class="ck">const</span> data   = <span class="ck">await</span> <span class="cf">readFile</span>(<span class="cs">'a.txt'</span>);
+    <span class="ck">const</span> result = <span class="ck">await</span> <span class="cf">processData</span>(data);
+    <span class="ck">await</span> <span class="cf">saveResult</span>(result);
+  } <span class="ck">catch</span> (err) {
+    console.<span class="cf">error</span>(<span class="cs">'Pipeline failed:'</span>, err);
+  }
+}
+
+<span class="cm">// Parallel execution — don't await in sequence if independent</span>
+<span class="ck">const</span> [users, products] = <span class="ck">await</span> Promise.<span class="cf">all</span>([
+  <span class="cf">fetchUsers</span>(),
+  <span class="cf">fetchProducts</span>()
+]);
+
+<span class="cm">// Promise.allSettled — don't fail fast, get all results</span>
+<span class="ck">const</span> results = <span class="ck">await</span> Promise.<span class="cf">allSettled</span>([<span class="cf">p1</span>(), <span class="cf">p2</span>(), <span class="cf">p3</span>()]);
+results.<span class="cf">forEach</span>(r => r.status === <span class="cs">'fulfilled'</span> ? use(r.value) : log(r.reason));</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STREAMS ──────────────────────────────────────────── -->
+    <div class="section-card cv-purple" id="streams">
+      <div class="card-header">
+        <div class="card-icon">🌊</div>
+        <div class="card-header-text">
+          <div class="card-title">Streams</div>
+          <div class="card-subtitle">Process data without loading everything into memory</div>
+        </div>
+        <button class="topic-check-btn" data-topic="streams">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc">Streams process data piece by piece. Instead of reading a 10GB file entirely into memory, stream it — process each chunk as it arrives. Memory efficient and fast.</p>
+
+        <div class="block">
+          <div class="block-title purple">4 Types of Streams</div>
+          <ul class="list">
+            <li><strong>Readable:</strong> Source of data. Examples: <code>fs.createReadStream()</code>, HTTP request, stdin</li>
+            <li><strong>Writable:</strong> Destination for data. Examples: <code>fs.createWriteStream()</code>, HTTP response, stdout</li>
+            <li><strong>Duplex:</strong> Both readable and writable. Example: TCP socket</li>
+            <li><strong>Transform:</strong> Duplex stream that modifies data. Examples: <code>zlib.createGzip()</code>, crypto cipher</li>
+          </ul>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Node.js — Streams with pipe</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">const</span> fs   = <span class="cf">require</span>(<span class="cs">'fs'</span>);
+<span class="ck">const</span> zlib = <span class="cf">require</span>(<span class="cs">'zlib'</span>);
+
+<span class="cm">// ✅ Stream a file through gzip to output — memory efficient!</span>
+fs.<span class="cf">createReadStream</span>(<span class="cs">'big-file.txt'</span>)
+  .<span class="cf">pipe</span>(zlib.<span class="cf">createGzip</span>())         <span class="cm">// Transform: compress</span>
+  .<span class="cf">pipe</span>(fs.<span class="cf">createWriteStream</span>(<span class="cs">'big-file.gz'</span>))  <span class="cm">// Write to disk</span>
+  .<span class="cf">on</span>(<span class="cs">'finish'</span>, () => console.<span class="cf">log</span>(<span class="cs">'Done!'</span>));
+
+<span class="cm">// HTTP response IS a writable stream</span>
+<span class="cf">http</span>.<span class="cf">createServer</span>((req, res) => {
+  fs.<span class="cf">createReadStream</span>(<span class="cs">'video.mp4'</span>).<span class="cf">pipe</span>(res); <span class="cm">// Stream file to client</span>
+});<span class="cf">listen</span>(<span class="cn">3000</span>);</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPRESS ──────────────────────────────────────────── -->
+    <div class="section-card cv-orange" id="express">
+      <div class="card-header">
+        <div class="card-icon">🚂</div>
+        <div class="card-header-text">
+          <div class="card-title">Express.js &amp; REST APIs</div>
+          <div class="card-subtitle">Routing · Controllers · Error handling</div>
+        </div>
+        <button class="topic-check-btn" data-topic="express">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Express — Complete REST API pattern</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">const</span> express = <span class="cf">require</span>(<span class="cs">'express'</span>);
+<span class="ck">const</span> app = <span class="cf">express</span>();
+
+app.<span class="cf">use</span>(express.<span class="cf">json</span>()); <span class="cm">// Parse JSON bodies</span>
+
+<span class="cm">// Router — modular routes</span>
+<span class="ck">const</span> userRouter = express.<span class="cf">Router</span>();
+
+userRouter.<span class="cf">get</span>(<span class="cs">'/'</span>, <span class="ck">async</span> (req, res) => {
+  <span class="ck">const</span> { page = <span class="cn">1</span>, limit = <span class="cn">10</span> } = req.query;
+  <span class="ck">const</span> users = <span class="ck">await</span> UserService.<span class="cf">getAll</span>({ page, limit });
+  res.<span class="cf">json</span>({ data: users, page, limit });
+});
+
+userRouter.<span class="cf">get</span>(<span class="cs">'/:id'</span>, <span class="ck">async</span> (req, res, next) => {
+  <span class="ck">try</span> {
+    <span class="ck">const</span> user = <span class="ck">await</span> UserService.<span class="cf">findById</span>(req.params.id);
+    <span class="ck">if</span> (!user) <span class="ck">return</span> res.<span class="cf">status</span>(<span class="cn">404</span>).<span class="cf">json</span>({ error: <span class="cs">'Not found'</span> });
+    res.<span class="cf">json</span>(user);
+  } <span class="ck">catch</span> (err) { <span class="cf">next</span>(err); } <span class="cm">// forward to error handler</span>
+});
+
+userRouter.<span class="cf">post</span>(<span class="cs">'/'</span>, <span class="cf">validateBody</span>(userSchema), <span class="ck">async</span> (req, res, next) => {
+  <span class="ck">try</span> {
+    <span class="ck">const</span> user = <span class="ck">await</span> UserService.<span class="cf">create</span>(req.body);
+    res.<span class="cf">status</span>(<span class="cn">201</span>).<span class="cf">json</span>(user);
+  } <span class="ck">catch</span> (err) { <span class="cf">next</span>(err); }
+});
+
+app.<span class="cf">use</span>(<span class="cs">'/api/users'</span>, userRouter);
+
+<span class="cm">// Global error handler — must have 4 params</span>
+app.<span class="cf">use</span>((err, req, res, next) => {
+  console.<span class="cf">error</span>(err);
+  res.<span class="cf">status</span>(err.statusCode || <span class="cn">500</span>).<span class="cf">json</span>({ error: err.message });
+});
+
+app.<span class="cf">listen</span>(<span class="cn">3000</span>);</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MIDDLEWARE ────────────────────────────────────────── -->
+    <div class="section-card cv-green" id="middleware">
+      <div class="card-header">
+        <div class="card-icon">🔗</div>
+        <div class="card-header-text">
+          <div class="card-title">Middleware</div>
+          <div class="card-subtitle">Request pipeline · Reusable logic</div>
+        </div>
+        <button class="topic-check-btn" data-topic="middleware">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc">Middleware functions have access to <code>req</code>, <code>res</code>, and <code>next</code>. They form a pipeline — each middleware calls <code>next()</code> to pass control to the next, or sends a response to terminate the chain.</p>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Express Middleware Patterns</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="cm">// Request Logger middleware</span>
+<span class="ck">const</span> logger = (req, res, next) => {
+  console.<span class="cf">log</span>(`${req.method} ${req.url} — ${Date.now()}`);
+  <span class="cf">next</span>(); <span class="cm">// Must call next() or request hangs!</span>
+};
+
+<span class="cm">// Auth middleware — terminate if not authenticated</span>
+<span class="ck">const</span> authenticate = (req, res, next) => {
+  <span class="ck">const</span> token = req.headers.authorization?.split(<span class="cs">' '</span>)[<span class="cn">1</span>];
+  <span class="ck">if</span> (!token) <span class="ck">return</span> res.<span class="cf">status</span>(<span class="cn">401</span>).<span class="cf">json</span>({ error: <span class="cs">'No token'</span> });
+  <span class="ck">try</span> {
+    req.user = jwt.<span class="cf">verify</span>(token, process.env.JWT_SECRET);
+    <span class="cf">next</span>();
+  } <span class="ck">catch</span> { res.<span class="cf">status</span>(<span class="cn">401</span>).<span class="cf">json</span>({ error: <span class="cs">'Invalid token'</span> }); }
+};
+
+<span class="cm">// Role-based authorization</span>
+<span class="ck">const</span> requireRole = (role) => (req, res, next) => {
+  <span class="ck">if</span> (req.user.role !== role)
+    <span class="ck">return</span> res.<span class="cf">status</span>(<span class="cn">403</span>).<span class="cf">json</span>({ error: <span class="cs">'Forbidden'</span> });
+  <span class="cf">next</span>();
+};
+
+<span class="cm">// Apply globally or per-route</span>
+app.<span class="cf">use</span>(logger);
+app.<span class="cf">use</span>(<span class="cs">'/api'</span>, authenticate);
+app.<span class="cf">delete</span>(<span class="cs">'/admin'</span>, authenticate, <span class="cf">requireRole</span>(<span class="cs">'admin'</span>), handler);</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTH ─────────────────────────────────────────────── -->
+    <div class="section-card cv-red" id="auth">
+      <div class="card-header">
+        <div class="card-icon">🔐</div>
+        <div class="card-header-text">
+          <div class="card-title">Authentication — JWT</div>
+          <div class="card-subtitle">JSON Web Tokens · Stateless auth</div>
+        </div>
+        <button class="topic-check-btn" data-topic="auth">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="block">
+          <div class="block-title red">JWT Structure</div>
+          <div class="formula">
+            Header.Payload.Signature
+            ─────────────────────────────────────────────────────
+            Header: { alg: "HS256", typ: "JWT" }
+            Payload: { userId, role, iat, exp } (not encrypted — don't put passwords!)
+            Signature: HMAC(Base64(Header) + "." + Base64(Payload), secret)
+          </div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Node.js — JWT Auth flow</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">const</span> jwt    = <span class="cf">require</span>(<span class="cs">'jsonwebtoken'</span>);
+<span class="ck">const</span> bcrypt = <span class="cf">require</span>(<span class="cs">'bcrypt'</span>);
+
+<span class="cm">// Login route</span>
+app.<span class="cf">post</span>(<span class="cs">'/auth/login'</span>, <span class="ck">async</span> (req, res) => {
+  <span class="ck">const</span> { email, password } = req.body;
+  <span class="ck">const</span> user = <span class="ck">await</span> User.<span class="cf">findOne</span>({ email });
+  <span class="ck">if</span> (!user) <span class="ck">return</span> res.<span class="cf">status</span>(<span class="cn">401</span>).<span class="cf">json</span>({ error: <span class="cs">'Invalid credentials'</span> });
+
+  <span class="ck">const</span> valid = <span class="ck">await</span> bcrypt.<span class="cf">compare</span>(password, user.passwordHash);
+  <span class="ck">if</span> (!valid) <span class="ck">return</span> res.<span class="cf">status</span>(<span class="cn">401</span>).<span class="cf">json</span>({ error: <span class="cs">'Invalid credentials'</span> });
+
+  <span class="cm">// Sign JWT with expiry</span>
+  <span class="ck">const</span> token = jwt.<span class="cf">sign</span>(
+    { userId: user.id, role: user.role },
+    process.env.JWT_SECRET,
+    { expiresIn: <span class="cs">'15m'</span> }   <span class="cm">// short-lived access token</span>
+  );
+  <span class="ck">const</span> refreshToken = jwt.<span class="cf">sign</span>(
+    { userId: user.id },
+    process.env.REFRESH_SECRET,
+    { expiresIn: <span class="cs">'7d'</span> }    <span class="cm">// long-lived refresh token → store in httpOnly cookie</span>
+  );
+
+  res.<span class="cf">cookie</span>(<span class="cs">'refreshToken'</span>, refreshToken, { httpOnly: <span class="ck">true</span>, secure: <span class="ck">true</span> });
+  res.<span class="cf">json</span>({ accessToken: token });
+});
+
+<span class="cm">// Token refresh route</span>
+app.<span class="cf">post</span>(<span class="cs">'/auth/refresh'</span>, (req, res) => {
+  <span class="ck">const</span> refresh = req.cookies.refreshToken;
+  <span class="ck">try</span> {
+    <span class="ck">const</span> { userId } = jwt.<span class="cf">verify</span>(refresh, process.env.REFRESH_SECRET);
+    <span class="ck">const</span> newToken = jwt.<span class="cf">sign</span>({ userId }, process.env.JWT_SECRET, { expiresIn: <span class="cs">'15m'</span> });
+    res.<span class="cf">json</span>({ accessToken: newToken });
+  } <span class="ck">catch</span> { res.<span class="cf">status</span>(<span class="cn">401</span>).<span class="cf">json</span>({ error: <span class="cs">'Invalid refresh token'</span> }); }
+});</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCALING ──────────────────────────────────────────── -->
+    <div class="section-card cv-purple" id="scaling">
+      <div class="card-header">
+        <div class="card-icon">📈</div>
+        <div class="card-header-text">
+          <div class="card-title">Scaling Node.js</div>
+          <div class="card-subtitle">Cluster · PM2 · Load balancing</div>
+        </div>
+        <button class="topic-check-btn" data-topic="scaling">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="block">
+          <div class="block-title purple">Scaling Strategies</div>
+          <ul class="list">
+            <li><strong>Cluster module:</strong> Fork one Node.js process per CPU core. Master process routes requests to workers. Built-in with Node.js.</li>
+            <li><strong>PM2:</strong> Process manager. Runs app in cluster mode, auto-restart on crash, zero-downtime reload, logs, monitoring.</li>
+            <li><strong>Horizontal scaling:</strong> Multiple machines behind a load balancer (Nginx/HAProxy). Session state must be external (Redis).</li>
+            <li><strong>Worker threads:</strong> For CPU-intensive tasks within one Node.js process. True parallelism, not concurrent I/O.</li>
+          </ul>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Node.js — Cluster</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">const</span> cluster = <span class="cf">require</span>(<span class="cs">'cluster'</span>);
+<span class="ck">const</span> os      = <span class="cf">require</span>(<span class="cs">'os'</span>);
+
+<span class="ck">if</span> (cluster.<span class="cf">isPrimary</span>()) {
+  <span class="ck">const</span> numCPUs = os.<span class="cf">cpus</span>().length;
+  console.<span class="cf">log</span>(`Master PID: ${process.pid}. Forking ${numCPUs} workers…`);
+
+  <span class="ck">for</span> (<span class="ck">let</span> i = <span class="cn">0</span>; i < numCPUs; i++) cluster.<span class="cf">fork</span>();
+
+  cluster.<span class="cf">on</span>(<span class="cs">'exit'</span>, (worker, code) => {
+    console.<span class="cf">log</span>(`Worker ${worker.pid} died. Restarting…`);
+    cluster.<span class="cf">fork</span>(); <span class="cm">// auto-restart dead workers</span>
+  });
+} <span class="ck">else</span> {
+  <span class="cm">// Each worker runs the actual server</span>
+  <span class="ck">const</span> app = <span class="cf">require</span>(<span class="cs">'./app'</span>);
+  app.<span class="cf">listen</span>(<span class="cn">3000</span>);
+  console.<span class="cf">log</span>(`Worker ${process.pid} started`);
+}
+
+<span class="cm">// With PM2 — even simpler:</span>
+<span class="cm">// pm2 start app.js -i max     # -i max = one per CPU</span>
+<span class="cm">// pm2 reload app              # zero-downtime reload</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERVIEW Q&A ────────────────────────────────────── -->
+    <div class="section-card cv-blue" id="node-interview">
+      <div class="card-header">
+        <div class="card-icon">🎯</div>
+        <div class="card-header-text">
+          <div class="card-title">Node.js Interview Q&amp;A</div>
+          <div class="card-subtitle">Top questions with crisp answers</div>
+        </div>
+        <button class="topic-check-btn" data-topic="node-interview">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <ul class="list">
+          <li><strong>"Is Node.js single-threaded?"</strong> — Yes, JavaScript execution is single-threaded. But libuv uses a thread pool for I/O operations, so Node.js is concurrent, not parallel (for JS code).</li>
+          <li><strong>"What is the event emitter?"</strong> — Core pattern in Node.js. Objects emit named events; listeners react to them. HTTP, streams, process all extend EventEmitter.</li>
+          <li><strong>"What's the difference between process.nextTick and setImmediate?"</strong> — nextTick runs before the event loop continues (before I/O events). setImmediate runs in the check phase (after I/O). nextTick is higher priority.</li>
+          <li><strong>"How do you handle errors in async code?"</strong> — try/catch with async/await. Unhandled promise rejections should be caught with <code>process.on('unhandledRejection')</code>.</li>
+          <li><strong>"What is CORS?"</strong> — Cross-Origin Resource Sharing. Browser security policy blocking requests from different origins. Set <code>Access-Control-Allow-Origin</code> headers or use the <code>cors</code> npm package.</li>
+          <li><strong>"How do you prevent SQL injection?"</strong> — Always use parameterised queries / prepared statements. Never concatenate user input into SQL strings. ORMs (Sequelize, Prisma) handle this.</li>
+          <li><strong>"What is rate limiting?"</strong> — Restrict number of requests per time window from a client. Use <code>express-rate-limit</code>. Store counters in Redis for distributed rate limiting.</li>
+          <li><strong>"What is REST vs GraphQL?"</strong> — REST: multiple fixed endpoints, over/under-fetching. GraphQL: single endpoint, client specifies exactly what data it needs. Use REST for simple CRUD; GraphQL for complex, flexible data needs.</li>
+        </ul>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <div>Built by <strong>Krishna</strong> · DevPortal</div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="lld.html">LLD</a>
+    <a href="react.html">React</a>
+  </div>
+  <div class="footer-credit">⚡ Node.js Section</div>
+</footer>
+
+<script src="assets/js/portal.js"></script>
+</body>
+</html>

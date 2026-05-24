@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLD — Low Level Design | DevPortal</title>
+<meta name="description" content="Complete LLD notes — SOLID principles, coupling, cohesion, composition, dependency injection, clean code. Interview ready.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/portal.css">
+</head>
+<body data-section="lld">
+
+<!-- ── Navbar ─────────────────────────────────────────────── -->
+<nav class="navbar">
+  <a class="nav-logo" href="index.html">
+    <div class="logo-icon">⚡</div>
+    <span class="logo-name">DevPortal</span>
+    <span class="logo-tag">Krishna</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="lld.html" class="active">LLD</a>
+    <a href="hld.html">HLD</a>
+    <a href="patterns.html">Patterns</a>
+    <a href="oops.html">OOPs</a>
+    <a href="react.html">React</a>
+    <a href="nodejs.html">Node.js</a>
+  </div>
+  <div class="nav-actions">
+    <button class="search-btn">🔍 Search <span class="search-shortcut">⌘K</span></button>
+    <a href="assets/resume.pdf" class="btn-resume" download>Resume ↓</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ── Search Overlay ─────────────────────────────────────── -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search topics…" autocomplete="off">
+      <button class="search-close" id="searchClose">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- ── Page Wrap ──────────────────────────────────────────── -->
+<div class="page-wrap">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-progress">
+      <div class="progress-label"><span>Progress</span><span class="progress-pct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Foundations</div>
+      <a href="#why" class="sidebar-item">
+        <span class="sidebar-check" data-topic="why"></span>Why LLD Matters
+      </a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">SOLID Principles</div>
+      <a href="#srp" class="sidebar-item"><span class="sidebar-check" data-topic="srp"></span>Single Responsibility</a>
+      <a href="#ocp" class="sidebar-item"><span class="sidebar-check" data-topic="ocp"></span>Open / Closed</a>
+      <a href="#lsp" class="sidebar-item"><span class="sidebar-check" data-topic="lsp"></span>Liskov Substitution</a>
+      <a href="#isp" class="sidebar-item"><span class="sidebar-check" data-topic="isp"></span>Interface Segregation</a>
+      <a href="#dip" class="sidebar-item"><span class="sidebar-check" data-topic="dip"></span>Dependency Inversion</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Design Principles</div>
+      <a href="#dry" class="sidebar-item"><span class="sidebar-check" data-topic="dry"></span>DRY</a>
+      <a href="#kiss" class="sidebar-item"><span class="sidebar-check" data-topic="kiss"></span>KISS</a>
+      <a href="#yagni" class="sidebar-item"><span class="sidebar-check" data-topic="yagni"></span>YAGNI</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Advanced</div>
+      <a href="#coupling" class="sidebar-item"><span class="sidebar-check" data-topic="coupling"></span>Coupling &amp; Cohesion</a>
+      <a href="#composition" class="sidebar-item"><span class="sidebar-check" data-topic="composition"></span>Composition vs Inheritance</a>
+      <a href="#di" class="sidebar-item"><span class="sidebar-check" data-topic="di"></span>Dependency Injection</a>
+      <a href="#cleancode" class="sidebar-item"><span class="sidebar-check" data-topic="cleancode"></span>Clean Code</a>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay"></div>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span class="sep">/</span><span>Low Level Design</span>
+    </div>
+
+    <div class="page-hero">
+      <div class="hero-label">Low Level Design</div>
+      <h1>LLD — Complete Notes</h1>
+      <p>SOLID principles, design principles, coupling, cohesion, composition, dependency injection, and clean code — all with Java examples and interview tactics.</p>
+      <div class="tag-row">
+        <span class="tag">SOLID</span><span class="tag">DRY</span><span class="tag">KISS</span>
+        <span class="tag">YAGNI</span><span class="tag teal">Coupling</span>
+        <span class="tag purple">Composition</span><span class="tag orange">Clean Code</span>
+      </div>
+    </div>
+
+    <!-- WHY ────────────────────────────────────────────────── -->
+    <div class="section-card cv-teal" id="why">
+      <div class="card-header">
+        <div class="card-icon">💡</div>
+        <div class="card-header-text">
+          <div class="card-title">Why LLD Matters</div>
+          <div class="card-subtitle">FOUNDATION</div>
+        </div>
+        <button class="topic-check-btn" data-topic="why">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc">Software development is inherently complex. Without guiding principles, codebases become tangled, fragile, and costly to change. LLD principles are the foundational guidelines that separate junior code from production-grade, enterprise-level software.</p>
+        <div class="block">
+          <div class="block-title teal">Core Goals</div>
+          <ul class="list">
+            <li><strong>Scalability</strong> — Code grows without breaking. Adding features is additive, not destructive.</li>
+            <li><strong>Maintainability</strong> — A change in one component has minimal or zero impact on others. Teams can work in parallel.</li>
+            <li><strong>Testability</strong> — Decoupled design enables proper unit testing without mocking entire systems.</li>
+            <li><strong>Readability</strong> — Code reads like documentation. New engineers get up to speed quickly.</li>
+          </ul>
+        </div>
+        <div class="callout orange">
+          <span class="callout-icon">⚠️</span>
+          <div><strong>The Tight Coupling Problem:</strong> In a tightly coupled system, a single change forces you to re-run all tests across the entire codebase. As code grows, this becomes massively expensive. A senior engineer spends more time reading code than writing it — bad LLD makes that cost exponential.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOLID Header ─────────────────────────────────────── -->
+    <div class="toc" id="solid">
+      <div class="toc-title">SOLID Principles</div>
+      <div class="toc-grid">
+        <a href="#srp"><span class="toc-num">S</span> Single Responsibility</a>
+        <a href="#ocp"><span class="toc-num">O</span> Open / Closed</a>
+        <a href="#lsp"><span class="toc-num">L</span> Liskov Substitution</a>
+        <a href="#isp"><span class="toc-num">I</span> Interface Segregation</a>
+        <a href="#dip"><span class="toc-num">D</span> Dependency Inversion</a>
+      </div>
+    </div>
+
+    <!-- SRP ────────────────────────────────────────────────── -->
+    <div class="section-card cv-blue" id="srp">
+      <div class="card-header">
+        <div class="card-icon" style="font-size:20px;font-weight:800;background:rgba(79,142,247,0.15);color:var(--blue)">S</div>
+        <div class="card-header-text">
+          <div class="card-title">Single Responsibility Principle</div>
+          <div class="card-subtitle">SOLID #1 · A class should have ONE reason to change</div>
+        </div>
+        <button class="topic-check-btn" data-topic="srp">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Definition:</strong> A class should have one and only one reason to change. Every class should have exactly one job — one purpose, one responsibility.</p>
+
+        <div class="block">
+          <div class="block-title blue">The Analogy</div>
+          <p class="desc">A <strong>Baker's</strong> job is to bake bread — and only that. If you also make them manage inventory, order supplies, serve customers, and clean the bakery, you've created a mess. Each of those is a separate responsibility that belongs in a separate class.</p>
+        </div>
+
+        <div class="comparison">
+          <div class="comp-box bad">
+            <div class="comp-label">❌ Violates SRP</div>
+            <ul class="list">
+              <li>One <code>UserService</code> that fetches users, validates data, sends emails, and logs</li>
+              <li>Modifying email logic forces touching user fetching code</li>
+              <li>Unit testing becomes impossible — everything is coupled</li>
+              <li>One bug can crash unrelated features</li>
+            </ul>
+          </div>
+          <div class="comp-box good">
+            <div class="comp-label">✅ Follows SRP</div>
+            <ul class="list">
+              <li><code>UserRepository</code> — fetches users from DB</li>
+              <li><code>UserValidator</code> — validates user data</li>
+              <li><code>EmailService</code> — sends emails</li>
+              <li><code>Logger</code> — handles logging</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="cm">// ❌ BAD — UserService does too much</span>
+<span class="ck">class</span> <span class="cc">UserService</span> {
+  <span class="ck">void</span> <span class="cf">getUser</span>(<span class="cc">String</span> id) { <span class="cm">/* DB call */</span> }
+  <span class="ck">void</span> <span class="cf">validate</span>(<span class="cc">User</span> u) { <span class="cm">/* validation */</span> }
+  <span class="ck">void</span> <span class="cf">sendWelcomeEmail</span>(<span class="cc">User</span> u) { <span class="cm">/* email */</span> }
+  <span class="ck">void</span> <span class="cf">logAction</span>(<span class="cc">String</span> msg) { <span class="cm">/* logging */</span> }
+}
+
+<span class="cm">// ✅ GOOD — Each class has one job</span>
+<span class="ck">class</span> <span class="cc">UserRepository</span>  { <span class="ck">void</span> <span class="cf">getUser</span>(<span class="cc">String</span> id) {} }
+<span class="ck">class</span> <span class="cc">UserValidator</span>   { <span class="ck">boolean</span> <span class="cf">validate</span>(<span class="cc">User</span> u) {} }
+<span class="ck">class</span> <span class="cc">EmailService</span>    { <span class="ck">void</span> <span class="cf">sendWelcome</span>(<span class="cc">User</span> u) {} }
+<span class="ck">class</span> <span class="cc">Logger</span>          { <span class="ck">void</span> <span class="cf">log</span>(<span class="cc">String</span> msg) {} }</div>
+        </div>
+
+        <div class="interview-card">
+          <div class="interview-badge">🎯 Interview</div>
+          <h3>Key Interview Points</h3>
+          <ul class="list">
+            <li><strong>"What is SRP?"</strong> — A class should have only one reason to change.</li>
+            <li><strong>"How do you identify SRP violation?"</strong> — If you struggle to name a class concisely (e.g., UserServiceAndEmailSender), it's doing too much.</li>
+            <li><strong>Edge case:</strong> Helper methods alongside a primary responsibility are fine — they serve the same concern.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- OCP ────────────────────────────────────────────────── -->
+    <div class="section-card cv-purple" id="ocp">
+      <div class="card-header">
+        <div class="card-icon" style="font-size:20px;font-weight:800;background:rgba(224,90,240,0.15);color:var(--purple)">O</div>
+        <div class="card-header-text">
+          <div class="card-title">Open / Closed Principle</div>
+          <div class="card-subtitle">SOLID #2 · Open for extension, closed for modification</div>
+        </div>
+        <button class="topic-check-btn" data-topic="ocp">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Definition:</strong> Software entities should be <em>open for extension</em> but <em>closed for modification</em>. You should be able to add new behavior by writing new code — not by changing existing, tested code.</p>
+
+        <div class="callout red">
+          <span class="callout-icon">💸</span>
+          <div><strong>Why "closed for modification" is critical:</strong> Any change to existing code requires re-running unit tests, integration tests, regression tests. Easily a full day+ pipeline run. Code reviewers are very reluctant to approve PRs that modify existing working code. Small changes in tightly coupled code trigger cascading failures.</div>
+        </div>
+
+        <div class="comparison">
+          <div class="comp-box bad">
+            <div class="comp-label">❌ OCP Violation</div>
+            <ul class="list">
+              <li><code>calculateArea()</code> uses if-else for Circle, Rectangle</li>
+              <li>Adding Triangle → add another else-if block</li>
+              <li>Every new shape forces modifying tested code</li>
+              <li>Potential new bugs every time you touch the method</li>
+            </ul>
+          </div>
+          <div class="comp-box good">
+            <div class="comp-label">✅ OCP Compliant</div>
+            <ul class="list">
+              <li>Abstract <code>Shape</code> with <code>calculateArea()</code></li>
+              <li><code>Circle extends Shape</code> — overrides calculateArea</li>
+              <li><code>Rectangle extends Shape</code> — overrides calculateArea</li>
+              <li>Adding Triangle = new class, zero existing code changes</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="cm">// ✅ OCP — add shapes without modifying existing code</span>
+<span class="ck">abstract class</span> <span class="cc">Shape</span> {
+  <span class="ck">abstract double</span> <span class="cf">calculateArea</span>();
+}
+
+<span class="ck">class</span> <span class="cc">Circle</span> <span class="ck">extends</span> <span class="cc">Shape</span> {
+  <span class="ck">private double</span> radius;
+  <span class="cf">Circle</span>(<span class="ck">double</span> r) { this.radius = r; }
+  <span class="ck">double</span> <span class="cf">calculateArea</span>() { <span class="ck">return</span> Math.PI * radius * radius; }
+}
+
+<span class="ck">class</span> <span class="cc">Rectangle</span> <span class="ck">extends</span> <span class="cc">Shape</span> {
+  <span class="ck">private double</span> w, h;
+  <span class="cf">Rectangle</span>(<span class="ck">double</span> w, <span class="ck">double</span> h) { this.w = w; this.h = h; }
+  <span class="ck">double</span> <span class="cf">calculateArea</span>() { <span class="ck">return</span> w * h; }
+}
+
+<span class="cm">// Adding Triangle? Just extend Shape. No existing code touched.</span>
+<span class="ck">class</span> <span class="cc">Triangle</span> <span class="ck">extends</span> <span class="cc">Shape</span> {
+  <span class="ck">double</span> <span class="cf">calculateArea</span>() { <span class="ck">return</span> <span class="cn">0.5</span> * base * height; }
+}</div>
+        </div>
+
+        <div class="callout purple">
+          <span class="callout-icon">🔑</span>
+          <div><strong>Key Nuance:</strong> "I will <em>try</em>" — not everything can be extended without modification. Sometimes existing code must change. But design your system so that 80%+ of additions don't require touching tested code.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LSP ────────────────────────────────────────────────── -->
+    <div class="section-card cv-teal" id="lsp">
+      <div class="card-header">
+        <div class="card-icon" style="font-size:20px;font-weight:800;background:rgba(56,240,192,0.12);color:var(--teal)">L</div>
+        <div class="card-header-text">
+          <div class="card-title">Liskov Substitution Principle</div>
+          <div class="card-subtitle">SOLID #3 · Introduced by Barbara Liskov, 1987</div>
+        </div>
+        <button class="topic-check-btn" data-topic="lsp">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Definition:</strong> A child class must be able to substitute its parent class <em>seamlessly</em> — without causing unexpected behaviors or requiring special handling by the caller. Objects of a subtype must be substitutable for objects of the supertype.</p>
+
+        <div class="callout red">
+          <span class="callout-icon">❌</span>
+          <div><strong>Classic Violation:</strong> <code>Vehicle</code> has a <code>startEngine()</code> method. <code>Car extends Vehicle</code> ✅. <code>Bicycle extends Vehicle</code> — throws <code>UnsupportedOperationException</code> from <code>startEngine()</code>. Now <em>every caller</em> must wrap <code>startEngine()</code> in a try-catch just because the class hierarchy is wrong. LSP is violated.</div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java — Correct Hierarchy</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">abstract class</span> <span class="cc">Vehicle</span> { <span class="ck">abstract void</span> <span class="cf">move</span>(); }
+
+<span class="ck">abstract class</span> <span class="cc">EngineVehicle</span> <span class="ck">extends</span> <span class="cc">Vehicle</span> {
+  <span class="ck">abstract void</span> <span class="cf">startEngine</span>();  <span class="cm">// Only engine vehicles have this</span>
+}
+
+<span class="ck">class</span> <span class="cc">Car</span>    <span class="ck">extends</span> <span class="cc">EngineVehicle</span> { <span class="cm">/* startEngine + move */</span> }
+<span class="ck">class</span> <span class="cc">Bus</span>    <span class="ck">extends</span> <span class="cc">EngineVehicle</span> { <span class="cm">/* startEngine + move */</span> }
+<span class="ck">class</span> <span class="cc">Bicycle</span> <span class="ck">extends</span> <span class="cc">Vehicle</span>       { <span class="cm">/* move only — no engine */</span> }</div>
+        </div>
+
+        <div class="callout orange">
+          <span class="callout-icon">⚠️</span>
+          <div><strong>Edge Case:</strong> Never use <code>System.out.println("not supported")</code> as a stub in production. If a method genuinely can't be implemented by a subclass, your hierarchy is wrong — fix the hierarchy, don't patch it with dead code.</div>
+        </div>
+
+        <div class="interview-card">
+          <div class="interview-badge">🎯 Interview</div>
+          <h3>How to detect LSP violation?</h3>
+          <ul class="list">
+            <li>Subclass throws <code>UnsupportedOperationException</code> for inherited methods</li>
+            <li>Subclass overrides a method to do nothing (empty body)</li>
+            <li>Callers need instanceof checks — <code>if (vehicle instanceof Bicycle)</code></li>
+            <li>Preconditions strengthened or postconditions weakened in subclass</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ISP ────────────────────────────────────────────────── -->
+    <div class="section-card cv-orange" id="isp">
+      <div class="card-header">
+        <div class="card-icon" style="font-size:20px;font-weight:800;background:rgba(240,166,56,0.12);color:var(--orange)">I</div>
+        <div class="card-header-text">
+          <div class="card-title">Interface Segregation Principle</div>
+          <div class="card-subtitle">SOLID #4 · No fat interfaces</div>
+        </div>
+        <button class="topic-check-btn" data-topic="isp">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Definition:</strong> Don't force clients to implement interfaces they don't need. Break large "fat" interfaces into smaller, focused ones. Clients implement only what's relevant to them.</p>
+
+        <div class="comparison">
+          <div class="comp-box bad">
+            <div class="comp-label">❌ Fat Interface</div>
+            <ul class="list">
+              <li><code>Machine</code>: print(), scan(), fax(), staple()</li>
+              <li><code>BasicPrinter</code> must implement scan/fax even though it can't</li>
+              <li>Forces dummy <code>throw new UnsupportedOperationException()</code></li>
+              <li>Every new method added to Machine forces all classes to update</li>
+            </ul>
+          </div>
+          <div class="comp-box good">
+            <div class="comp-label">✅ Segregated</div>
+            <ul class="list">
+              <li><code>Printable</code>: print()</li>
+              <li><code>Scannable</code>: scan()</li>
+              <li><code>Faxable</code>: fax()</li>
+              <li><code>BasicPrinter</code> implements only <code>Printable</code></li>
+              <li><code>AllInOnePrinter</code> implements all three</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout orange">
+          <span class="callout-icon">📝</span>
+          <div><strong>Note:</strong> ISP is about <em>interfaces specifically</em>. While SRP, OCP, LSP target class design broadly, ISP specifically targets how you define and split your interfaces/contracts.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIP ────────────────────────────────────────────────── -->
+    <div class="section-card cv-red" id="dip">
+      <div class="card-header">
+        <div class="card-icon" style="font-size:20px;font-weight:800;background:rgba(240,90,90,0.12);color:var(--red)">D</div>
+        <div class="card-header-text">
+          <div class="card-title">Dependency Inversion Principle</div>
+          <div class="card-subtitle">SOLID #5 · Depend on abstractions, not concretions</div>
+        </div>
+        <button class="topic-check-btn" data-topic="dip">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Definition:</strong> High-level modules should not depend on low-level modules. Both should depend on <em>abstractions</em>. Abstractions should not depend on details; details should depend on abstractions.</p>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="cm">// ❌ BAD — OrderService tightly coupled to EmailNotifier</span>
+<span class="ck">class</span> <span class="cc">OrderService</span> {
+  <span class="ck">private</span> <span class="cc">EmailNotifier</span> notifier = <span class="ck">new</span> <span class="cc">EmailNotifier</span>(); <span class="cm">// concrete!</span>
+  <span class="ck">void</span> <span class="cf">placeOrder</span>() { notifier.<span class="cf">notify</span>(); }
+}
+
+<span class="cm">// ✅ GOOD — Depend on the abstraction (interface)</span>
+<span class="ck">interface</span> <span class="cc">NotificationService</span> {
+  <span class="ck">void</span> <span class="cf">sendNotification</span>(<span class="cc">String</span> msg);
+}
+
+<span class="ck">class</span> <span class="cc">EmailNotifier</span>  <span class="ck">implements</span> <span class="cc">NotificationService</span> { <span class="cm">/* ... */</span> }
+<span class="ck">class</span> <span class="cc">SMSNotifier</span>    <span class="ck">implements</span> <span class="cc">NotificationService</span> { <span class="cm">/* ... */</span> }
+<span class="ck">class</span> <span class="cc">PushNotifier</span>   <span class="ck">implements</span> <span class="cc">NotificationService</span> { <span class="cm">/* ... */</span> }
+
+<span class="ck">class</span> <span class="cc">OrderService</span> {
+  <span class="ck">private final</span> <span class="cc">NotificationService</span> notifier; <span class="cm">// abstraction!</span>
+
+  <span class="cf">OrderService</span>(<span class="cc">NotificationService</span> notifier) {  <span class="cm">// injected!</span>
+    this.notifier = notifier;
+  }
+  <span class="ck">void</span> <span class="cf">placeOrder</span>() { notifier.<span class="cf">sendNotification</span>(<span class="cs">"Order placed!"</span>); }
+}
+
+<span class="cm">// Caller decides which implementation to use</span>
+<span class="ck">new</span> <span class="cc">OrderService</span>(<span class="ck">new</span> <span class="cc">EmailNotifier</span>());  <span class="cm">// or SMSNotifier, etc.</span></div>
+        </div>
+
+        <div class="interview-card">
+          <div class="interview-badge">🎯 Interview</div>
+          <h3>"How would you improve testability?"</h3>
+          <p class="desc">Answer: Follow Dependency Inversion. Inject dependencies via constructor/setter rather than instantiating them inside. This lets tests pass mock objects directly — no PowerMock needed.</p>
+          <ul class="list">
+            <li><strong>Testability</strong> — Pass <code>MockNotifier</code> in tests — zero real emails sent</li>
+            <li><strong>Flexibility</strong> — Swap implementations at runtime with zero class changes</li>
+            <li><strong>Scalability</strong> — Add <code>SlackNotifier</code> by implementing the interface and plugging in</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRY ────────────────────────────────────────────────── -->
+    <div class="section-card cv-blue" id="dry">
+      <div class="card-header">
+        <div class="card-icon">🔁</div>
+        <div class="card-header-text">
+          <div class="card-title">DRY — Don't Repeat Yourself</div>
+          <div class="card-subtitle">DESIGN PRINCIPLE</div>
+        </div>
+        <button class="topic-check-btn" data-topic="dry">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Definition:</strong> Every piece of knowledge must have a single, unambiguous, authoritative representation within a system. If you need to change it, change it in <em>one place</em>.</p>
+
+        <div class="block">
+          <div class="block-title blue">3 Ways to Apply DRY</div>
+          <ul class="list">
+            <li><strong>Extract Functions:</strong> Write swap logic once as <code>swap(a, b)</code> and call it everywhere</li>
+            <li><strong>Use OOP:</strong> Put shared animation logic in a base <code>Button</code> class — all buttons inherit it</li>
+            <li><strong>Constants over literals:</strong> <code>static final String BASE_URL = "…"</code> — change once, updates everywhere</li>
+          </ul>
+        </div>
+
+        <div class="callout red">
+          <span class="callout-icon">⚠️</span>
+          <div><strong>Over-abstraction Danger:</strong> Clubbing <em>unrelated</em> things together "to avoid repetition" creates tight coupling worse than the duplication. A Goldman Sachs codebase took 1.5 years to untangle over-abstracted DRY violations. Think carefully before abstracting.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KISS ───────────────────────────────────────────────── -->
+    <div class="section-card cv-purple" id="kiss">
+      <div class="card-header">
+        <div class="card-icon">💋</div>
+        <div class="card-header-text">
+          <div class="card-title">KISS — Keep It Simple, Stupid</div>
+          <div class="card-subtitle">DESIGN PRINCIPLE</div>
+        </div>
+        <button class="topic-check-btn" data-topic="kiss">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Definition:</strong> Solutions should be as simple as possible. Complexity should only be added when genuinely needed — not speculatively.</p>
+
+        <div class="block">
+          <div class="block-title purple">Two Types of Over-Complication</div>
+          <ul class="list">
+            <li><strong>Implementation over-complication:</strong> Convoluted 30-line solution to a problem solvable in 5 lines</li>
+            <li><strong>Design over-complication:</strong> Creating Animal → Mammal → Dog hierarchy when you only have dogs and won't expand</li>
+          </ul>
+        </div>
+
+        <div class="callout orange">
+          <span class="callout-icon">💡</span>
+          <div><strong>Critical Nuance — "Simple for Others":</strong> Code must be simple for the <em>reader</em>, not just the author. Variable names like <code>x</code> or <code>ar</code> are simple to type but complex to understand. Always optimise for reader comprehension. <code>totalPrice</code> &gt; <code>tp</code>.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- YAGNI ──────────────────────────────────────────────── -->
+    <div class="section-card cv-orange" id="yagni">
+      <div class="card-header">
+        <div class="card-icon">🚫</div>
+        <div class="card-header-text">
+          <div class="card-title">YAGNI — You Aren't Gonna Need It</div>
+          <div class="card-subtitle">DESIGN PRINCIPLE</div>
+        </div>
+        <button class="topic-check-btn" data-topic="yagni">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Definition:</strong> Only implement features that are explicitly required right now. Do not add functionality because you <em>think</em> you might need it later.</p>
+
+        <div class="block">
+          <div class="block-title orange">Cost of Speculative Features</div>
+          <ul class="list">
+            <li><strong>Implementation time:</strong> Time spent on features no one asked for</li>
+            <li><strong>Maintenance cost:</strong> Unused code still needs to be updated when other code changes</li>
+            <li><strong>Complexity tax:</strong> More code = more bugs = harder to onboard new engineers</li>
+            <li><strong>Testing overhead:</strong> Every feature needs tests, documentation, and monitoring</li>
+          </ul>
+        </div>
+
+        <div class="callout purple">
+          <span class="callout-icon">⚖️</span>
+          <div><strong>YAGNI vs OCP:</strong> These seem contradictory but aren't. OCP says "design so extensions are easy to add." YAGNI says "don't <em>add</em> the extension until you need it." Write extensible structure, but don't pre-build the extensions.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COUPLING & COHESION ─────────────────────────────────── -->
+    <div class="section-card cv-teal" id="coupling">
+      <div class="card-header">
+        <div class="card-icon">🔗</div>
+        <div class="card-header-text">
+          <div class="card-title">Coupling &amp; Cohesion</div>
+          <div class="card-subtitle">GOAL: Loose Coupling + High Cohesion</div>
+        </div>
+        <button class="topic-check-btn" data-topic="coupling">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="block">
+          <div class="block-title teal">Coupling — How much modules depend on each other</div>
+          <ul class="list">
+            <li><strong>Tight coupling:</strong> Class A directly instantiates Class B, knows B's implementation details. Change B → must change A too.</li>
+            <li><strong>Loose coupling:</strong> Class A depends on an interface/abstraction. B can change freely as long as it satisfies the contract.</li>
+            <li><strong>Goal:</strong> Loose coupling — achieved through interfaces, dependency injection, events, and message queues.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <div class="block-title teal">Cohesion — How closely related a module's responsibilities are</div>
+          <ul class="list">
+            <li><strong>Low cohesion:</strong> A class that handles payments, sends notifications, and manages inventory. Everything is in one place but nothing is related.</li>
+            <li><strong>High cohesion:</strong> A <code>PaymentService</code> that only handles payment processing. All its methods serve one clear purpose.</li>
+            <li><strong>Goal:</strong> High cohesion — naturally leads to SRP compliance.</li>
+          </ul>
+        </div>
+        <div class="formula">
+          Loose Coupling + High Cohesion = Maintainable, Scalable Architecture
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPOSITION VS INHERITANCE ─────────────────────────── -->
+    <div class="section-card cv-purple" id="composition">
+      <div class="card-header">
+        <div class="card-icon">🧩</div>
+        <div class="card-header-text">
+          <div class="card-title">Composition vs Inheritance</div>
+          <div class="card-subtitle">Prefer composition over inheritance</div>
+        </div>
+        <button class="topic-check-btn" data-topic="composition">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="block">
+          <div class="block-title purple">Inheritance — "IS-A" relationship</div>
+          <ul class="list">
+            <li>A <code>Dog</code> IS-A <code>Animal</code> — Dog extends Animal</li>
+            <li>Works well when the relationship truly is "is-a" — genuinely the same thing</li>
+            <li>Problem: Java only allows single inheritance. Changes to parent affect all children.</li>
+            <li>Creates tight coupling between parent and child — fragile base class problem</li>
+          </ul>
+        </div>
+        <div class="block">
+          <div class="block-title purple">Composition — "HAS-A" relationship</div>
+          <ul class="list">
+            <li>A <code>Car</code> HAS-A <code>Engine</code>, HAS-A <code>Wheels</code></li>
+            <li>Flexible — you can swap components without changing the containing class</li>
+            <li>Avoids the fragile base class problem</li>
+            <li>Multiple behaviours composable without multiple inheritance</li>
+          </ul>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java — Composition Example</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="cm">// Composition — flexible, testable, loosely coupled</span>
+<span class="ck">interface</span> <span class="cc">FlyBehavior</span>   { <span class="ck">void</span> <span class="cf">fly</span>(); }
+<span class="ck">interface</span> <span class="cc">QuackBehavior</span> { <span class="ck">void</span> <span class="cf">quack</span>(); }
+
+<span class="ck">class</span> <span class="cc">Duck</span> {
+  <span class="ck">private</span> <span class="cc">FlyBehavior</span> flyBehavior;
+  <span class="ck">private</span> <span class="cc">QuackBehavior</span> quackBehavior;
+
+  <span class="cf">Duck</span>(<span class="cc">FlyBehavior</span> fly, <span class="cc">QuackBehavior</span> quack) {
+    this.flyBehavior   = fly;
+    this.quackBehavior = quack;
+  }
+
+  <span class="ck">void</span> <span class="cf">performFly</span>()   { flyBehavior.<span class="cf">fly</span>(); }
+  <span class="ck">void</span> <span class="cf">performQuack</span>() { quackBehavior.<span class="cf">quack</span>(); }
+
+  <span class="cm">// Swap behavior at runtime!</span>
+  <span class="ck">void</span> <span class="cf">setFlyBehavior</span>(<span class="cc">FlyBehavior</span> fb) { this.flyBehavior = fb; }
+}</div>
+        </div>
+
+        <div class="callout teal">
+          <span class="callout-icon">💡</span>
+          <div><strong>Rule of Thumb:</strong> Use inheritance when there's a clear IS-A relationship and you want to reuse behavior. Prefer composition when you need flexibility, multiple behaviors, or when the relationship is HAS-A. The Strategy Pattern uses composition to select algorithms at runtime.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEPENDENCY INJECTION ───────────────────────────────── -->
+    <div class="section-card cv-green" id="di">
+      <div class="card-header">
+        <div class="card-icon">💉</div>
+        <div class="card-header-text">
+          <div class="card-title">Dependency Injection</div>
+          <div class="card-subtitle">Implementation technique for Dependency Inversion</div>
+        </div>
+        <button class="topic-check-btn" data-topic="di">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc">Dependency Injection (DI) is a pattern where a class receives its dependencies from outside rather than creating them internally. It's the primary mechanism for implementing the Dependency Inversion Principle.</p>
+
+        <div class="block">
+          <div class="block-title green">3 Types of DI</div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java — All 3 DI Types</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="cm">// 1. Constructor Injection (PREFERRED)</span>
+<span class="ck">class</span> <span class="cc">OrderService</span> {
+  <span class="ck">private final</span> <span class="cc">NotificationService</span> notifier;
+  <span class="cf">OrderService</span>(<span class="cc">NotificationService</span> n) { this.notifier = n; }
+}
+
+<span class="cm">// 2. Setter Injection (optional dependencies)</span>
+<span class="ck">class</span> <span class="cc">ReportService</span> {
+  <span class="ck">private</span> <span class="cc">Logger</span> logger;
+  <span class="ck">void</span> <span class="cf">setLogger</span>(<span class="cc">Logger</span> l) { this.logger = l; }
+}
+
+<span class="cm">// 3. Interface Injection (implement an injector interface)</span>
+<span class="ck">interface</span> <span class="cc">LoggerInjector</span> { <span class="ck">void</span> <span class="cf">injectLogger</span>(<span class="cc">Logger</span> l); }
+<span class="ck">class</span> <span class="cc">PaymentService</span> <span class="ck">implements</span> <span class="cc">LoggerInjector</span> {
+  <span class="ck">private</span> <span class="cc">Logger</span> logger;
+  <span class="ck">public void</span> <span class="cf">injectLogger</span>(<span class="cc">Logger</span> l) { this.logger = l; }
+}
+
+<span class="cm">// Spring Boot does this automatically via @Autowired</span>
+<span class="ca">@Service</span>
+<span class="ck">class</span> <span class="cc">UserService</span> {
+  <span class="ca">@Autowired</span>
+  <span class="ck">private</span> <span class="cc">UserRepository</span> repo; <span class="cm">// Spring injects this</span>
+}</div>
+        </div>
+
+        <div class="interview-card">
+          <div class="interview-badge">🎯 Interview</div>
+          <h3>Constructor Injection is preferred because:</h3>
+          <ul class="list">
+            <li>Dependencies are explicit and visible in the constructor signature</li>
+            <li>Object is always in a valid state — can't forget to inject</li>
+            <li>Supports immutability — <code>final</code> fields</li>
+            <li>Easy to test — just pass mocks in the constructor</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLEAN CODE ─────────────────────────────────────────── -->
+    <div class="section-card cv-orange" id="cleancode">
+      <div class="card-header">
+        <div class="card-icon">🧹</div>
+        <div class="card-header-text">
+          <div class="card-title">Clean Code Principles</div>
+          <div class="card-subtitle">Robert C. Martin's principles for professional code</div>
+        </div>
+        <button class="topic-check-btn" data-topic="cleancode">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="comparison">
+          <div class="comp-box bad">
+            <div class="comp-label">❌ Dirty Code</div>
+            <ul class="list">
+              <li><code>void calc(int x, int y)</code> — what is x, y?</li>
+              <li>200-line functions with 5 levels of nesting</li>
+              <li>Commented-out code everywhere</li>
+              <li>Magic numbers: <code>if (status == 3)</code></li>
+              <li>No separation of concerns</li>
+            </ul>
+          </div>
+          <div class="comp-box good">
+            <div class="comp-label">✅ Clean Code</div>
+            <ul class="list">
+              <li><code>void calculateTotalPrice(int basePrice, int taxRate)</code></li>
+              <li>Functions do ONE thing, fit on one screen</li>
+              <li>Delete dead code — that's what git is for</li>
+              <li>Named constants: <code>PAYMENT_COMPLETE = 3</code></li>
+              <li>Clear layers and responsibilities</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-title orange">Clean Code Rules</div>
+          <ul class="list">
+            <li><strong>Meaningful Names:</strong> Variables, methods, and classes should reveal intent. <code>daysSinceModification</code> not <code>d</code>.</li>
+            <li><strong>Small Functions:</strong> Functions should do one thing. If it does more than one thing, extract it. Aim for &lt;20 lines.</li>
+            <li><strong>No Magic Numbers:</strong> Replace <code>86400</code> with <code>SECONDS_PER_DAY</code>.</li>
+            <li><strong>Don't Comment Bad Code — Rewrite It:</strong> Comments explain why, not what. If what is unclear, the code is the problem.</li>
+            <li><strong>Error Handling:</strong> Don't return null. Don't pass null. Use Optional or throw meaningful exceptions.</li>
+            <li><strong>Law of Demeter:</strong> A method should only call methods of: itself, its parameters, objects it creates, its fields. Don't chain: <code>a.getB().getC().doSomething()</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── Footer ─────────────────────────────────────────────── -->
+<footer class="footer">
+  <div>Built by <strong>Krishna</strong> · DevPortal</div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="patterns.html">Patterns</a>
+    <a href="hld.html">HLD</a>
+    <a href="oops.html">OOPs</a>
+  </div>
+  <div class="footer-credit">⚡ LLD Section</div>
+</footer>
+
+<script src="assets/js/portal.js"></script>
+</body>
+</html>

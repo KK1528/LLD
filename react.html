@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReactJS Quick Revision | DevPortal</title>
+<meta name="description" content="React interview prep — hooks, state management, context API, performance optimization, routing, and interview questions.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/portal.css">
+</head>
+<body data-section="react">
+
+<nav class="navbar">
+  <a class="nav-logo" href="index.html">
+    <div class="logo-icon">⚡</div>
+    <span class="logo-name">DevPortal</span>
+    <span class="logo-tag">Krishna</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="lld.html">LLD</a>
+    <a href="hld.html">HLD</a>
+    <a href="patterns.html">Patterns</a>
+    <a href="oops.html">OOPs</a>
+    <a href="react.html" class="active">React</a>
+    <a href="nodejs.html">Node.js</a>
+  </div>
+  <div class="nav-actions">
+    <button class="search-btn">🔍 Search <span class="search-shortcut">⌘K</span></button>
+    <a href="assets/resume.pdf" class="btn-resume" download>Resume ↓</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search React topics…" autocomplete="off">
+      <button class="search-close" id="searchClose">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="page-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-progress">
+      <div class="progress-label"><span>Progress</span><span class="progress-pct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Core Hooks</div>
+      <a href="#usestate" class="sidebar-item"><span class="sidebar-check" data-topic="usestate"></span>useState</a>
+      <a href="#useeffect" class="sidebar-item"><span class="sidebar-check" data-topic="useeffect"></span>useEffect</a>
+      <a href="#useref" class="sidebar-item"><span class="sidebar-check" data-topic="useref"></span>useRef</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Performance</div>
+      <a href="#memo" class="sidebar-item"><span class="sidebar-check" data-topic="memo"></span>useMemo &amp; useCallback</a>
+      <a href="#rendering" class="sidebar-item"><span class="sidebar-check" data-topic="rendering"></span>Rendering &amp; Re-renders</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">State Management</div>
+      <a href="#context" class="sidebar-item"><span class="sidebar-check" data-topic="context"></span>Context API</a>
+      <a href="#redux" class="sidebar-item"><span class="sidebar-check" data-topic="redux"></span>Redux / Zustand</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Other</div>
+      <a href="#router" class="sidebar-item"><span class="sidebar-check" data-topic="router"></span>React Router v6</a>
+      <a href="#interview" class="sidebar-item"><span class="sidebar-check" data-topic="interview"></span>Interview Q&amp;A</a>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span class="sep">/</span><span>ReactJS Quick Revision</span>
+    </div>
+
+    <div class="page-hero">
+      <div class="hero-label">⚛️ ReactJS</div>
+      <h1>React — Quick Revision</h1>
+      <p>Hooks, state management, context API, performance optimization, React Router — everything you need for your React interview. Concise, code-heavy, interview-focused.</p>
+      <div class="tag-row">
+        <span class="tag">Hooks</span><span class="tag teal">Context API</span>
+        <span class="tag purple">Performance</span><span class="tag orange">Router</span>
+        <span class="tag red">Interviews</span>
+      </div>
+    </div>
+
+    <!-- useState ─────────────────────────────────────────── -->
+    <div class="section-card cv-blue" id="usestate">
+      <div class="card-header">
+        <div class="card-icon">🔵</div>
+        <div class="card-header-text">
+          <div class="card-title">useState</div>
+          <div class="card-subtitle">Local state in functional components</div>
+        </div>
+        <button class="topic-check-btn" data-topic="usestate">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><code>useState</code> lets you add state to functional components. It returns a state value and a setter function. When the setter is called, React re-renders the component.</p>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">React — useState</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">import</span> { useState } <span class="ck">from</span> <span class="cs">'react'</span>;
+
+<span class="ck">function</span> <span class="cf">Counter</span>() {
+  <span class="cm">// [current value, setter function]</span>
+  <span class="ck">const</span> [count, setCount] = useState(<span class="cn">0</span>);
+
+  <span class="cm">// ✅ Functional update — safe when new state depends on old</span>
+  <span class="ck">const</span> increment = () => setCount(prev => prev + <span class="cn">1</span>);
+
+  <span class="cm">// ⚠️ Direct update — can be stale in closures</span>
+  <span class="ck">const</span> reset = () => setCount(<span class="cn">0</span>);
+
+  <span class="ck">return</span> (
+    &lt;div&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button onClick={increment}&gt;+&lt;/button&gt;
+      &lt;button onClick={reset}&gt;Reset&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+<span class="cm">// Object state — must spread to not lose other fields</span>
+<span class="ck">const</span> [user, setUser] = useState({ name: <span class="cs">''</span>, age: <span class="cn">0</span> });
+setUser(prev => ({ ...prev, name: <span class="cs">'Alice'</span> })); <span class="cm">// keeps age</span></div>
+        </div>
+
+        <div class="interview-card">
+          <div class="interview-badge">🎯 Interview</div>
+          <h3>useState Gotchas</h3>
+          <ul class="list">
+            <li><strong>State updates are async:</strong> <code>setCount(count + 1); console.log(count)</code> — logs old value</li>
+            <li><strong>Batching:</strong> React 18 batches multiple setState calls in event handlers into one re-render</li>
+            <li><strong>State is snapshot:</strong> Closures capture the state value at the time they were created — use functional updates when new state depends on old</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- useEffect ────────────────────────────────────────── -->
+    <div class="section-card cv-teal" id="useeffect">
+      <div class="card-header">
+        <div class="card-icon">🔃</div>
+        <div class="card-header-text">
+          <div class="card-title">useEffect</div>
+          <div class="card-subtitle">Side effects · Lifecycle equivalent</div>
+        </div>
+        <button class="topic-check-btn" data-topic="useeffect">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><code>useEffect</code> performs side effects in functional components — data fetching, subscriptions, DOM manipulation, timers. It runs after the render.</p>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">React — useEffect patterns</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">import</span> { useEffect, useState } <span class="ck">from</span> <span class="cs">'react'</span>;
+
+<span class="cm">// 1. Runs after every render (no deps) — like componentDidUpdate</span>
+useEffect(() => { console.<span class="cf">log</span>(<span class="cs">'rendered'</span>); });
+
+<span class="cm">// 2. Runs once on mount — like componentDidMount</span>
+useEffect(() => {
+  <span class="cf">fetchData</span>();
+}, []); <span class="cm">// Empty dependency array</span>
+
+<span class="cm">// 3. Runs when dependencies change</span>
+useEffect(() => {
+  document.title = `User: ${userId}`;
+}, [userId]); <span class="cm">// Only runs when userId changes</span>
+
+<span class="cm">// 4. Cleanup function — like componentWillUnmount</span>
+useEffect(() => {
+  <span class="ck">const</span> timer = setInterval(<span class="cf">tick</span>, <span class="cn">1000</span>);
+  <span class="ck">return</span> () => clearInterval(timer); <span class="cm">// cleanup!</span>
+}, []);
+
+<span class="cm">// 5. Data fetching with cleanup (abort on unmount)</span>
+useEffect(() => {
+  <span class="ck">const</span> controller = <span class="ck">new</span> AbortController();
+  fetch(<span class="cs">'/api/users'</span>, { signal: controller.signal })
+    .<span class="cf">then</span>(r => r.<span class="cf">json</span>()).<span class="cf">then</span>(setUsers);
+  <span class="ck">return</span> () => controller.<span class="cf">abort</span>(); <span class="cm">// cancel on unmount</span>
+}, []);</div>
+        </div>
+
+        <div class="callout orange">
+          <span class="callout-icon">⚠️</span>
+          <div><strong>Common mistake:</strong> Missing dependencies in the array. ESLint's <code>exhaustive-deps</code> rule catches this. If you omit a dependency, you'll get stale closures. React Strict Mode intentionally double-fires effects in dev to surface cleanup issues.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- useRef ───────────────────────────────────────────── -->
+    <div class="section-card cv-purple" id="useref">
+      <div class="card-header">
+        <div class="card-icon">📌</div>
+        <div class="card-header-text">
+          <div class="card-title">useRef</div>
+          <div class="card-subtitle">Mutable reference · DOM access · Avoid re-renders</div>
+        </div>
+        <button class="topic-check-btn" data-topic="useref">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><code>useRef</code> returns a mutable ref object whose <code>.current</code> property persists across renders. Changing <code>.current</code> does NOT trigger a re-render — this is the key difference from state.</p>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">React — useRef use cases</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="cm">// 1. DOM access — focus an input programmatically</span>
+<span class="ck">const</span> inputRef = useRef(<span class="ck">null</span>);
+<span class="ck">const</span> <span class="cf">focusInput</span> = () => inputRef.current.<span class="cf">focus</span>();
+<span class="cm">// &lt;input ref={inputRef} /&gt;</span>
+
+<span class="cm">// 2. Store mutable values without re-renders</span>
+<span class="cm">// e.g., storing previous value, interval ID, timer</span>
+<span class="ck">const</span> intervalRef = useRef(<span class="ck">null</span>);
+useEffect(() => {
+  intervalRef.current = setInterval(<span class="cf">tick</span>, <span class="cn">1000</span>);
+  <span class="ck">return</span> () => clearInterval(intervalRef.current);
+}, []);
+
+<span class="cm">// 3. Track previous value</span>
+<span class="ck">function</span> <span class="cf">usePrevious</span>(value) {
+  <span class="ck">const</span> ref = useRef();
+  useEffect(() => { ref.current = value; });
+  <span class="ck">return</span> ref.current;
+}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- useMemo & useCallback ────────────────────────────── -->
+    <div class="section-card cv-orange" id="memo">
+      <div class="card-header">
+        <div class="card-icon">⚡</div>
+        <div class="card-header-text">
+          <div class="card-title">useMemo &amp; useCallback</div>
+          <div class="card-subtitle">Performance optimisation — memoisation</div>
+        </div>
+        <button class="topic-check-btn" data-topic="memo">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="comparison">
+          <div class="comp-box" style="background:rgba(240,166,56,0.06);border:1px solid rgba(240,166,56,0.2);">
+            <div class="comp-label" style="color:var(--orange)">useMemo — cache a value</div>
+            <ul class="list">
+              <li>Memoises the result of a computation</li>
+              <li>Only recomputes when dependencies change</li>
+              <li>Good for: expensive calculations, derived data</li>
+              <li>Returns the computed value</li>
+            </ul>
+          </div>
+          <div class="comp-box" style="background:rgba(79,142,247,0.06);border:1px solid rgba(79,142,247,0.2);">
+            <div class="comp-label" style="color:var(--blue)">useCallback — cache a function</div>
+            <ul class="list">
+              <li>Memoises a function reference</li>
+              <li>Stable reference prevents child re-renders</li>
+              <li>Good for: functions passed as props to React.memo children</li>
+              <li>Returns the function itself</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">React — useMemo &amp; useCallback</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="cm">// useMemo — expensive calculation cached</span>
+<span class="ck">const</span> sortedUsers = useMemo(
+  () => [...users].<span class="cf">sort</span>((a, b) => a.name.<span class="cf">localeCompare</span>(b.name)),
+  [users] <span class="cm">// only re-sort when users array changes</span>
+);
+
+<span class="cm">// useCallback — stable function reference</span>
+<span class="ck">const</span> handleClick = useCallback(
+  (id) => dispatch({ type: <span class="cs">'SELECT'</span>, id }),
+  [dispatch] <span class="cm">// same function reference unless dispatch changes</span>
+);
+
+<span class="cm">// React.memo — skip re-render if props unchanged</span>
+<span class="ck">const</span> UserCard = React.<span class="cf">memo</span>(({ user, onClick }) => (
+  &lt;div onClick={() => onClick(user.id)}&gt;{user.name}&lt;/div&gt;
+));
+<span class="cm">// Without useCallback, onClick is a new function every render → UserCard always re-renders</span>
+<span class="cm">// With useCallback → UserCard skips re-render when parent re-renders for other reasons</span></div>
+        </div>
+
+        <div class="callout red">
+          <span class="callout-icon">⚠️</span>
+          <div><strong>Don't over-optimise!</strong> useMemo and useCallback have a cost — they run comparison logic every render. Only use them when: (1) the computation is measurably slow, or (2) you need a stable reference for React.memo children or useEffect deps. Premature optimisation is the root of all evil.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RENDERING ────────────────────────────────────────── -->
+    <div class="section-card cv-red" id="rendering">
+      <div class="card-header">
+        <div class="card-icon">🖥️</div>
+        <div class="card-header-text">
+          <div class="card-title">Rendering &amp; Re-renders</div>
+          <div class="card-subtitle">Virtual DOM · Reconciliation · Commit phase</div>
+        </div>
+        <button class="topic-check-btn" data-topic="rendering">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="block">
+          <div class="block-title red">How React renders</div>
+          <ul class="list">
+            <li><strong>Trigger:</strong> useState/useReducer setter called, parent re-renders, context value changes, forceUpdate</li>
+            <li><strong>Render phase:</strong> React calls your component function — pure, no side effects. Creates new virtual DOM tree.</li>
+            <li><strong>Reconciliation (Diffing):</strong> React compares old vDOM with new vDOM using the "diffing algorithm". Keys help identify moved list items.</li>
+            <li><strong>Commit phase:</strong> React applies minimal DOM mutations. Runs useLayoutEffect synchronously, useEffect asynchronously.</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <div class="block-title red">What triggers re-renders?</div>
+          <ul class="list">
+            <li>State changes (<code>setState</code>)</li>
+            <li>Props change (shallow comparison)</li>
+            <li>Parent component re-renders (even if props didn't change — unless wrapped in React.memo)</li>
+            <li>Context value changes</li>
+            <li>Hooks dependencies change</li>
+          </ul>
+        </div>
+
+        <div class="callout blue">
+          <span class="callout-icon">💡</span>
+          <div><strong>Key interview insight:</strong> React does not re-render on every keystroke (it does, but efficiently). The Virtual DOM is a tree of plain JS objects — comparing two JS objects is fast. DOM manipulation is the slow part, and React minimises it via reconciliation.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTEXT API ──────────────────────────────────────── -->
+    <div class="section-card cv-teal" id="context">
+      <div class="card-header">
+        <div class="card-icon">🌐</div>
+        <div class="card-header-text">
+          <div class="card-title">Context API</div>
+          <div class="card-subtitle">Global state · Avoid prop drilling</div>
+        </div>
+        <button class="topic-check-btn" data-topic="context">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc">Context provides a way to pass data through the component tree without prop drilling. Think of it as "global variables" scoped to a component subtree.</p>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">React — Context API</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="cm">// 1. Create context with default value</span>
+<span class="ck">const</span> ThemeContext = React.<span class="cf">createContext</span>(<span class="cs">'light'</span>);
+
+<span class="cm">// 2. Provide value to subtree</span>
+<span class="ck">function</span> <span class="cf">App</span>() {
+  <span class="ck">const</span> [theme, setTheme] = useState(<span class="cs">'dark'</span>);
+  <span class="ck">return</span> (
+    &lt;ThemeContext.Provider value={{ theme, setTheme }}&gt;
+      &lt;Layout /&gt;
+    &lt;/ThemeContext.Provider&gt;
+  );
+}
+
+<span class="cm">// 3. Consume anywhere in the tree</span>
+<span class="ck">function</span> <span class="cf">Button</span>() {
+  <span class="ck">const</span> { theme, setTheme } = useContext(ThemeContext);
+  <span class="ck">return</span> &lt;button onClick={() => setTheme(<span class="cs">'light'</span>)}&gt;{theme}&lt;/button&gt;;
+}
+
+<span class="cm">// Custom hook pattern — cleaner API</span>
+<span class="ck">function</span> <span class="cf">useTheme</span>() {
+  <span class="ck">const</span> ctx = useContext(ThemeContext);
+  <span class="ck">if</span> (!ctx) <span class="ck">throw new</span> <span class="cf">Error</span>(<span class="cs">'useTheme must be inside ThemeProvider'</span>);
+  <span class="ck">return</span> ctx;
+}</div>
+        </div>
+
+        <div class="callout orange">
+          <span class="callout-icon">⚠️</span>
+          <div><strong>Context causes ALL consumers to re-render when value changes.</strong> If context value is an object, use useMemo to stabilise it. Split context if different parts of your app need different subsets of data. For complex state, prefer Zustand or Redux over a giant context.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REDUX / ZUSTAND ──────────────────────────────────── -->
+    <div class="section-card cv-purple" id="redux">
+      <div class="card-header">
+        <div class="card-icon">🗃️</div>
+        <div class="card-header-text">
+          <div class="card-title">Redux Toolkit &amp; Zustand</div>
+          <div class="card-subtitle">Global state management at scale</div>
+        </div>
+        <button class="topic-check-btn" data-topic="redux">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="block">
+          <div class="block-title purple">Redux Core Concepts</div>
+          <ul class="list">
+            <li><strong>Store:</strong> Single source of truth — holds entire app state</li>
+            <li><strong>Action:</strong> Plain object describing what happened: <code>{ type: 'counter/increment', payload: 1 }</code></li>
+            <li><strong>Reducer:</strong> Pure function: <code>(state, action) → newState</code>. Never mutates state.</li>
+            <li><strong>Dispatch:</strong> Send actions to the store: <code>dispatch(increment())</code></li>
+            <li><strong>Selector:</strong> Function to extract derived data from state</li>
+          </ul>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Redux Toolkit — Modern Redux</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">import</span> { createSlice, configureStore } <span class="ck">from</span> <span class="cs">'@reduxjs/toolkit'</span>;
+
+<span class="ck">const</span> cartSlice = <span class="cf">createSlice</span>({
+  name: <span class="cs">'cart'</span>,
+  initialState: { items: [], total: <span class="cn">0</span> },
+  reducers: {
+    <span class="cm">// Immer lets you "mutate" — it creates new state under the hood</span>
+    addItem: (state, action) => {
+      state.items.<span class="cf">push</span>(action.payload);
+      state.total += action.payload.price;
+    },
+    removeItem: (state, action) => {
+      state.items = state.items.<span class="cf">filter</span>(i => i.id !== action.payload);
+    }
+  }
+});
+
+<span class="ck">export const</span> { addItem, removeItem } = cartSlice.actions;
+
+<span class="cm">// Component</span>
+<span class="ck">const</span> cart = <span class="cf">useSelector</span>(state => state.cart);
+<span class="ck">const</span> dispatch = <span class="cf">useDispatch</span>();
+dispatch(<span class="cf">addItem</span>({ id: <span class="cn">1</span>, name: <span class="cs">'Laptop'</span>, price: <span class="cn">999</span> }));</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REACT ROUTER ─────────────────────────────────────── -->
+    <div class="section-card cv-green" id="router">
+      <div class="card-header">
+        <div class="card-icon">🗺️</div>
+        <div class="card-header-text">
+          <div class="card-title">React Router v6</div>
+          <div class="card-subtitle">Client-side routing</div>
+        </div>
+        <button class="topic-check-btn" data-topic="router">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">React Router v6</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">import</span> { BrowserRouter, Routes, Route, Link, useNavigate, useParams } <span class="ck">from</span> <span class="cs">'react-router-dom'</span>;
+
+<span class="ck">function</span> <span class="cf">App</span>() {
+  <span class="ck">return</span> (
+    &lt;BrowserRouter&gt;
+      &lt;nav&gt;
+        &lt;Link to=<span class="cs">"/"</span>&gt;Home&lt;/Link&gt;
+        &lt;Link to=<span class="cs">"/users"</span>&gt;Users&lt;/Link&gt;
+      &lt;/nav&gt;
+      &lt;Routes&gt;
+        &lt;Route path=<span class="cs">"/"</span>         element={&lt;Home /&gt;} /&gt;
+        &lt;Route path=<span class="cs">"/users"</span>    element={&lt;Users /&gt;} /&gt;
+        &lt;Route path=<span class="cs">"/users/:id"</span> element={&lt;UserDetail /&gt;} /&gt;
+        &lt;Route path=<span class="cs">"*"</span>          element={&lt;NotFound /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+
+<span class="cm">// Inside UserDetail component</span>
+<span class="ck">function</span> <span class="cf">UserDetail</span>() {
+  <span class="ck">const</span> { id } = <span class="cf">useParams</span>();       <span class="cm">// get URL param</span>
+  <span class="ck">const</span> navigate = <span class="cf">useNavigate</span>();  <span class="cm">// programmatic navigation</span>
+
+  <span class="ck">return</span> (
+    &lt;div&gt;
+      &lt;h1&gt;User {id}&lt;/h1&gt;
+      &lt;button onClick={() => <span class="cf">navigate</span>(-<span class="cn">1</span>)}&gt;Go Back&lt;/button&gt;
+      &lt;button onClick={() => <span class="cf">navigate</span>(<span class="cs">'/users'</span>)}&gt;All Users&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+<span class="cm">// Protected route pattern</span>
+<span class="ck">function</span> <span class="cf">ProtectedRoute</span>({ children }) {
+  <span class="ck">const</span> { user } = <span class="cf">useAuth</span>();
+  <span class="ck">return</span> user ? children : &lt;Navigate to=<span class="cs">"/login"</span> replace /&gt;;
+}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERVIEW Q&A ────────────────────────────────────── -->
+    <div class="section-card cv-red" id="interview">
+      <div class="card-header">
+        <div class="card-icon">🎯</div>
+        <div class="card-header-text">
+          <div class="card-title">React Interview Q&amp;A</div>
+          <div class="card-subtitle">Top 15 questions with crisp answers</div>
+        </div>
+        <button class="topic-check-btn" data-topic="interview">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <ul class="list">
+          <li><strong>"What is the Virtual DOM?"</strong> — A lightweight JS representation of the real DOM. React compares old and new vDOM (reconciliation) and makes minimal real DOM updates.</li>
+          <li><strong>"Why do we need keys in lists?"</strong> — Keys help React identify which items changed/moved. Without keys, React may re-render/unmount items unnecessarily. Never use index as key for reorderable lists.</li>
+          <li><strong>"Controlled vs Uncontrolled components?"</strong> — Controlled: React state drives the input value. Uncontrolled: DOM manages it, accessed via ref. Controlled is preferred for validation and control.</li>
+          <li><strong>"What is React strict mode?"</strong> — Double-invokes renders and effects in dev to detect side effects. Warns about deprecated APIs. No impact on production.</li>
+          <li><strong>"useLayoutEffect vs useEffect?"</strong> — useLayoutEffect fires synchronously after DOM mutations but before paint — use for DOM measurements. useEffect fires asynchronously after paint — use for most side effects.</li>
+          <li><strong>"What is prop drilling?"</strong> — Passing props through many intermediate components that don't need them. Fix: Context API, state management library, or component composition.</li>
+          <li><strong>"React.memo vs useMemo vs useCallback?"</strong> — React.memo = memoises component (skips re-render if props same). useMemo = memoises a value. useCallback = memoises a function.</li>
+          <li><strong>"Explain reconciliation"</strong> — Algorithm React uses to diff old and new vDOM. Same element type → update, different type → unmount/remount. Keys help with list diffing.</li>
+        </ul>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <div>Built by <strong>Krishna</strong> · DevPortal</div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="lld.html">LLD</a>
+    <a href="nodejs.html">Node.js</a>
+  </div>
+  <div class="footer-credit">⚡ ReactJS Section</div>
+</footer>
+
+<script src="assets/js/portal.js"></script>
+</body>
+</html>

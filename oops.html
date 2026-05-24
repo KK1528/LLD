@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OOPs Mastery | DevPortal</title>
+<meta name="description" content="Complete OOPs notes — classes, encapsulation, abstraction, inheritance, polymorphism, JVM internals, and interview questions.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/portal.css">
+</head>
+<body data-section="oops">
+
+<nav class="navbar">
+  <a class="nav-logo" href="index.html">
+    <div class="logo-icon">⚡</div>
+    <span class="logo-name">DevPortal</span>
+    <span class="logo-tag">Krishna</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="lld.html">LLD</a>
+    <a href="hld.html">HLD</a>
+    <a href="patterns.html">Patterns</a>
+    <a href="oops.html" class="active">OOPs</a>
+    <a href="react.html">React</a>
+    <a href="nodejs.html">Node.js</a>
+  </div>
+  <div class="nav-actions">
+    <button class="search-btn">🔍 Search <span class="search-shortcut">⌘K</span></button>
+    <a href="assets/resume.pdf" class="btn-resume" download>Resume ↓</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search OOPs topics…" autocomplete="off">
+      <button class="search-close" id="searchClose">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="page-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-progress">
+      <div class="progress-label"><span>Progress</span><span class="progress-pct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">OOP Pillars</div>
+      <a href="#classes" class="sidebar-item"><span class="sidebar-check" data-topic="classes"></span>Classes &amp; Objects</a>
+      <a href="#encapsulation" class="sidebar-item"><span class="sidebar-check" data-topic="encapsulation"></span>Encapsulation</a>
+      <a href="#abstraction" class="sidebar-item"><span class="sidebar-check" data-topic="abstraction"></span>Abstraction</a>
+      <a href="#inheritance" class="sidebar-item"><span class="sidebar-check" data-topic="inheritance"></span>Inheritance</a>
+      <a href="#polymorphism" class="sidebar-item"><span class="sidebar-check" data-topic="polymorphism"></span>Polymorphism</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Java Deep Dive</div>
+      <a href="#access-modifiers" class="sidebar-item"><span class="sidebar-check" data-topic="access-modifiers"></span>Access Modifiers</a>
+      <a href="#static-final" class="sidebar-item"><span class="sidebar-check" data-topic="static-final"></span>static &amp; final</a>
+      <a href="#jvm" class="sidebar-item"><span class="sidebar-check" data-topic="jvm"></span>JVM &amp; Memory</a>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span class="sep">/</span><span>OOPs Mastery</span>
+    </div>
+
+    <div class="page-hero">
+      <div class="hero-label">Object-Oriented Programming</div>
+      <h1>OOPs — Complete Mastery</h1>
+      <p>The four pillars of OOP, Java-specific features, access modifiers, static vs final, and JVM memory model — with interview questions throughout.</p>
+      <div class="tag-row">
+        <span class="tag">Encapsulation</span><span class="tag purple">Abstraction</span>
+        <span class="tag teal">Inheritance</span><span class="tag orange">Polymorphism</span>
+        <span class="tag red">JVM</span>
+      </div>
+    </div>
+
+    <!-- CLASSES & OBJECTS ─────────────────────────────────── -->
+    <div class="section-card cv-blue" id="classes">
+      <div class="card-header">
+        <div class="card-icon">📦</div>
+        <div class="card-header-text">
+          <div class="card-title">Classes &amp; Objects</div>
+          <div class="card-subtitle">Blueprint and instances</div>
+        </div>
+        <button class="topic-check-btn" data-topic="classes">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="block">
+          <div class="block-title blue">Core Concepts</div>
+          <ul class="list">
+            <li><strong>Class:</strong> A blueprint/template that defines state (fields) and behaviour (methods). Like an architectural plan for a house.</li>
+            <li><strong>Object:</strong> A specific instance of a class in memory. The actual house built from the plan.</li>
+            <li><strong>State:</strong> The data an object holds at a point in time (field values).</li>
+            <li><strong>Behaviour:</strong> What an object can do — its methods.</li>
+            <li><strong>Identity:</strong> What distinguishes one object from another — typically memory address or a unique ID.</li>
+          </ul>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java — Class &amp; Object</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">class</span> <span class="cc">BankAccount</span> {
+  <span class="cm">// State (fields)</span>
+  <span class="ck">private</span> <span class="cc">String</span> owner;
+  <span class="ck">private double</span> balance;
+
+  <span class="cm">// Constructor</span>
+  <span class="cf">BankAccount</span>(<span class="cc">String</span> owner, <span class="ck">double</span> initialBalance) {
+    this.owner   = owner;
+    this.balance = initialBalance;
+  }
+
+  <span class="cm">// Behaviour (methods)</span>
+  <span class="ck">void</span> <span class="cf">deposit</span>(<span class="ck">double</span> amount) { balance += amount; }
+  <span class="ck">void</span> <span class="cf">withdraw</span>(<span class="ck">double</span> amount) {
+    <span class="ck">if</span> (amount > balance) <span class="ck">throw new</span> <span class="cc">IllegalStateException</span>(<span class="cs">"Insufficient funds"</span>);
+    balance -= amount;
+  }
+  <span class="ck">double</span> <span class="cf">getBalance</span>() { <span class="ck">return</span> balance; }
+}
+
+<span class="cm">// Two separate objects — each has their own state</span>
+<span class="cc">BankAccount</span> acc1 = <span class="ck">new</span> <span class="cc">BankAccount</span>(<span class="cs">"Alice"</span>, <span class="cn">1000</span>);
+<span class="cc">BankAccount</span> acc2 = <span class="ck">new</span> <span class="cc">BankAccount</span>(<span class="cs">"Bob"</span>,   <span class="cn">500</span>);
+acc1.<span class="cf">deposit</span>(<span class="cn">200</span>); <span class="cm">// acc2.balance unaffected</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENCAPSULATION ─────────────────────────────────────── -->
+    <div class="section-card cv-teal" id="encapsulation">
+      <div class="card-header">
+        <div class="card-icon">🔒</div>
+        <div class="card-header-text">
+          <div class="card-title">Encapsulation</div>
+          <div class="card-subtitle">Bundle data + methods · Hide internal state</div>
+        </div>
+        <button class="topic-check-btn" data-topic="encapsulation">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Definition:</strong> Bundling data (fields) and the methods that operate on that data within a single unit (class), and restricting direct access to some of the object's components. It's a mechanism for data hiding.</p>
+
+        <div class="block">
+          <div class="block-title teal">Why Encapsulation?</div>
+          <ul class="list">
+            <li><strong>Data integrity:</strong> Control how data is modified. A bank account should never have negative balance — encapsulation enforces this via setters with validation.</li>
+            <li><strong>Flexibility:</strong> Internal implementation can change without affecting external code. If you store balance as paise instead of rupees internally, callers don't care.</li>
+            <li><strong>Security:</strong> Sensitive data (passwords, card numbers) hidden from direct access.</li>
+          </ul>
+        </div>
+
+        <div class="callout teal">
+          <span class="callout-icon">💡</span>
+          <div><strong>Encapsulation ≠ just adding getters/setters.</strong> Blindly adding getters and setters for every field is a common mistake — it defeats the purpose. Only expose what's needed. A field that shouldn't be modified from outside shouldn't have a setter.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABSTRACTION ───────────────────────────────────────── -->
+    <div class="section-card cv-purple" id="abstraction">
+      <div class="card-header">
+        <div class="card-icon">🎭</div>
+        <div class="card-header-text">
+          <div class="card-title">Abstraction</div>
+          <div class="card-subtitle">Hide complexity · Show only what's necessary</div>
+        </div>
+        <button class="topic-check-btn" data-topic="abstraction">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Definition:</strong> Showing only the necessary features of an object and hiding the complex implementation details. Focus on WHAT an object does, not HOW it does it.</p>
+
+        <div class="comparison">
+          <div class="comp-box" style="background:rgba(224,90,240,0.06);border:1px solid rgba(224,90,240,0.2);">
+            <div class="comp-label" style="color:var(--purple)">abstract class</div>
+            <ul class="list">
+              <li>Can have both abstract and concrete methods</li>
+              <li>Can have constructors, fields, instance methods</li>
+              <li>A class can extend only ONE abstract class (single inheritance)</li>
+              <li>Use when classes share state and default behaviour</li>
+            </ul>
+          </div>
+          <div class="comp-box" style="background:rgba(56,240,192,0.06);border:1px solid rgba(56,240,192,0.2);">
+            <div class="comp-label" style="color:var(--teal)">interface</div>
+            <ul class="list">
+              <li>All methods abstract by default (before Java 8)</li>
+              <li>Java 8+: can have default and static methods</li>
+              <li>A class can implement MULTIPLE interfaces</li>
+              <li>Use for defining contracts/capabilities</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java — Abstraction</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="cm">// Driver doesn't need to know engine internals — just drive()</span>
+<span class="ck">abstract class</span> <span class="cc">Vehicle</span> {
+  <span class="ck">abstract void</span> <span class="cf">startEngine</span>();
+  <span class="ck">abstract void</span> <span class="cf">brake</span>();
+
+  <span class="cm">// Concrete method — shared logic</span>
+  <span class="ck">void</span> <span class="cf">drive</span>() {
+    <span class="cf">startEngine</span>();
+    System.out.<span class="cf">println</span>(<span class="cs">"Driving…"</span>);
+  }
+}
+
+<span class="ck">class</span> <span class="cc">Car</span> <span class="ck">extends</span> <span class="cc">Vehicle</span> {
+  <span class="ck">void</span> <span class="cf">startEngine</span>() { System.out.<span class="cf">println</span>(<span class="cs">"Car engine started"</span>); }
+  <span class="ck">void</span> <span class="cf">brake</span>()       { System.out.<span class="cf">println</span>(<span class="cs">"Car brakes applied"</span>); }
+}
+
+<span class="cm">// User just calls drive() — no idea about the internal engine implementation</span>
+<span class="cc">Vehicle</span> v = <span class="ck">new</span> <span class="cc">Car</span>();
+v.<span class="cf">drive</span>();  <span class="cm">// works without knowing how engine starts</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INHERITANCE ───────────────────────────────────────── -->
+    <div class="section-card cv-teal" id="inheritance">
+      <div class="card-header">
+        <div class="card-icon">🧬</div>
+        <div class="card-header-text">
+          <div class="card-title">Inheritance</div>
+          <div class="card-subtitle">IS-A relationship · Reuse parent class behaviour</div>
+        </div>
+        <button class="topic-check-btn" data-topic="inheritance">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Definition:</strong> Mechanism where a child class acquires the properties and behaviours of a parent class. Promotes code reuse and establishes a class hierarchy.</p>
+
+        <div class="block">
+          <div class="block-title teal">Types of Inheritance</div>
+          <ul class="list">
+            <li><strong>Single:</strong> <code>Dog extends Animal</code> — one parent</li>
+            <li><strong>Multilevel:</strong> <code>GoldenRetriever extends Dog extends Animal</code></li>
+            <li><strong>Hierarchical:</strong> Multiple classes extend one parent: <code>Cat, Dog extends Animal</code></li>
+            <li><strong>Multiple (via interfaces):</strong> <code>class C implements A, B</code> — Java allows this through interfaces</li>
+            <li><strong>NOT supported in Java:</strong> Multiple inheritance of classes (diamond problem)</li>
+          </ul>
+        </div>
+
+        <div class="callout orange">
+          <span class="callout-icon">⚠️</span>
+          <div><strong>Diamond Problem:</strong> If D extends both B and C, and both B and C override a method from A, which version does D inherit? Java prevents this by not allowing multiple class inheritance. Interfaces with default methods can still cause this — resolved by explicitly overriding in D.</div>
+        </div>
+
+        <div class="interview-card">
+          <div class="interview-badge">🎯 Interview</div>
+          <h3>Inheritance vs Composition</h3>
+          <ul class="list">
+            <li>Inheritance: IS-A. Car IS-A Vehicle. Use when relationship is stable and true.</li>
+            <li>Composition: HAS-A. Car HAS-A Engine. More flexible — can change Engine at runtime.</li>
+            <li><strong>Rule:</strong> Favour composition over inheritance (GoF principle). Inheritance couples you to the parent class — changes to parent ripple down.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- POLYMORPHISM ──────────────────────────────────────── -->
+    <div class="section-card cv-orange" id="polymorphism">
+      <div class="card-header">
+        <div class="card-icon">🔀</div>
+        <div class="card-header-text">
+          <div class="card-title">Polymorphism</div>
+          <div class="card-subtitle">Many forms · One interface, multiple implementations</div>
+        </div>
+        <button class="topic-check-btn" data-topic="polymorphism">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc"><strong>Definition:</strong> The ability of an object to take on many forms. A reference variable of a parent type can refer to a child object, and the correct overridden method is called at runtime.</p>
+
+        <div class="comparison">
+          <div class="comp-box" style="background:rgba(240,166,56,0.06);border:1px solid rgba(240,166,56,0.2);">
+            <div class="comp-label" style="color:var(--orange)">Compile-time (Static)</div>
+            <ul class="list">
+              <li><strong>Method Overloading</strong></li>
+              <li>Same method name, different parameters</li>
+              <li>Resolved at compile time</li>
+              <li><code>add(int a, int b)</code></li>
+              <li><code>add(double a, double b)</code></li>
+              <li><code>add(int a, int b, int c)</code></li>
+            </ul>
+          </div>
+          <div class="comp-box" style="background:rgba(79,142,247,0.06);border:1px solid rgba(79,142,247,0.2);">
+            <div class="comp-label" style="color:var(--blue)">Runtime (Dynamic)</div>
+            <ul class="list">
+              <li><strong>Method Overriding</strong></li>
+              <li>Child class redefines parent method</li>
+              <li>Resolved at runtime (dynamic dispatch)</li>
+              <li><code>Animal a = new Dog()</code></li>
+              <li><code>a.sound()</code> → calls Dog's sound()</li>
+              <li>Based on actual object type, not reference type</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java — Runtime Polymorphism</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">class</span> <span class="cc">Animal</span> {
+  <span class="ck">void</span> <span class="cf">sound</span>() { System.out.<span class="cf">println</span>(<span class="cs">"Some sound"</span>); }
+}
+<span class="ck">class</span> <span class="cc">Dog</span> <span class="ck">extends</span> <span class="cc">Animal</span> {
+  <span class="ca">@Override</span>
+  <span class="ck">void</span> <span class="cf">sound</span>() { System.out.<span class="cf">println</span>(<span class="cs">"Woof!"</span>); }
+}
+<span class="ck">class</span> <span class="cc">Cat</span> <span class="ck">extends</span> <span class="cc">Animal</span> {
+  <span class="ca">@Override</span>
+  <span class="ck">void</span> <span class="cf">sound</span>() { System.out.<span class="cf">println</span>(<span class="cs">"Meow!"</span>); }
+}
+
+<span class="cm">// Polymorphism — same reference type, different behaviour</span>
+<span class="cc">List</span><<span class="cc">Animal</span>> animals = <span class="cc">List</span>.<span class="cf">of</span>(<span class="ck">new</span> <span class="cc">Dog</span>(), <span class="ck">new</span> <span class="cc">Cat</span>(), <span class="ck">new</span> <span class="cc">Dog</span>());
+animals.<span class="cf">forEach</span>(<span class="cc">Animal</span>::sound); <span class="cm">// Woof! Meow! Woof!</span>
+
+<span class="cm">// Animal reference, Dog object — Dog's method is called</span>
+<span class="cc">Animal</span> a = <span class="ck">new</span> <span class="cc">Dog</span>();
+a.<span class="cf">sound</span>(); <span class="cm">// "Woof!" — not "Some sound"</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCESS MODIFIERS ──────────────────────────────────── -->
+    <div class="section-card cv-red" id="access-modifiers">
+      <div class="card-header">
+        <div class="card-icon">🔑</div>
+        <div class="card-header-text">
+          <div class="card-title">Access Modifiers</div>
+          <div class="card-subtitle">Control visibility of classes, fields, methods</div>
+        </div>
+        <button class="topic-check-btn" data-topic="access-modifiers">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;">
+            <thead>
+              <tr style="background:var(--surface2);">
+                <th style="padding:10px 16px;text-align:left;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:1px;border-bottom:1px solid var(--border)">Modifier</th>
+                <th style="padding:10px 16px;text-align:center;color:var(--muted);font-family:var(--mono);font-size:11px;border-bottom:1px solid var(--border)">Same Class</th>
+                <th style="padding:10px 16px;text-align:center;color:var(--muted);font-family:var(--mono);font-size:11px;border-bottom:1px solid var(--border)">Same Package</th>
+                <th style="padding:10px 16px;text-align:center;color:var(--muted);font-family:var(--mono);font-size:11px;border-bottom:1px solid var(--border)">Subclass</th>
+                <th style="padding:10px 16px;text-align:center;color:var(--muted);font-family:var(--mono);font-size:11px;border-bottom:1px solid var(--border)">Everywhere</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border)">
+                <td style="padding:10px 16px;font-family:var(--mono);color:var(--blue)">public</td>
+                <td style="text-align:center;color:var(--teal)">✓</td>
+                <td style="text-align:center;color:var(--teal)">✓</td>
+                <td style="text-align:center;color:var(--teal)">✓</td>
+                <td style="text-align:center;color:var(--teal)">✓</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border)">
+                <td style="padding:10px 16px;font-family:var(--mono);color:var(--purple)">protected</td>
+                <td style="text-align:center;color:var(--teal)">✓</td>
+                <td style="text-align:center;color:var(--teal)">✓</td>
+                <td style="text-align:center;color:var(--teal)">✓</td>
+                <td style="text-align:center;color:var(--red)">✗</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border)">
+                <td style="padding:10px 16px;font-family:var(--mono);color:var(--orange)">(default)</td>
+                <td style="text-align:center;color:var(--teal)">✓</td>
+                <td style="text-align:center;color:var(--teal)">✓</td>
+                <td style="text-align:center;color:var(--red)">✗</td>
+                <td style="text-align:center;color:var(--red)">✗</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 16px;font-family:var(--mono);color:var(--red)">private</td>
+                <td style="text-align:center;color:var(--teal)">✓</td>
+                <td style="text-align:center;color:var(--red)">✗</td>
+                <td style="text-align:center;color:var(--red)">✗</td>
+                <td style="text-align:center;color:var(--red)">✗</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout blue">
+          <span class="callout-icon">💡</span>
+          <div><strong>Best practice:</strong> Always start with the most restrictive (private) and open up as needed. This follows the Principle of Least Privilege. Most fields should be <code>private</code> — expose them only through controlled methods.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATIC & FINAL ────────────────────────────────────── -->
+    <div class="section-card cv-green" id="static-final">
+      <div class="card-header">
+        <div class="card-icon">⚙️</div>
+        <div class="card-header-text">
+          <div class="card-title">static &amp; final</div>
+          <div class="card-subtitle">Class-level vs instance-level · Immutability</div>
+        </div>
+        <button class="topic-check-btn" data-topic="static-final">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="comparison">
+          <div class="comp-box" style="background:rgba(77,190,129,0.06);border:1px solid rgba(77,190,129,0.2);">
+            <div class="comp-label" style="color:var(--green)">static</div>
+            <ul class="list">
+              <li>Belongs to the CLASS, not instances</li>
+              <li>Shared across all objects of the class</li>
+              <li><code>static field</code> — one copy for all instances (counter)</li>
+              <li><code>static method</code> — can call without creating object</li>
+              <li><code>static block</code> — runs once when class loads</li>
+              <li>Cannot access instance (non-static) members</li>
+            </ul>
+          </div>
+          <div class="comp-box" style="background:rgba(240,210,56,0.06);border:1px solid rgba(240,210,56,0.2);">
+            <div class="comp-label" style="color:var(--yellow)">final</div>
+            <ul class="list">
+              <li><code>final variable</code> — can be assigned only once (constant)</li>
+              <li><code>final method</code> — cannot be overridden in subclass</li>
+              <li><code>final class</code> — cannot be subclassed (String, Integer)</li>
+              <li>Makes code more predictable and thread-safe</li>
+              <li>Combine with static: <code>static final</code> = constant</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Java</span><div class="code-dots"><span></span><span></span><span></span></div></div>
+          <div class="code-block"><span class="ck">class</span> <span class="cc">MathUtils</span> {
+  <span class="cm">// static final = constant (naming convention: UPPER_SNAKE_CASE)</span>
+  <span class="ck">public static final double</span> PI = <span class="cn">3.14159</span>;
+
+  <span class="cm">// static counter shared across all instances</span>
+  <span class="ck">private static int</span> instanceCount = <span class="cn">0</span>;
+
+  <span class="cf">MathUtils</span>() { instanceCount++; }
+
+  <span class="cm">// static method — no need to instantiate MathUtils</span>
+  <span class="ck">public static double</span> <span class="cf">square</span>(<span class="ck">double</span> n) { <span class="ck">return</span> n * n; }
+
+  <span class="ck">public static int</span> <span class="cf">getInstanceCount</span>() { <span class="ck">return</span> instanceCount; }
+}
+
+<span class="cm">// Call static method without creating object</span>
+<span class="ck">double</span> result = <span class="cc">MathUtils</span>.<span class="cf">square</span>(<span class="cn">5</span>); <span class="cm">// 25.0</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JVM & MEMORY ──────────────────────────────────────── -->
+    <div class="section-card cv-orange" id="jvm">
+      <div class="card-header">
+        <div class="card-icon">☕</div>
+        <div class="card-header-text">
+          <div class="card-title">JVM &amp; Memory Management</div>
+          <div class="card-subtitle">Stack · Heap · Garbage Collection</div>
+        </div>
+        <button class="topic-check-btn" data-topic="jvm">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="block">
+          <div class="block-title orange">JVM Memory Areas</div>
+          <ul class="list">
+            <li><strong>Heap:</strong> Objects and their instance variables live here. Shared across all threads. Managed by GC. Where <code>new</code> allocates memory.</li>
+            <li><strong>Stack:</strong> Each thread has its own stack. Stores local variables, method calls (frames), and references to objects. LIFO. Automatically managed — frame popped when method returns.</li>
+            <li><strong>Method Area (MetaSpace in Java 8+):</strong> Stores class metadata, static variables, and method bytecode. Shared across threads.</li>
+            <li><strong>PC Register:</strong> Each thread has a program counter pointing to the current instruction.</li>
+            <li><strong>Native Method Stack:</strong> For JNI native method calls.</li>
+          </ul>
+        </div>
+
+        <div class="formula">
+          new Dog() → Heap (object data)
+          ─────────────────────────────────────────
+          Dog dog = ... → Stack (reference/pointer)
+          ─────────────────────────────────────────
+          dog.bark() → Stack frame pushed (local vars inside bark)
+                     → Frame popped when bark() returns
+        </div>
+
+        <div class="block">
+          <div class="block-title orange">Garbage Collection</div>
+          <ul class="list">
+            <li>GC automatically reclaims memory for objects with no live references</li>
+            <li><strong>Mark &amp; Sweep:</strong> Mark all reachable objects from GC roots, sweep unmarked ones</li>
+            <li><strong>Generational GC:</strong> Young Generation (Eden + Survivor) → Old Generation. Most objects die young.</li>
+            <li><strong>G1 GC (default Java 9+):</strong> Divides heap into equal-sized regions, collects garbage-first regions</li>
+            <li>You cannot force GC (<code>System.gc()</code> is a hint, not a command)</li>
+          </ul>
+        </div>
+
+        <div class="interview-card">
+          <div class="interview-badge">🎯 Interview</div>
+          <h3>Memory-related interview questions</h3>
+          <ul class="list">
+            <li><strong>"What causes StackOverflowError?"</strong> — Infinite recursion. Stack frames keep getting pushed until memory runs out.</li>
+            <li><strong>"What causes OutOfMemoryError?"</strong> — Heap exhausted. Too many objects, memory leak (objects referenced but no longer needed), insufficient heap size (-Xmx flag).</li>
+            <li><strong>"What is a memory leak in Java?"</strong> — Holding references to objects you no longer need. Common culprits: static collections that keep growing, unclosed resources, listeners not removed.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <div>Built by <strong>Krishna</strong> · DevPortal</div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="lld.html">LLD</a>
+    <a href="patterns.html">Patterns</a>
+    <a href="hld.html">HLD</a>
+  </div>
+  <div class="footer-credit">⚡ OOPs Section</div>
+</footer>
+
+<script src="assets/js/portal.js"></script>
+</body>
+</html>

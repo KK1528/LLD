@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HLD — High Level Design | DevPortal</title>
+<meta name="description" content="Complete HLD notes — scalability, load balancing, caching, microservices, CAP theorem, and case studies for WhatsApp, YouTube, Uber.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/portal.css">
+<style>
+.arch-diagram {
+  background: #08090f; border: 1px solid var(--border);
+  border-radius: var(--r); padding: 20px;
+  font-family: var(--mono); font-size: 12px; color: #7a9fd4;
+  line-height: 2; overflow-x: auto;
+}
+.arch-diagram .node { color: var(--teal); }
+.arch-diagram .arrow { color: var(--muted2); }
+.arch-diagram .label { color: var(--muted); }
+.case-study-header {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 16px 24px; background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+}
+.cs-stat { text-align: center; padding: 0 16px; border-right: 1px solid var(--border); }
+.cs-stat:last-child { border-right: none; }
+.cs-stat .num { font-size: 18px; font-weight: 800; font-family: var(--mono); }
+.cs-stat .lbl { font-size: 10px; color: var(--muted); font-family: var(--mono); text-transform: uppercase; }
+</style>
+</head>
+<body data-section="hld">
+
+<nav class="navbar">
+  <a class="nav-logo" href="index.html">
+    <div class="logo-icon">⚡</div>
+    <span class="logo-name">DevPortal</span>
+    <span class="logo-tag">Krishna</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="lld.html">LLD</a>
+    <a href="hld.html" class="active">HLD</a>
+    <a href="patterns.html">Patterns</a>
+    <a href="oops.html">OOPs</a>
+    <a href="react.html">React</a>
+    <a href="nodejs.html">Node.js</a>
+  </div>
+  <div class="nav-actions">
+    <button class="search-btn">🔍 Search <span class="search-shortcut">⌘K</span></button>
+    <a href="assets/resume.pdf" class="btn-resume" download>Resume ↓</a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search HLD topics…" autocomplete="off">
+      <button class="search-close" id="searchClose">Esc</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="page-wrap">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-progress">
+      <div class="progress-label"><span>Progress</span><span class="progress-pct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Core Concepts</div>
+      <a href="#scalability" class="sidebar-item"><span class="sidebar-check" data-topic="scalability"></span>Scalability</a>
+      <a href="#load-balancing" class="sidebar-item"><span class="sidebar-check" data-topic="load-balancing"></span>Load Balancing</a>
+      <a href="#caching" class="sidebar-item"><span class="sidebar-check" data-topic="caching"></span>Caching</a>
+      <a href="#queues" class="sidebar-item"><span class="sidebar-check" data-topic="queues"></span>Message Queues</a>
+      <a href="#microservices" class="sidebar-item"><span class="sidebar-check" data-topic="microservices"></span>Microservices</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Database</div>
+      <a href="#cap" class="sidebar-item"><span class="sidebar-check" data-topic="cap"></span>CAP Theorem</a>
+      <a href="#sharding" class="sidebar-item"><span class="sidebar-check" data-topic="sharding"></span>Sharding</a>
+      <a href="#consistent-hashing" class="sidebar-item"><span class="sidebar-check" data-topic="consistent-hashing"></span>Consistent Hashing</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Case Studies</div>
+      <a href="#url-shortener" class="sidebar-item"><span class="sidebar-check" data-topic="url-shortener"></span>URL Shortener</a>
+      <a href="#whatsapp" class="sidebar-item"><span class="sidebar-check" data-topic="whatsapp"></span>WhatsApp</a>
+      <a href="#youtube" class="sidebar-item"><span class="sidebar-check" data-topic="youtube"></span>YouTube / Netflix</a>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span class="sep">/</span><span>High Level Design</span>
+    </div>
+
+    <div class="page-hero">
+      <div class="hero-label">High Level Design</div>
+      <h1>HLD — System Design</h1>
+      <p>Scalability, load balancing, caching, databases, message queues, and complete case studies for WhatsApp, YouTube, Uber and more — with architecture diagrams.</p>
+      <div class="tag-row">
+        <span class="tag">Scalability</span><span class="tag teal">Caching</span>
+        <span class="tag purple">Microservices</span><span class="tag orange">CAP Theorem</span>
+        <span class="tag red">Case Studies</span>
+      </div>
+    </div>
+
+    <!-- SCALABILITY ─────────────────────────────────────────── -->
+    <div class="section-card cv-blue" id="scalability">
+      <div class="card-header">
+        <div class="card-icon">📈</div>
+        <div class="card-header-text">
+          <div class="card-title">Scalability</div>
+          <div class="card-subtitle">Horizontal vs Vertical Scaling</div>
+        </div>
+        <button class="topic-check-btn" data-topic="scalability">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc">Scalability is the ability of a system to handle increased load without compromising performance. There are two fundamental approaches.</p>
+
+        <div class="comparison">
+          <div class="comp-box" style="background:rgba(79,142,247,0.06);border:1px solid rgba(79,142,247,0.2);">
+            <div class="comp-label" style="color:var(--blue)">⬆️ Vertical Scaling (Scale Up)</div>
+            <ul class="list">
+              <li>Add more CPU, RAM, or disk to existing server</li>
+              <li>Simple — no code changes needed</li>
+              <li>Limited by hardware ceiling</li>
+              <li>Single point of failure</li>
+              <li>Expensive at high end</li>
+              <li><strong>Example:</strong> Upgrade from 16GB to 128GB RAM</li>
+            </ul>
+          </div>
+          <div class="comp-box" style="background:rgba(56,240,192,0.06);border:1px solid rgba(56,240,192,0.2);">
+            <div class="comp-label" style="color:var(--teal)">↔️ Horizontal Scaling (Scale Out)</div>
+            <ul class="list">
+              <li>Add more servers to distribute load</li>
+              <li>No hardware ceiling — add as many nodes as needed</li>
+              <li>Higher availability — no single point of failure</li>
+              <li>Requires load balancer</li>
+              <li>App must be stateless or use shared state</li>
+              <li><strong>Example:</strong> Add 10 more app servers</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout teal">
+          <span class="callout-icon">💡</span>
+          <div><strong>Industry Reality:</strong> Most large systems use both. Vertically scale your DB servers (expensive hardware) and horizontally scale your stateless application servers. The goal is to design systems that can scale horizontally without architectural changes.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOAD BALANCING ──────────────────────────────────────── -->
+    <div class="section-card cv-teal" id="load-balancing">
+      <div class="card-header">
+        <div class="card-icon">⚖️</div>
+        <div class="card-header-text">
+          <div class="card-title">Load Balancing</div>
+          <div class="card-subtitle">Distribute traffic across multiple servers</div>
+        </div>
+        <button class="topic-check-btn" data-topic="load-balancing">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc">A load balancer distributes incoming network traffic across multiple backend servers, ensuring no single server is overwhelmed. It also provides health checking and failover.</p>
+
+        <div class="arch-diagram">
+<span class="node">Client</span>  →  <span class="node">[ Load Balancer ]</span>  →  <span class="node">Server 1</span>
+                              →  <span class="node">Server 2</span>
+                              →  <span class="node">Server 3</span>
+        </div>
+
+        <div class="block">
+          <div class="block-title teal">Load Balancing Algorithms</div>
+          <ul class="list">
+            <li><strong>Round Robin:</strong> Requests go to servers in sequence 1→2→3→1→2→3. Simple, works when servers have equal capacity.</li>
+            <li><strong>Weighted Round Robin:</strong> More powerful servers get more requests. Server A has weight 3, Server B has weight 1 → A gets 75% of traffic.</li>
+            <li><strong>Least Connections:</strong> New request goes to the server with fewest active connections. Good when requests vary in duration.</li>
+            <li><strong>IP Hash:</strong> Client IP determines which server. Ensures same client always hits same server (session persistence).</li>
+            <li><strong>Random:</strong> Randomly assign servers. Statistically distributes evenly at scale.</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <div class="block-title teal">Layer 4 vs Layer 7</div>
+          <ul class="list">
+            <li><strong>Layer 4 (Transport):</strong> Routes based on IP/TCP without inspecting packet content. Faster but dumber. <em>e.g., AWS NLB</em></li>
+            <li><strong>Layer 7 (Application):</strong> Routes based on HTTP content — URL, headers, cookies. Smarter routing, content-aware. <em>e.g., AWS ALB, Nginx</em></li>
+          </ul>
+        </div>
+
+        <div class="interview-card">
+          <div class="interview-badge">🎯 Interview</div>
+          <h3>Common LB Interview Questions</h3>
+          <ul class="list">
+            <li>"What happens if the load balancer goes down?" → Use multiple LBs with active-passive failover (or active-active)</li>
+            <li>"How do you handle sessions?" → Sticky sessions (IP hash) or externalize session to Redis</li>
+            <li>"What is health checking?" → LB periodically pings servers; removes unhealthy ones from rotation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CACHING ─────────────────────────────────────────────── -->
+    <div class="section-card cv-orange" id="caching">
+      <div class="card-header">
+        <div class="card-icon">⚡</div>
+        <div class="card-header-text">
+          <div class="card-title">Caching</div>
+          <div class="card-subtitle">Redis · Memcached · CDN · Application Cache</div>
+        </div>
+        <button class="topic-check-btn" data-topic="caching">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc">Caching stores frequently accessed data in fast storage (memory) to reduce latency and database load. It's one of the most impactful performance optimizations in distributed systems.</p>
+
+        <div class="block">
+          <div class="block-title orange">Cache Invalidation Strategies</div>
+          <ul class="list">
+            <li><strong>Write-Through:</strong> Write to cache AND DB simultaneously. Consistent but slower writes. Data never stale.</li>
+            <li><strong>Write-Behind (Write-Back):</strong> Write to cache first, sync to DB asynchronously. Fast writes, risk of data loss on crash.</li>
+            <li><strong>Cache-Aside (Lazy Loading):</strong> App checks cache first → cache miss → load from DB → write to cache. Most common pattern. Cache only what's accessed.</li>
+            <li><strong>Write-Around:</strong> Write directly to DB, bypass cache. Cache populated only on read. Good for data written once, rarely read.</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <div class="block-title orange">Cache Eviction Policies</div>
+          <ul class="list">
+            <li><strong>LRU (Least Recently Used):</strong> Evict the item not accessed for the longest time. Most common. Good for temporal locality.</li>
+            <li><strong>LFU (Least Frequently Used):</strong> Evict the item accessed fewest times. Good for frequency-based access patterns.</li>
+            <li><strong>FIFO:</strong> Evict oldest item added. Simple but ignores access patterns.</li>
+            <li><strong>TTL (Time To Live):</strong> Items expire after a set duration regardless of access. Good for time-sensitive data.</li>
+          </ul>
+        </div>
+
+        <div class="callout red">
+          <span class="callout-icon">⚠️</span>
+          <div>
+            <strong>Cache Problems to Know:</strong>
+            <ul class="list" style="margin-top:8px;">
+              <li><strong>Cache Stampede:</strong> Cache key expires → many requests hit DB simultaneously. Fix: mutex locks or probabilistic early expiration.</li>
+              <li><strong>Cache Penetration:</strong> Requests for non-existent data bypass cache every time. Fix: cache null values or use Bloom filter.</li>
+              <li><strong>Cache Avalanche:</strong> Many keys expire at once → DB overload. Fix: randomise TTLs, use circuit breaker.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MESSAGE QUEUES ──────────────────────────────────────── -->
+    <div class="section-card cv-purple" id="queues">
+      <div class="card-header">
+        <div class="card-icon">📨</div>
+        <div class="card-header-text">
+          <div class="card-title">Message Queues &amp; Event Streaming</div>
+          <div class="card-subtitle">Kafka · RabbitMQ · Async Communication</div>
+        </div>
+        <button class="topic-check-btn" data-topic="queues">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc">Message queues enable asynchronous, decoupled communication between services. Producers write messages; consumers read them independently — neither needs to be online simultaneously.</p>
+
+        <div class="block">
+          <div class="block-title purple">Why Message Queues?</div>
+          <ul class="list">
+            <li><strong>Decoupling:</strong> Services don't need to know about each other. Order Service just puts a message in the queue; Email Service processes it whenever it's ready.</li>
+            <li><strong>Load Levelling:</strong> Smooth out traffic spikes. Queue absorbs bursts; consumers process at their own pace.</li>
+            <li><strong>Reliability:</strong> If consumer goes down, messages persist in queue until it recovers. No data loss.</li>
+            <li><strong>Fan-out:</strong> One event triggers multiple consumers (Order Placed → send email, update inventory, notify warehouse, update analytics).</li>
+          </ul>
+        </div>
+
+        <div class="comparison">
+          <div class="comp-box" style="background:rgba(224,90,240,0.06);border:1px solid rgba(224,90,240,0.2);">
+            <div class="comp-label" style="color:var(--purple)">📨 RabbitMQ</div>
+            <ul class="list">
+              <li>Traditional message broker</li>
+              <li>Message acknowledged → deleted from queue</li>
+              <li>Push-based delivery to consumers</li>
+              <li>Good for task queues, RPC patterns</li>
+              <li>Built-in routing, dead letter queues</li>
+            </ul>
+          </div>
+          <div class="comp-box" style="background:rgba(56,240,192,0.06);border:1px solid rgba(56,240,192,0.2);">
+            <div class="comp-label" style="color:var(--teal)">🌊 Apache Kafka</div>
+            <ul class="list">
+              <li>Distributed event streaming platform</li>
+              <li>Messages retained for configurable period (days/weeks)</li>
+              <li>Pull-based — consumers control their pace</li>
+              <li>Ordered within partitions, massively scalable</li>
+              <li>Great for event sourcing, analytics, logs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MICROSERVICES ───────────────────────────────────────── -->
+    <div class="section-card cv-red" id="microservices">
+      <div class="card-header">
+        <div class="card-icon">🔷</div>
+        <div class="card-header-text">
+          <div class="card-title">Microservices vs Monolith</div>
+          <div class="card-subtitle">Architecture tradeoffs</div>
+        </div>
+        <button class="topic-check-btn" data-topic="microservices">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <div class="comparison">
+          <div class="comp-box" style="background:rgba(240,90,90,0.06);border:1px solid rgba(240,90,90,0.2);">
+            <div class="comp-label" style="color:var(--red)">🧱 Monolith</div>
+            <ul class="list">
+              <li>All services in one codebase and deployment</li>
+              <li>Simple to develop initially</li>
+              <li>Easy to test and debug locally</li>
+              <li>As it grows: slow deploys, tight coupling, team conflicts</li>
+              <li>Scale entire app even if only one part is bottlenecked</li>
+              <li><strong>Good for:</strong> Startups, small teams, early stage</li>
+            </ul>
+          </div>
+          <div class="comp-box" style="background:rgba(77,190,129,0.06);border:1px solid rgba(77,190,129,0.2);">
+            <div class="comp-label" style="color:var(--green)">🔷 Microservices</div>
+            <ul class="list">
+              <li>Each business domain is a separate service</li>
+              <li>Independent deployments — deploy one service without touching others</li>
+              <li>Scale individual services that need it</li>
+              <li>Technology heterogeneity — each service can use different tech</li>
+              <li>Operational complexity: service discovery, distributed tracing, network latency</li>
+              <li><strong>Good for:</strong> Large teams, established product, scale needs</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout orange">
+          <span class="callout-icon">💡</span>
+          <div><strong>Interview Insight:</strong> Don't say microservices are always better. The real answer: "Start with a monolith, extract services when team/scale warrants it." Microservices solve people problems (team autonomy) as much as technical ones.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAP THEOREM ─────────────────────────────────────────── -->
+    <div class="section-card cv-orange" id="cap">
+      <div class="card-header">
+        <div class="card-icon">📐</div>
+        <div class="card-header-text">
+          <div class="card-title">CAP Theorem</div>
+          <div class="card-subtitle">You can only guarantee 2 of 3</div>
+        </div>
+        <button class="topic-check-btn" data-topic="cap">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc">In a distributed system, you can only guarantee 2 of the 3 properties simultaneously: <strong>Consistency</strong>, <strong>Availability</strong>, and <strong>Partition Tolerance</strong>.</p>
+
+        <div class="formula">
+          C (Consistency) · A (Availability) · P (Partition Tolerance)
+          ─────────────────────────────────────────────────────────────
+          Pick any 2. In practice: since network partitions always happen,
+          you're really choosing between CP and AP.
+        </div>
+
+        <div class="block">
+          <div class="block-title orange">What each property means</div>
+          <ul class="list">
+            <li><strong>Consistency:</strong> Every read receives the most recent write. All nodes see the same data at the same time.</li>
+            <li><strong>Availability:</strong> Every request gets a response (may not be latest data). System remains operational.</li>
+            <li><strong>Partition Tolerance:</strong> System continues to operate even when network partitions occur (nodes can't communicate). <em>In distributed systems, this must be guaranteed.</em></li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <div class="block-title orange">Real-World Examples</div>
+          <ul class="list">
+            <li><strong>CP (Consistent + Partition Tolerant):</strong> HBase, Zookeeper, MongoDB (default) — sacrifice availability when partition occurs. Banking systems prefer CP.</li>
+            <li><strong>AP (Available + Partition Tolerant):</strong> Cassandra, DynamoDB, CouchDB — always respond, may return stale data. Social media likes can be AP.</li>
+            <li><strong>CA (Consistent + Available):</strong> Only possible without network partitions — i.e., traditional single-node RDBMS. Not truly distributed.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHARDING ────────────────────────────────────────────── -->
+    <div class="section-card cv-teal" id="sharding">
+      <div class="card-header">
+        <div class="card-icon">🗄️</div>
+        <div class="card-header-text">
+          <div class="card-title">Database Sharding</div>
+          <div class="card-subtitle">Horizontal partitioning of data</div>
+        </div>
+        <button class="topic-check-btn" data-topic="sharding">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc">Sharding splits a large database into smaller, faster, more manageable pieces called "shards." Each shard is a separate database — together they hold the full dataset.</p>
+
+        <div class="block">
+          <div class="block-title teal">Sharding Strategies</div>
+          <ul class="list">
+            <li><strong>Hash-based:</strong> <code>shard = hash(userId) % numShards</code>. Even distribution, but resharding is expensive when adding nodes.</li>
+            <li><strong>Range-based:</strong> Users A-M → Shard 1, N-Z → Shard 2. Simple queries but can create hot spots (if most users start with 'A').</li>
+            <li><strong>Directory-based:</strong> A lookup service maps keys to shards. Flexible but the lookup service becomes a bottleneck/SPOF.</li>
+            <li><strong>Geographic:</strong> Users in US → US shard, EU → EU shard. Reduces latency and helps with data sovereignty.</li>
+          </ul>
+        </div>
+
+        <div class="callout red">
+          <span class="callout-icon">⚠️</span>
+          <div><strong>Sharding Challenges:</strong> Cross-shard joins are hard/slow. Transactions across shards require distributed transactions (2PC). Resharding live data is painful. Hot spots occur if shard key is poorly chosen. This is why sharding is a last resort — exhaust vertical scaling and read replicas first.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONSISTENT HASHING ──────────────────────────────────── -->
+    <div class="section-card cv-purple" id="consistent-hashing">
+      <div class="card-header">
+        <div class="card-icon">#️⃣</div>
+        <div class="card-header-text">
+          <div class="card-title">Consistent Hashing</div>
+          <div class="card-subtitle">Distribute load with minimal reshuffling</div>
+        </div>
+        <button class="topic-check-btn" data-topic="consistent-hashing">Mark Done</button>
+      </div>
+      <div class="card-body">
+        <p class="desc">Consistent hashing solves the resharding problem. When nodes are added or removed, only K/N keys need to be remapped (K = keys, N = nodes), instead of remapping everything.</p>
+
+        <div class="block">
+          <div class="block-title purple">How it works</div>
+          <ul class="list">
+            <li>Place both servers and keys on a virtual "ring" (0 to 2³²-1) using a hash function</li>
+            <li>A key is assigned to the first server clockwise from its position on the ring</li>
+            <li>Adding a server: only the keys between new server and its predecessor need to move</li>
+            <li>Removing a server: only that server's keys move to the next server clockwise</li>
+            <li><strong>Virtual nodes:</strong> Each physical server has multiple positions on the ring for more even distribution</li>
+          </ul>
+        </div>
+
+        <div class="callout blue">
+          <span class="callout-icon">💡</span>
+          <div><strong>Used by:</strong> Amazon DynamoDB, Apache Cassandra, Discord, Akamai CDN, Memcached clusters. It's the standard solution for distributed caches and distributed databases.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════ CASE STUDIES ════════ -->
+    <div style="margin: 40px 0 24px; display:flex; align-items:center; gap:12px;">
+      <div style="height:1px;flex:1;background:var(--border)"></div>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;">Case Studies</div>
+      <div style="height:1px;flex:1;background:var(--border)"></div>
+    </div>
+
+    <!-- URL SHORTENER ───────────────────────────────────────── -->
+    <div class="section-card cv-green" id="url-shortener">
+      <div class="card-header">
+        <div class="card-icon">🔗</div>
+        <div class="card-header-text">
+          <div class="card-title">Design a URL Shortener</div>
+          <div class="card-subtitle">bit.ly · TinyURL · Classic system design problem</div>
+        </div>
+        <button class="topic-check-btn" data-topic="url-shortener">Mark Done</button>
+      </div>
+      <div class="case-study-header">
+        <div class="cs-stat"><div class="num" style="color:var(--blue)">100M</div><div class="lbl">URLs/day</div></div>
+        <div class="cs-stat"><div class="num" style="color:var(--teal)">10:1</div><div class="lbl">Read:Write</div></div>
+        <div class="cs-stat"><div class="num" style="color:var(--orange)">~7</div><div class="lbl">chars/alias</div></div>
+        <div class="cs-stat"><div class="num" style="color:var(--purple)">5 yr</div><div class="lbl">Retention</div></div>
+      </div>
+      <div class="card-body">
+        <div class="block">
+          <div class="block-title green">Functional Requirements</div>
+          <ul class="list">
+            <li>Given a long URL, generate a unique short alias</li>
+            <li>Redirect short URL to original</li>
+            <li>Optional: custom aliases, expiration, analytics</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <div class="block-title green">Key Design Decisions</div>
+          <ul class="list">
+            <li><strong>Encoding:</strong> Base62 (a-z, A-Z, 0-9) — 7 chars = 62⁷ ≈ 3.5 trillion unique URLs</li>
+            <li><strong>ID generation:</strong> Use auto-increment DB ID or a dedicated counter service, then encode to Base62</li>
+            <li><strong>Redirect type:</strong> 301 (permanent, browser caches) vs 302 (temporary, hits your server every time for analytics)</li>
+          </ul>
+        </div>
+
+        <div class="arch-diagram">
+<span class="node">Client</span>
+  │ POST /shorten {url}
+  ▼
+<span class="node">[ API Gateway / Load Balancer ]</span>
+  │
+  ▼
+<span class="node">[ App Servers ]</span>  ──→  <span class="node">[ Counter Service ]</span>  (generates unique IDs)
+  │                              │
+  ▼                              ▼
+<span class="node">[ Cache (Redis) ]</span>      <span class="node">[ DB (MySQL/NoSQL) ]</span>
+<span class="label">  shortCode → longURL        shortCode | longURL | created | expiry</span>
+
+<span class="label">Redirect flow: GET /{code} → check cache → hit DB → HTTP 302</span>
+        </div>
+
+        <div class="interview-card">
+          <div class="interview-badge">🎯 Interview Points</div>
+          <h3>Scaling & Edge Cases</h3>
+          <ul class="list">
+            <li>Cache aggressively — reads vastly outnumber writes (10:1). Top 20% URLs account for 80% of traffic (Pareto)</li>
+            <li>Collision handling — check if generated code exists before storing</li>
+            <li>Rate limiting — prevent abuse (same user creating millions of URLs)</li>
+            <li>Analytics — use Kafka to stream redirect events for async processing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHATSAPP ─────────────────────────────────────────────── -->
+    <div class="section-card cv-teal" id="whatsapp">
+      <div class="card-header">
+        <div class="card-icon">💬</div>
+        <div class="card-header-text">
+          <div class="card-title">Design WhatsApp / Chat System</div>
+          <div class="card-subtitle">Real-time messaging at scale</div>
+        </div>
+        <button class="topic-check-btn" data-topic="whatsapp">Mark Done</button>
+      </div>
+      <div class="case-study-header">
+        <div class="cs-stat"><div class="num" style="color:var(--teal)">2B</div><div class="lbl">Users</div></div>
+        <div class="cs-stat"><div class="num" style="color:var(--blue)">100B</div><div class="lbl">Msgs/day</div></div>
+        <div class="cs-stat"><div class="num" style="color:var(--orange)">~50ms</div><div class="lbl">Latency</div></div>
+      </div>
+      <div class="card-body">
+        <div class="block">
+          <div class="block-title teal">Core Protocol — WebSocket</div>
+          <ul class="list">
+            <li>HTTP is request/response — client must poll for new messages (inefficient)</li>
+            <li>WebSocket = persistent bidirectional TCP connection. Server can push messages instantly</li>
+            <li>Each user maintains a WebSocket connection to a chat server</li>
+            <li>Chat servers are stateful — they hold active connections</li>
+          </ul>
+        </div>
+
+        <div class="arch-diagram">
+<span class="node">User A</span>  ←─WebSocket─→  <span class="node">[ Chat Server 1 ]</span>
+<span class="node">User B</span>  ←─WebSocket─→  <span class="node">[ Chat Server 2 ]</span>
+
+<span class="label">A sends message to B:</span>
+<span class="node">User A</span> → <span class="node">Chat Server 1</span> → <span class="node">[ Message Queue ]</span> → <span class="node">Chat Server 2</span> → <span class="node">User B</span>
+                         ↓
+                <span class="node">[ Message DB ]</span>  (persist all messages)
+
+<span class="label">If B is offline: Message stored in DB. Delivered when B reconnects.</span>
+<span class="label">Media: Upload to S3/CDN, share URL in message.</span>
+        </div>
+
+        <div class="block">
+          <div class="block-title teal">Key Components</div>
+          <ul class="list">
+            <li><strong>Presence Service:</strong> Tracks online/offline status. Uses heartbeat (ping every 5s). Redis stores user→server mapping</li>
+            <li><strong>Message Storage:</strong> HBase or Cassandra — wide column stores optimised for time-series writes at massive scale</li>
+            <li><strong>Group Chats:</strong> Fan-out on write (write message to all members' inboxes) vs fan-out on read (store once, all members pull). Fan-out on write is better for small groups.</li>
+            <li><strong>E2E Encryption:</strong> Messages encrypted on device with Signal Protocol. Server stores only encrypted blobs.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- YOUTUBE ─────────────────────────────────────────────── -->
+    <div class="section-card cv-red" id="youtube">
+      <div class="card-header">
+        <div class="card-icon">📺</div>
+        <div class="card-header-text">
+          <div class="card-title">Design YouTube / Netflix</div>
+          <div class="card-subtitle">Video streaming at planetary scale</div>
+        </div>
+        <button class="topic-check-btn" data-topic="youtube">Mark Done</button>
+      </div>
+      <div class="case-study-header">
+        <div class="cs-stat"><div class="num" style="color:var(--red)">500 hrs</div><div class="lbl">Uploaded/min</div></div>
+        <div class="cs-stat"><div class="num" style="color:var(--orange)">1B+</div><div class="lbl">Daily views</div></div>
+        <div class="cs-stat"><div class="num" style="color:var(--teal)">50%+</div><div class="lbl">Traffic = CDN</div></div>
+      </div>
+      <div class="card-body">
+        <div class="block">
+          <div class="block-title red">Video Upload Pipeline</div>
+          <ul class="list">
+            <li><strong>Upload:</strong> Raw video → upload service → object storage (S3)</li>
+            <li><strong>Transcoding:</strong> Message queue triggers transcoding workers. Convert to multiple resolutions (360p, 720p, 1080p, 4K) and formats (MP4, WebM)</li>
+            <li><strong>Chunking:</strong> Split video into small chunks (2-10 seconds) for adaptive bitrate streaming</li>
+            <li><strong>CDN Distribution:</strong> Transcoded chunks pushed to CDN PoPs globally</li>
+          </ul>
+        </div>
+
+        <div class="arch-diagram">
+<span class="label">Upload Flow:</span>
+<span class="node">User</span> → <span class="node">Upload Service</span> → <span class="node">S3 (raw)</span> → <span class="node">Kafka</span> → <span class="node">Transcoder Workers</span>
+                                                              ↓
+                                                    <span class="node">S3 (processed)</span> → <span class="node">CDN</span>
+
+<span class="label">Streaming Flow:</span>
+<span class="node">User</span> → <span class="node">API Server</span> (get manifest) → <span class="node">CDN</span> (get chunks)
+<span class="label">         ABR player adjusts quality based on bandwidth in real-time</span>
+        </div>
+
+        <div class="interview-card">
+          <div class="interview-badge">🎯 Interview Points</div>
+          <h3>Key Design Decisions</h3>
+          <ul class="list">
+            <li><strong>CDN is critical:</strong> Serve 95%+ of video traffic from CDN edge nodes. Without CDN, origin servers would melt.</li>
+            <li><strong>Adaptive Bitrate (ABR):</strong> Video player automatically switches quality based on available bandwidth using HLS or DASH protocol</li>
+            <li><strong>Metadata DB:</strong> Video metadata (title, description, views, likes) in MySQL. Separate from video storage.</li>
+            <li><strong>Search:</strong> Elasticsearch for full-text search on titles, descriptions, tags</li>
+            <li><strong>Recommendations:</strong> ML pipeline runs offline on user watch history, produces ranked lists stored in cache</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <div>Built by <strong>Krishna</strong> · DevPortal</div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="lld.html">LLD</a>
+    <a href="patterns.html">Patterns</a>
+    <a href="oops.html">OOPs</a>
+  </div>
+  <div class="footer-credit">⚡ HLD Section</div>
+</footer>
+
+<script src="assets/js/portal.js"></script>
+</body>
+</html>
